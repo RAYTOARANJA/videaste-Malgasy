@@ -4,9 +4,9 @@ export const db=()=>{const e=env();return createClient(e.url,e.key,{auth:{autoRe
 export const stripe=()=>new Stripe(env().stripe);
 const cookie="emp_admin";const sign=(s:string)=>createHmac("sha256",env().secret).update(s).digest("base64url");
 export const equal=(a:string,b:string)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
-export async function setSession(){const e=env(),v=Buffer.from(JSON.stringify({email:e.email,exp:Date.now()+28800000,n:randomBytes(16).toString("hex")})).toString("base64url");(await cookies()).set(cookie,v+"."+sign(v),{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/admin",maxAge:28800})}
+export async function setSession(){const e=env(),v=Buffer.from(JSON.stringify({email:e.email,exp:Date.now()+28800000,n:randomBytes(16).toString("hex")})).toString("base64url");(await cookies()).set(cookie,v+"."+sign(v),{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:28800})}
 export async function admin(){const raw=(await cookies()).get(cookie)?.value;if(!raw)return false;const [v,s]=raw.split(".");if(!v||!s||!equal(sign(v),s))return false;try{const p=JSON.parse(Buffer.from(v,"base64url").toString());return p.email===env().email&&p.exp>Date.now()}catch{return false}}
-export async function logout(){(await cookies()).set(cookie,"",{httpOnly:true,path:"/admin",maxAge:0})}
+export async function logout(){(await cookies()).set(cookie,"",{httpOnly:true,path:"/",maxAge:0})}
 export const token=()=>randomBytes(32).toString("base64url");export const hash=(t:string)=>createHmac("sha256",env().secret).update("download:"+t).digest("hex");
 export const email=z.string().trim().email().max(254);const httpUrl=z.string().url().max(2048).refine(s=>["http:","https:"].includes(new URL(s).protocol));
 export const productInput=z.object({name:z.string().trim().min(2).max(140),price_ariary:z.coerce.number().int().positive(),price_eur_cents:z.coerce.number().int().positive(),preview_url:httpUrl,download_links:z.array(httpUrl).min(1).max(100)});
