@@ -40,3 +40,31 @@ begin
 end; $$;
 revoke all on function public.emp_mark_order_paid(uuid,text,text,text,text) from public,anon,authenticated;
 grant execute on function public.emp_mark_order_paid(uuid,text,text,text,text) to service_role;
+
+-- Shared, database-backed admin login throttling for horizontally scaled deployments.
+create table public.emp_admin_login_attempts(
+  ip_hash text primary key,
+  window_started_at timestamptz not null,
+  attempts integer not null default 0 check(attempts>=0),
+  updated_at timestamptz not null default now()
+);
+alter table public.emp_admin_login_attempts enable row level security;
+revoke all on public.emp_admin_login_attempts from anon,authenticated;
+grant all on public.emp_admin_login_attempts to service_role;
+create or replace function public.emp_check_admin_login_rate(p_ip_hash text)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare v_attempts integer;
+begin
+  if p_ip_hash is null or p_ip_hash !~ '^[0-9a-f]{64}$' then return false; end if;
+  insert into public.emp_admin_login_attempts(ip_hash,window_started_at,attempts,updated_at)
+  values(p_ip_hash,now(),1,now())
+  on conflict(ip_hash) do update set
+    window_started_at=case when public.emp_admin_login_attempts.window_started_at < now()-interval '15 minutes' then now() else public.emp_admin_login_attempts.window_started_at end,
+    attempts=case when public.emp_admin_login_attempts.window_started_at < now()-interval '15 minutes' then 1 else public.emp_admin_login_attempts.attempts+1 end,
+    updated_at=now()
+  returning attempts into v_attempts;
+  delete from public.emp_admin_login_attempts where updated_at < now()-interval '1 day';
+  return v_attempts<=5;
+end; $$;
+revoke all on function public.emp_check_admin_login_rate(text) from public,anon,authenticated;
+grant execute on function public.emp_check_admin_login_rate(text) to service_role;
