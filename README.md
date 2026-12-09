@@ -1,4 +1,4 @@
-# Videaste Malgasy
+# Edit Market Pro
 
 Next.js App Router + TypeScript, Supabase, Stripe Checkout, Papi.mg and Brevo.
 
