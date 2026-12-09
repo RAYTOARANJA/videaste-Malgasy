@@ -30,7 +30,7 @@ begin
   if not found or o.payment_provider<>p_provider then return null; end if;
   if o.status='paid' then
     if o.provider_payment_id=p_payment_id and exists(select 1 from public.emp_download_tokens where order_id=o.id and token_hash=p_token_hash and revoked_at is null and expires_at>now()) then
-      return jsonb_build_object('id',o.id,'product_id',o.product_id,'order_number',o.order_number,'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount);
+      return jsonb_build_object('id',o.id,'product_id',o.product_id,'order_number',o.order_number,'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount,'paid_at',o.paid_at);
     end if;
     return null;
   end if;
