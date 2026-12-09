@@ -38,9 +38,23 @@ begin
   insert into public.emp_payment_events(provider,event_id)
   values(p_provider,p_event_id)
   on conflict(provider,event_id) do nothing;
-  if not found then return null; end if;
   select * into o from public.emp_orders where id=p_order_id for update;
-  if not found or o.status<>'pending' or o.payment_provider<>p_provider then return null; end if;
+  if not found or o.payment_provider<>p_provider then return null; end if;
+  -- A retried provider callback can safely reissue the receipt URL because
+  -- the per-order token is deterministically derived from a separate secret.
+  if o.status='paid' then
+    if o.provider_payment_id=p_payment_id and exists(
+      select 1 from public.emp_download_tokens
+      where order_id=o.id and token_hash=p_token_hash and revoked_at is null
+    ) then
+      return jsonb_build_object(
+        'id',o.id,'product_id',o.product_id,'order_number',o.order_number,
+        'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount
+      );
+    end if;
+    return null;
+  end if;
+  if o.status<>'pending' then return null; end if;
   update public.emp_orders
     set status='paid',paid_at=now(),provider_payment_id=p_payment_id
     where id=o.id
