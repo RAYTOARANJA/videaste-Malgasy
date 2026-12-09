@@ -44,7 +44,7 @@ begin
   if o.status<>'pending' then return null; end if;
   update public.emp_orders set status='paid',paid_at=now(),provider_payment_id=p_payment_id where id=o.id returning * into o;
   insert into public.emp_download_tokens(order_id,token_hash,expires_at) values(o.id,p_token_hash,now()+interval '30 days');
-  return jsonb_build_object('id',o.id,'product_id',o.product_id,'order_number',o.order_number,'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount);
+  return jsonb_build_object('id',o.id,'product_id',o.product_id,'order_number',o.order_number,'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount,'paid_at',o.paid_at);
 end; $$;
 revoke all on function public.emp_mark_order_paid(uuid,text,text,text,text) from public,anon,authenticated;
 grant execute on function public.emp_mark_order_paid(uuid,text,text,text,text) to service_role;
