@@ -16,3 +16,42 @@ insert into public.emp_download_usages(order_id,download_link_id) values(o.id,p_
 select count(*) into n from public.emp_download_links where product_id=o.product_id and active=true;select count(*) into used from public.emp_download_usages x join public.emp_download_links y on y.id=x.download_link_id where x.order_id=o.id and y.active=true;
 if used>=n then update public.emp_download_tokens set revoked_at=now() where id=t.id;end if;return u;end $$;
 revoke all on function public.emp_consume_download_link(text,uuid) from public,anon,authenticated;grant execute on function public.emp_consume_download_link(text,uuid) to service_role;
+-- Atomic payment finalization: deduplicates callbacks, locks the order, marks it paid,
+-- and creates the one-time download token in the same database transaction.
+create or replace function public.emp_mark_order_paid(
+  p_order_id uuid,
+  p_provider text,
+  p_payment_id text,
+  p_event_id text,
+  p_token_hash text
+) returns jsonb
+language plpgsql
+security definer
+set search_path=''
+as $$
+declare
+  o public.emp_orders%rowtype;
+begin
+  if p_provider not in ('stripe','papi') or coalesce(p_payment_id,'')='' or coalesce(p_event_id,'')='' or coalesce(p_token_hash,'')='' then
+    raise exception 'Invalid payment finalization arguments';
+  end if;
+  insert into public.emp_payment_events(provider,event_id)
+  values(p_provider,p_event_id)
+  on conflict(provider,event_id) do nothing;
+  if not found then return null; end if;
+  select * into o from public.emp_orders where id=p_order_id for update;
+  if not found or o.status<>'pending' or o.payment_provider<>p_provider then return null; end if;
+  update public.emp_orders
+    set status='paid',paid_at=now(),provider_payment_id=p_payment_id
+    where id=o.id
+    returning * into o;
+  insert into public.emp_download_tokens(order_id,token_hash,expires_at)
+    values(o.id,p_token_hash,now()+interval '30 days');
+  return jsonb_build_object(
+    'id',o.id,'product_id',o.product_id,'order_number',o.order_number,
+    'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount
+  );
+end;
+$$;
+revoke all on function public.emp_mark_order_paid(uuid,text,text,text,text) from public,anon,authenticated;
+grant execute on function public.emp_mark_order_paid(uuid,text,text,text,text) to service_role;
