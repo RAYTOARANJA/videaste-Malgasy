@@ -1,0 +1,1 @@
+import type {NextConfig} from "next";const config:NextConfig={poweredByHeader:false,async headers(){return[{source:"/download/:path*",headers:[{key:"Cache-Control",value:"no-store, no-cache, must-revalidate, private"},{key:"X-Robots-Tag",value:"noindex, nofollow, noarchive"},{key:"Referrer-Policy",value:"no-referrer"}]}]}};export default config;

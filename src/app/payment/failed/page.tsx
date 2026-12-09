@@ -1,0 +1,1 @@
+export default function Failed(){return <main className="wrap hero">Réessayez, ou s'il y a un problème, veuillez nous contacter</main>}

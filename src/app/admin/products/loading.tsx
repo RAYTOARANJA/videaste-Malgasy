@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="wrap hero">Chargement…</main>}

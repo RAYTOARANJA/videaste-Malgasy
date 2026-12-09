@@ -1,0 +1,1 @@
+export default function Success(){return <main className="wrap hero"><div className="panel"><h1>Confirmation en cours</h1><p>Le téléchargement sera envoyé par email après validation du paiement par le serveur.</p></div></main>}
