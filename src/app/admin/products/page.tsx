@@ -17,7 +17,7 @@ export default function Products(){
     catch{const t=window.prompt("Colle ici ton lien de téléchargement :");if(t!==null)D(links.map((x,j)=>j===i?t.trim():x));}
   }
   return <main className="wrap">
-    <header className="top row"><b>VIDEASTE MALGASY · ADMIN</b><div className="row"><a className="btn secondary" href="/admin/products/list">Voir les produits</a><button className="btn secondary" onClick={async()=>{await fetch("/api/admin/logout",{method:"POST"});location.href="/admin"}}>Déconnexion</button></div></header>
+    <header className="top row"><b>EDIT MARKET PRO · ADMIN</b><div className="row"><a className="btn secondary" href="/admin/products/list">Voir les produits</a><button className="btn secondary" onClick={async()=>{await fetch("/api/admin/logout",{method:"POST"});location.href="/admin"}}>Déconnexion</button></div></header>
     <section className="hero"><div className="panel" style={{maxWidth:760,margin:"auto"}}>
       <h1>Publier un produit</h1>
       <form className="stack" onSubmit={save}>
