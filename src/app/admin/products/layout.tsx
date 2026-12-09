@@ -1,0 +1,1 @@
+import {redirect} from "next/navigation";import {admin} from "@/lib/server";export default async function AdminProductsLayout({children}:{children:React.ReactNode}){if(!(await admin()))redirect("/admin");return children}
