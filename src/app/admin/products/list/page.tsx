@@ -1,0 +1,9 @@
+"use client";
+import {useEffect,useState} from "react";
+type Product={id:string;name:string};
+export default function ProductList(){
+ const [items,S]=useState<Product[]>([]),[q,Q]=useState(""),[msg,M]=useState("");
+ useEffect(()=>{fetch("/api/admin/products",{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error();S(await r.json())}).catch(()=>M("Impossible de charger les produits."))},[]);
+ async function copy(id:string){const url=location.origin+"/pay/"+id;try{await navigator.clipboard.writeText(url);M("Lien copié : "+url)}catch{window.prompt("Copie le lien du produit :",url)}}
+ return <main className="wrap"><header className="top row"><b>VIDEASTE MALGASY · ADMIN</b><div className="row"><a className="btn secondary" href="/admin/products">Ajouter un produit</a><button className="btn secondary" onClick={async()=>{await fetch("/api/admin/logout",{method:"POST"});location.href="/admin"}}>Déconnexion</button></div></header><section className="hero"><div className="panel" style={{maxWidth:760,margin:"auto"}}><h1>Produits publiés</h1><input aria-label="Rechercher un produit" placeholder="Rechercher un produit…" value={q} onChange={e=>Q(e.target.value)}/><div className="stack">{items.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).map(p=><div className="row" key={p.id} style={{justifyContent:"space-between"}}><b>{p.name}</b><button className="btn secondary" onClick={()=>copy(p.id)}>Copier le lien</button></div>)}{items.length===0&&<p>Aucun produit publié pour le moment.</p>}{items.length>0&&items.every(p=>!p.name.toLowerCase().includes(q.toLowerCase()))&&<p>Aucun résultat.</p>}</div>{msg&&<p role="status">{msg}</p>}</div></section></main>
+}
