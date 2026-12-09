@@ -1,7 +1,7 @@
 create extension if not exists pgcrypto;
 create table public.emp_products(id uuid primary key default gen_random_uuid(),name text not null,price_ariary bigint not null check(price_ariary>0),price_eur_cents bigint not null check(price_eur_cents>0),preview_url text not null,published boolean not null default false,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
 create table public.emp_download_links(id uuid primary key default gen_random_uuid(),product_id uuid not null references public.emp_products(id) on delete cascade,download_url text not null,position integer not null default 0,active boolean not null default true,created_at timestamptz not null default now());
-create table public.emp_orders(id uuid primary key default gen_random_uuid(),order_number text not null unique,product_id uuid not null references public.emp_products(id),customer_email text not null,currency text not null check(currency in('AR','EUR')),amount bigint not null,payment_provider text not null check(payment_provider in('stripe','papi')),provider_payment_id text,status text not null default 'pending' check(status in('pending','paid','failed','refunded')),paid_at timestamptz,created_at timestamptz not null default now());
+create table public.emp_orders(id uuid primary key default gen_random_uuid(),order_number text not null unique,product_id uuid not null references public.emp_products(id),customer_email text not null,currency text not null check(currency in('AR','EUR')),amount bigint not null,payment_provider text not null check(payment_provider in('stripe','papi')),provider_payment_id text,status text not null default 'pending' check(status in('pending','paid','failed','refunded')),paid_at timestamptz,receipt_sent_at timestamptz,receipt_sending_at timestamptz,created_at timestamptz not null default now());
 create table public.emp_download_tokens(id uuid primary key default gen_random_uuid(),order_id uuid not null unique references public.emp_orders(id) on delete cascade,token_hash text not null unique,expires_at timestamptz not null,revoked_at timestamptz,created_at timestamptz not null default now());
 create table public.emp_download_usages(id uuid primary key default gen_random_uuid(),order_id uuid not null references public.emp_orders(id) on delete cascade,download_link_id uuid not null references public.emp_download_links(id),used_at timestamptz not null default now(),unique(order_id,download_link_id));
 create table public.emp_payment_events(id uuid primary key default gen_random_uuid(),provider text not null,event_id text not null,processed_at timestamptz not null default now(),created_at timestamptz not null default now(),unique(provider,event_id));
@@ -25,7 +25,14 @@ declare o public.emp_orders%rowtype; v_event_id uuid;
 begin
   if p_provider not in ('stripe','papi') or coalesce(p_payment_id,'')='' or coalesce(p_event_id,'')='' or coalesce(p_token_hash,'')='' then raise exception 'Invalid payment finalization arguments'; end if;
   insert into public.emp_payment_events(provider,event_id) values(p_provider,p_event_id) on conflict(provider,event_id) do nothing returning id into v_event_id;
-  if v_event_id is null then return null; end if;
+  if v_event_id is null then
+    select * into o from public.emp_orders where id=p_order_id for update;
+    if found and o.payment_provider=p_provider and o.status='paid' and o.provider_payment_id=p_payment_id
+      and exists(select 1 from public.emp_download_tokens where order_id=o.id and token_hash=p_token_hash and revoked_at is null and expires_at>now()) then
+      return jsonb_build_object('id',o.id,'product_id',o.product_id,'order_number',o.order_number,'customer_email',o.customer_email,'currency',o.currency,'amount',o.amount,'paid_at',o.paid_at);
+    end if;
+    return null;
+  end if;
   select * into o from public.emp_orders where id=p_order_id for update;
   if not found or o.payment_provider<>p_provider then return null; end if;
   if o.status='paid' then
@@ -69,3 +76,17 @@ begin
 end; $$;
 revoke all on function public.emp_check_admin_login_rate(text) from public,anon,authenticated;
 grant execute on function public.emp_check_admin_login_rate(text) to service_role;
+
+-- Claim a receipt delivery for up to five minutes; retries can reclaim after a failed sender.
+create or replace function public.emp_claim_receipt(p_order_id uuid)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare claimed uuid;
+begin
+  update public.emp_orders set receipt_sending_at=now()
+  where id=p_order_id and status='paid' and receipt_sent_at is null
+    and (receipt_sending_at is null or receipt_sending_at < now()-interval '5 minutes')
+  returning id into claimed;
+  return claimed is not null;
+end; $$;
+revoke all on function public.emp_claim_receipt(uuid) from public,anon,authenticated;
+grant execute on function public.emp_claim_receipt(uuid) to service_role;
