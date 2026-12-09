@@ -21,10 +21,11 @@ revoke all on function public.emp_consume_download_link(text,uuid) from public,a
 create or replace function public.emp_mark_order_paid(
   p_order_id uuid,p_provider text,p_payment_id text,p_event_id text,p_token_hash text
 ) returns jsonb language plpgsql security definer set search_path='' as $$
-declare o public.emp_orders%rowtype;
+declare o public.emp_orders%rowtype; v_event_id uuid;
 begin
   if p_provider not in ('stripe','papi') or coalesce(p_payment_id,'')='' or coalesce(p_event_id,'')='' or coalesce(p_token_hash,'')='' then raise exception 'Invalid payment finalization arguments'; end if;
-  insert into public.emp_payment_events(provider,event_id) values(p_provider,p_event_id) on conflict(provider,event_id) do nothing;
+  insert into public.emp_payment_events(provider,event_id) values(p_provider,p_event_id) on conflict(provider,event_id) do nothing returning id into v_event_id;
+  if v_event_id is null then return null; end if;
   select * into o from public.emp_orders where id=p_order_id for update;
   if not found or o.payment_provider<>p_provider then return null; end if;
   if o.status='paid' then

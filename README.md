@@ -10,6 +10,6 @@ Next.js App Router + TypeScript, Supabase, Stripe Checkout, Papi.mg and Brevo.
 5. Configure Stripe webhook at `/api/webhooks/stripe` and Papi callback at `/api/webhooks/papi`.
 6. Run `npm run dev`, then `npm run typecheck` and `npm run build`.
 
-Papi adapter currently expects a JSON create-payment endpoint returning `payment_url` or `checkout_url`; adapt the request and webhook field mapping to the exact Papi merchant API contract before production. The Papi webhook expects an HMAC-SHA256 hex signature in `x-papi-signature` (or `x-signature`) over the raw request body. Confirm these with Papi merchant documentation.
+Papi Hosted Checkout uses the official `POST https://app.papi.mg/engine/api/payment-links` endpoint, provider selection (`MVOLA`, `ORANGE_MONEY`, `AIRTEL_MONEY`), and the documented `X-Papi-Signature` HMAC-SHA256 callback format. The site redirects to Papi's hosted payment page; the payment page remains hosted by Papi.
 
-The in-memory login limiter is per process; use a shared rate-limit store (e.g. Redis/Upstash) before horizontally scaled production deployment.
+Admin login throttling is stored in Supabase and shared across application instances.
