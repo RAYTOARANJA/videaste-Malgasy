@@ -198,3 +198,14 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 @keyframes homeFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:700px){.design-image-grid,.design-product-list{grid-template-columns:1fr}.design-image-slot{grid-template-columns:1fr}.design-panel{padding:18px}.design-section{padding:17px 0}.home-product-media-link{aspect-ratio:16/9}.home-product-media{min-height:100%}}
 @media(prefers-reduced-motion:reduce){.home-animated .home-hero,.home-animated .visual-tile,.home-animated .home-product-card{animation:none!important}}
+
+/* Clean video-only homepage previews */
+.home-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.home-video-frame{position:relative;overflow:hidden;min-width:0;aspect-ratio:16/9;border:1px solid rgba(169,181,255,.16);border-radius:16px;background:#050712;box-shadow:0 14px 35px rgba(0,0,0,.22);isolation:isolate}
+.home-video-frame video,.home-video-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;object-fit:contain;background:#050712}
+.home-video-frame video{object-fit:cover}
+.home-animated .home-video-frame{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.home-animated .home-video-frame:hover{transform:translateY(-4px);border-color:rgba(110,235,255,.42);box-shadow:0 20px 42px rgba(0,0,0,.3)}
+@media(max-width:900px){.home-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}}
+@media(max-width:640px){.home-video-grid{grid-template-columns:1fr;gap:15px}.home-video-frame{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){.home-animated .home-video-frame{transition:none}}
