@@ -15,7 +15,7 @@ export default async function Home({searchParams}:HomeProps){
  if(query)productQuery=productQuery.ilike("name","%"+query.replace(/[%,]/g," ")+"%");
  const {data:allProducts}=await productQuery;
  const selected=Array.isArray(settings.featured_product_ids)?settings.featured_product_ids:[];
- const products=selected.length?(allProducts||[]).filter(p=>selected.includes(p.id)).sort((a,b)=>selected.indexOf(a.id)-selected.indexOf(b.id)):(allProducts||[]);
+ const products=query?(allProducts||[]):selected.length?(allProducts||[]).filter(p=>selected.includes(p.id)).sort((a,b)=>selected.indexOf(a.id)-selected.indexOf(b.id)):(allProducts||[]);
  const heroProducts=(allProducts||[]).filter(p=>p.image_url).slice(0,3);
  const heroImages=Array.isArray(settings.hero_images)?settings.hero_images:[];
  const formatAr=(n:number)=>new Intl.NumberFormat("fr-FR").format(n)+" Ar";
