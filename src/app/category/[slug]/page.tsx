@@ -1,0 +1,53 @@
+import {notFound} from "next/navigation";
+import {db} from "@/lib/server";
+import VideoPreviewCard from "@/components/VideoPreviewCard";
+
+export const dynamic="force-dynamic";
+
+type Category={id:string;title:string;slug:string;image_url:string;description:string;visible:boolean;subcategories?:string[]};
+type Props={params:Promise<{slug:string}>;searchParams:Promise<{q?:string;subcategory?:string;sort?:string}>};
+
+export default async function CategoryPage({params,searchParams}:Props){
+  const [{slug},{q:rawQ,subcategory:rawSub,sort}]=await Promise.all([params,searchParams]);
+  const {data:settings}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
+  const categories=(Array.isArray(settings?.settings?.categories)?settings.settings.categories:[]) as Category[];
+  const category=categories.find(c=>c.slug===slug&&c.visible!==false);
+  if(!category)notFound();
+  const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
+  const q=(rawQ||"").trim().slice(0,100);
+  const subcategory=subcategories.includes(rawSub||"")?(rawSub||""):"";
+  let query=db().from("emp_products").select("id,name,image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).eq("category_slug",slug).order("created_at",{ascending:false}).limit(72);
+  if(q)query=query.ilike("name","%"+q.replace(/[%,]/g," ")+"%");
+  if(subcategory)query=query.eq("subcategory",subcategory);
+  const {data}=await query;
+  let products=data||[];
+  if(sort==="name")products=[...products].sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==="oldest")products=[...products].sort((a,b)=>new Date(a.created_at).getTime()-new Date(b.created_at).getTime());
+  return <main className="category-shell">
+    <header className="category-topbar">
+      <a href="/" className="explore-brand"><span className="explore-brand-mark">E</span><span>Edit Market Pro</span></a>
+      <nav className="category-breadcrumb"><a href="/explore">Explorer</a><span>/</span><strong>{category.title}</strong></nav>
+      <a className="explore-account" href="/explore">Toutes les catégories ↗</a>
+    </header>
+    <section className="category-hero">
+      <div className="category-hero-copy"><span className="explore-eyebrow">EDIT MARKET PRO · CATÉGORIE</span><h1>{category.title}</h1><p>{category.description||"Explorez les ressources créatives de cette catégorie."}</p></div>
+      {category.image_url&&<div className="category-hero-art"><img src={category.image_url} alt=""/></div>}
+    </section>
+    <section className="category-toolbar">
+      <form action={"/category/"+encodeURIComponent(slug)} className="category-search">
+        {subcategory&&<input type="hidden" name="subcategory" value={subcategory}/>}
+        <span aria-hidden="true">⌕</span><input type="search" name="q" defaultValue={q} placeholder={"Rechercher dans "+category.title+"…"}/><button type="submit">Rechercher</button>
+      </form>
+      <form action={"/category/"+encodeURIComponent(slug)} className="category-sort">
+        {q&&<input type="hidden" name="q" value={q}/>}
+        {subcategory&&<input type="hidden" name="subcategory" value={subcategory}/>}
+        <label htmlFor="category-sort">Trier par</label><select id="category-sort" name="sort" defaultValue={sort||"recent"}><option value="recent">Plus récents</option><option value="oldest">Plus anciens</option><option value="name">Nom A–Z</option></select><button type="submit" aria-label="Appliquer le tri">↕</button>
+      </form>
+    </section>
+    {subcategories.length>0&&<section className="category-subcategory-section"><div className="category-subcategory-heading"><div><span>PARCOURIR</span><h2>Sous-catégories</h2></div><a href={"/category/"+encodeURIComponent(slug)}>Tout afficher</a></div><div className="category-subcategory-pills"><a className={!subcategory?"active":""} href={"/category/"+encodeURIComponent(slug)+(q?"?q="+encodeURIComponent(q):"")}>Tout</a>{subcategories.map(s=><a key={s} className={subcategory===s?"active":""} href={"/category/"+encodeURIComponent(slug)+"?"+(q?"q="+encodeURIComponent(q)+"&":"")+"subcategory="+encodeURIComponent(s)}>{s}</a>)}</div></section>}
+    <section className="category-results"><div className="category-results-heading"><div><span>RESSOURCES VIDÉO</span><h2>{subcategory||"Toutes les ressources"}</h2></div><span className="category-count">{products.length} aperçu{products.length===1?"":"s"}</span></div>
+      {products.length?<div className="category-video-grid">{products.map(p=><article className="category-video-card" key={p.id}><VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url}/><a className="category-view-product" href={"/product/"+p.id} aria-label="Voir le produit" title="Voir le produit">◉</a></article>)}</div>:<div className="explore-no-results"><span>⌕</span><h3>Aucune ressource trouvée</h3><p>Essaie un autre mot-clé ou sélectionne une autre sous-catégorie.</p><a href={"/category/"+encodeURIComponent(slug)}>Effacer les filtres</a></div>}
+    </section>
+    <footer className="explore-footer"><span>© Edit Market Pro</span><span>Ressources créatives pour vos projets.</span></footer>
+  </main>;
+}
