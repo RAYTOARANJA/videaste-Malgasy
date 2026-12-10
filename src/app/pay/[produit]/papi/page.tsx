@@ -6,18 +6,64 @@ import MvolaCheckoutPanel from "@/components/MvolaCheckoutPanel";
 export const dynamic="force-dynamic";
 const providers=["MVOLA","ORANGE_MONEY","AIRTEL_MONEY"];
 
+const operatorCards=[
+ {key:"ORANGE_MONEY",name:"Orange Money",priceLabel:"Orange Money",logoClass:"orange",logoPath:"/payment-logos/orange-money.png"},
+ {key:"MVOLA",name:"MVola",priceLabel:"MVola",logoClass:"mvola",logoPath:"/payment-logos/mvola.png"},
+ {key:"AIRTEL_MONEY",name:"Airtel Money",priceLabel:"Airtel Money",logoClass:"airtel",logoPath:"/payment-logos/airtel-money.png"},
+];
+
+const pageStyles = String.raw\`
+.papi-selection{position:relative;isolation:isolate;min-height:100vh;padding-bottom:64px}
+.papi-selection:before,.papi-selection:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.papi-selection:before{width:460px;height:460px;top:12%;left:-330px;background:radial-gradient(circle,rgba(255,145,48,.09),transparent 68%)}
+.papi-selection:after{width:520px;height:520px;right:-360px;bottom:-220px;background:radial-gradient(circle,rgba(92,112,255,.11),transparent 68%)}
+.papi-selection .hero{padding-top:clamp(34px,5vw,64px)}
+.papi-selection .hero>p{color:#aeb7ce}
+.papi-operator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,24px);margin:34px 0 27px;align-items:stretch}
+.papi-operator-card{--operator-rgb:255,255,255;position:relative;isolation:isolate;display:flex;min-width:0;min-height:280px;flex-direction:column;align-items:center;justify-content:center;gap:15px;overflow:hidden;padding:26px 20px 24px;border:1px solid rgba(var(--operator-rgb),.48);border-radius:23px;background:linear-gradient(150deg,rgba(25,30,48,.96),rgba(9,13,27,.94) 72%);color:#fff;text-align:center;box-shadow:0 22px 56px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.09),0 0 19px rgba(var(--operator-rgb),.11);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .35s}
+.papi-operator-card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--papi-angle,0deg),transparent 0deg,rgba(var(--operator-rgb),.12) 48deg,rgba(var(--operator-rgb),.95) 105deg,rgba(255,255,255,.72) 125deg,rgba(var(--operator-rgb),.2) 165deg,transparent 220deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:papi-border-rotate 7s linear infinite;pointer-events:none}
+.papi-operator-card:after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-43%;height:78%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--operator-rgb),.34),transparent 70%);filter:blur(28px);opacity:.72;animation:papi-light-breathe 4.8s ease-in-out infinite;pointer-events:none}
+.papi-operator-card--orange{--operator-rgb:255,133,40}
+.papi-operator-card--mvola{--operator-rgb:255,211,56}
+.papi-operator-card--airtel{--operator-rgb:244,62,91}
+.papi-operator-card:hover{transform:translateY(-7px) scale(1.012);border-color:rgba(var(--operator-rgb),.9);box-shadow:0 28px 65px rgba(0,0,0,.38),0 0 32px rgba(var(--operator-rgb),.24),inset 0 1px rgba(255,255,255,.13)}
+.papi-operator-card:focus-visible{outline:2px solid rgba(var(--operator-rgb),.95);outline-offset:5px}
+.papi-logo-slot{width:116px;height:116px;flex:none;display:block;border-radius:25px;background-color:rgba(255,255,255,.035);background-image:var(--operator-logo);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid rgba(var(--operator-rgb),.28);box-shadow:0 0 30px rgba(var(--operator-rgb),.13),inset 0 1px rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
+.papi-operator-card:hover .papi-logo-slot{transform:translateY(-2px) scale(1.04);box-shadow:0 0 36px rgba(var(--operator-rgb),.23),inset 0 1px rgba(255,255,255,.1)}
+.papi-logo-slot--orange{--operator-logo:url('/payment-logos/orange-money.png')}
+.papi-logo-slot--mvola{--operator-logo:url('/payment-logos/mvola.png')}
+.papi-logo-slot--airtel{--operator-logo:url('/payment-logos/airtel-money.png')}
+.papi-operator-name{font-size:clamp(19px,2vw,23px);font-weight:820;letter-spacing:-.65px;line-height:1.2}
+.papi-operator-action{color:#aab4cc;font-size:12px;font-weight:650;letter-spacing:.15px}
+.papi-operator-price{margin-top:2px;color:#fff;font-size:15px;font-weight:800;letter-spacing:.1px}
+.papi-return{display:inline-flex;align-items:center;gap:8px;color:#aab5ce;font-size:13px;transition:color .2s}
+.papi-return:hover{color:#fff}
+.papi-return:before{content:"←";font-size:17px}
+@keyframes papi-border-rotate{to{--papi-angle:360deg}}
+@keyframes papi-light-breathe{0%,100%{opacity:.48;transform:translate3d(-2%,0,0) scale(.94)}50%{opacity:.9;transform:translate3d(2%,-5%,0) scale(1.08)}}
+@media(max-width:760px){.papi-operator-grid{grid-template-columns:1fr;max-width:460px;margin:28px auto 24px;gap:15px}.papi-operator-card{min-height:220px;padding:22px 18px;display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:start;align-content:center;column-gap:19px;row-gap:8px;text-align:left}.papi-logo-slot{grid-column:1;grid-row:1/4;width:100px;height:100px;align-self:center}.papi-operator-name,.papi-operator-action,.papi-operator-price{grid-column:2}.papi-operator-name{align-self:end}.papi-operator-action{align-self:center}.papi-operator-price{align-self:start}}
+@media(max-width:420px){.papi-selection .hero{padding-top:28px}.papi-operator-card{min-height:190px;grid-template-columns:82px minmax(0,1fr);column-gap:15px;padding:19px 15px}.papi-logo-slot{width:82px;height:82px;border-radius:19px}.papi-operator-name{font-size:18px}.papi-operator-action{font-size:11px}.papi-operator-price{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.papi-operator-card,.papi-operator-card:before,.papi-operator-card:after,.papi-logo-slot{animation:none!important;transition:none!important}}
+\`;
+
 export default async function PapiPay({params,searchParams}:{params:Promise<{produit:string}>;searchParams:Promise<{provider?:string}>}){
  const {produit}=await params,{provider=""}=await searchParams;
  const {data:p}=await db().from("emp_products").select("id,name,price_ariary,image_url,preview_image_url").eq("id",produit).eq("published",true).maybeSingle();
  if(!p)notFound();
  const price=new Intl.NumberFormat("fr-FR").format(p.price_ariary);
- if(!provider)return <main className="wrap">
-  <header className="top"><b className="logo">Papi.mg</b> · Paiement sécurisé</header>
+ if(!provider)return <main className="wrap papi-selection">
+  <style>{pageStyles}</style>
+  <header className="top"><b className="logo">Papi.mg</b><span>· Paiement sécurisé</span></header>
   <section className="hero">
    <h1>{p.name}</h1><p>Choisis ton service Mobile Money · {price} Ar</p>
    {p.image_url?<img src={p.image_url} alt={"Miniature — "+p.name} style={{display:"block",width:"100%",maxWidth:680,aspectRatio:"16 / 9",objectFit:"cover",borderRadius:16,margin:"18px auto"}}/>:<div className="panel" style={{aspectRatio:"16 / 9",maxWidth:680,margin:"18px auto",display:"grid",placeItems:"center"}}>Miniature non disponible</div>}
-   <div className="grid">{providers.map(key=><a className="paychoice panel" key={key} href={"/pay/"+p.id+"/papi?provider="+key}><span className="logo">{key==="MVOLA"?"MVola":key==="ORANGE_MONEY"?"Orange Money":"Airtel Money"}</span><b>Continuer avec {key==="MVOLA"?"MVola":key==="ORANGE_MONEY"?"Orange Money":"Airtel Money"}</b><strong>{price} Ar</strong></a>)}</div>
-   <a href={"/pay/"+p.id}>Retour au choix du paiement</a>
+   <div className="papi-operator-grid">{operatorCards.map(item=><a className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
+    <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Emplacement du logo "+item.name}/>
+    <strong className="papi-operator-name">{item.name}</strong>
+    <span className="papi-operator-action">Continuer avec {item.name}</span>
+    <span className="papi-operator-price">{price} Ar</span>
+   </a>)}</div>
+   <a className="papi-return" href={"/pay/"+p.id}>Retour au choix du paiement</a>
   </section>
  </main>;
  if(!providers.includes(provider))redirect("/pay/"+produit+"/papi");
