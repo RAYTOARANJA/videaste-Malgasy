@@ -1,24 +1,22 @@
 import {notFound} from "next/navigation";
 import {db} from "@/lib/server";
-import {getPreview} from "@/lib/preview";
 
 export const dynamic = "force-dynamic";
 
 export default async function StripePay({params}:{params:Promise<{produit:string}>}) {
   const {produit} = await params;
-  const {data:p} = await db().from("emp_products").select("id,name,price_eur_cents,preview_url").eq("id",produit).eq("published",true).maybeSingle();
+  const {data:p} = await db().from("emp_products").select("id,name,price_eur_cents,image_url").eq("id",produit).eq("published",true).maybeSingle();
   if (!p) notFound();
 
-  const v = getPreview(p.preview_url, true);
 
   return <main className="wrap">
     <header className="top"><b className="logo">Stripe</b> · Paiement sécurisé</header>
     <section className="hero grid">
       <div className="panel">
         <h1>{p.name}</h1>
-        {v.isMp4
-          ? <video className="video" src={v.src} autoPlay muted playsInline controls />
-          : <iframe className="video" src={v.src} title="Aperçu du produit" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />}
+        {p.image_url
+          ? <img src={p.image_url} alt={"Miniature — "+p.name} style={{display:"block",width:"100%",aspectRatio:"16 / 9",objectFit:"cover",borderRadius:14}} />
+          : <div className="video" style={{display:"grid",placeItems:"center",aspectRatio:"16 / 9",color:"var(--muted)"}}>Miniature non disponible</div>}
       </div>
       <div className="panel stack">
         <h2>Clients internationaux</h2>
