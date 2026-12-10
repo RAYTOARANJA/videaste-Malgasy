@@ -3,7 +3,59 @@ function equal(a:string,b:string){const x=Buffer.from(a),y=Buffer.from(b);return
 async function dispatch(req:NextRequest,path:string[]){const p=path.join("/"),method=req.method;
 if(p==="admin/login"&&method==="POST"){const ip=req.headers.get("x-real-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]||"unknown",e=env(),ipHash=createHmac("sha256",e.url).update("admin-login:"+ip).digest("hex");const {data:allowed,error:rateError}=await db().rpc("emp_check_admin_login_rate",{p_ip_hash:ipHash});if(rateError||allowed!==true)return json({error:"Trop de tentatives. Réessaie plus tard."},429);let b:any;try{b=await req.json()}catch{return json({error:"Requête invalide"},400)}const mail=String(b.email||"").trim().toLowerCase(),pass=String(b.password||"");if(mail!==e.email.toLowerCase()||!pass){const {data:recorded,error:recordError}=await db().rpc("emp_record_admin_login_failure",{p_ip_hash:ipHash});if(recordError)return json({error:"Vérification de sécurité indisponible"},503);return json({error:"Identifiants incorrects"},recorded===true?401:429)}const auth=await supabaseServer();const {data,error}=await auth.auth.signInWithPassword({email:mail,password:pass});if(error||!data.user||data.user.email?.toLowerCase()!==e.email.toLowerCase()){await auth.auth.signOut();const {data:recorded,error:recordError}=await db().rpc("emp_record_admin_login_failure",{p_ip_hash:ipHash});if(recordError)return json({error:"Vérification de sécurité indisponible"},503);return json({error:"Identifiants incorrects"},recorded===true?401:429)}return json({ok:true})}
 if(p==="admin/logout"&&method==="POST"){if(!(await admin()))return json({error:"Non autorisé"},401);await logout();return NextResponse.json({ok:true})}
-if(p==="admin/products"&&method==="GET"){if(!(await admin()))return json({error:"Non autorisé"},401);const {data,error}=await db().from("emp_products").select("id,name").order("created_at",{ascending:false});if(error)return json({error:"Erreur serveur"},500);return json(data||[])}
+if(p.startsWith("admin/products/")&&p.split("/").length===3){
+ const id=p.split("/")[2];
+ if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Produit introuvable"},404);
+ if(!(await admin()))return json({error:"Non autorisé"},401);
+ const c=db();
+ if(method==="GET"){
+  const {data:prod,error}=await c.from("emp_products").select("id,name,price_ariary,price_eur_cents,preview_url,published").eq("id",id).maybeSingle();
+  if(error||!prod)return json({error:"Produit introuvable"},404);
+  const {data:links,error:le}=await c.from("emp_download_links").select("id,download_url,position,active").eq("product_id",id).eq("active",true).order("position",{ascending:true});
+  if(le)return json({error:"Impossible de charger les liens"},500);
+  return json({...prod,download_links:(links||[]).map((x:any)=>x.download_url)});
+ }
+ if(method==="PUT"){
+  let b:any;try{b=await req.json()}catch{return json({error:"JSON invalide"},400)}
+  const v=productInput.safeParse(b);if(!v.success)return json({error:"Vérifie les champs et les liens de téléchargement"},400);
+  const x=v.data,{data:existing,error:findError}=await c.from("emp_products").select("id").eq("id",id).maybeSingle();
+  if(findError||!existing)return json({error:"Produit introuvable"},404);
+  const {error:upError}=await c.from("emp_products").update({name:x.name,price_ariary:x.price_ariary,price_eur_cents:x.price_eur_cents,preview_url:x.preview_url,updated_at:new Date().toISOString()}).eq("id",id);
+  if(upError)return json({error:"Modification du produit impossible"},500);
+  const {data:oldLinks,error:oldError}=await c.from("emp_download_links").select("id,position").eq("product_id",id).eq("active",true).order("position",{ascending:true});
+  if(oldError)return json({error:"Produit modifié, mais impossible de charger ses liens"},500);
+  for(let i=0;i<x.download_links.length;i++){
+   const old=oldLinks?.[i];
+   const result=old
+    ?await c.from("emp_download_links").update({download_url:x.download_links[i],position:i,active:true}).eq("id",old.id)
+    :await c.from("emp_download_links").insert({product_id:id,download_url:x.download_links[i],position:i,active:true});
+   if(result.error)return json({error:"Produit modifié, mais erreur lors de l'enregistrement des liens"},500);
+  }
+  const obsolete=(oldLinks||[]).slice(x.download_links.length).map((l:any)=>l.id);
+  if(obsolete.length){const {error:deactivateError}=await c.from("emp_download_links").update({active:false}).in("id",obsolete);if(deactivateError)return json({error:"Produit modifié, mais certains anciens liens n'ont pas pu être désactivés"},500)}
+  return json({ok:true});
+ }
+ if(method==="DELETE"){
+  const {data:prod,error:findError}=await c.from("emp_products").select("id").eq("id",id).maybeSingle();
+  if(findError||!prod)return json({error:"Produit introuvable"},404);
+  const {count,error:ordersError}=await c.from("emp_orders").select("id",{count:"exact",head:true}).eq("product_id",id);
+  if(ordersError)return json({error:"Impossible de vérifier les commandes associées"},500);
+  if((count||0)>0){
+   const {error}=await c.from("emp_products").update({published:false,updated_at:new Date().toISOString()}).eq("id",id);
+   if(error)return json({error:"Désactivation du produit impossible"},500);
+   return json({ok:true,archived:true});
+  }
+  const {error}=await c.from("emp_products").delete().eq("id",id);
+  if(error){
+   const {error:archiveError}=await c.from("emp_products").update({published:false,updated_at:new Date().toISOString()}).eq("id",id);
+   if(archiveError)return json({error:"Suppression impossible"},500);
+   return json({ok:true,archived:true});
+  }
+  return json({ok:true,archived:false});
+ }
+ return json({error:"Méthode non autorisée"},405);
+}
+if(p==="admin/products"&&method==="GET"){if(!(await admin()))return json({error:"Non autorisé"},401);const {data,error}=await db().from("emp_products").select("id,name,published").eq("published",true).order("created_at",{ascending:false});if(error)return json({error:"Erreur serveur"},500);return json(data||[])}
 if(p==="admin/products"&&method==="POST"){if(!(await admin()))return json({error:"Non autorisé"},401);let b:any;try{b=await req.json()}catch{return json({error:"JSON invalide"},400)}const v=productInput.safeParse(b);if(!v.success)return json({error:"Données invalides"},400);const c=db(),x=v.data,{data:prod,error}=await c.from("emp_products").insert({name:x.name,price_ariary:x.price_ariary,price_eur_cents:x.price_eur_cents,preview_url:x.preview_url,published:true}).select("id,name").single();if(error||!prod)return json({error:"Enregistrement impossible"},500);const {error:le}=await c.from("emp_download_links").insert(x.download_links.map((url,i)=>({product_id:prod.id,download_url:url,position:i,active:true})));if(le){await c.from("emp_products").delete().eq("id",prod.id);return json({error:"Erreur liens"},500)}return json(prod,201)}
 if((p==="payments/stripe"||p==="payments/papi")&&method==="POST"){const f=await req.formData(),id=String(f.get("productId")||""),mail=email.safeParse(String(f.get("email")||""));if(!/^[0-9a-f-]{36}$/i.test(id)||!mail.success)return NextResponse.redirect(new URL("/payment/failed",req.url),303);const isPapi=p.endsWith("papi"),provider=String(f.get("provider")||""),phone=String(f.get("phoneNumber")||"").trim(),temporaryCode=String(f.get("temporaryCode")||"").trim();if(isPapi&&(!["MVOLA","ORANGE_MONEY","AIRTEL_MONEY"].includes(provider)||!/^[+0-9(). -]{8,24}$/.test(phone)||(provider==="ORANGE_MONEY"&&(!temporaryCode||temporaryCode.length>64))))return NextResponse.redirect(new URL("/payment/failed",req.url),303);try{const currency=p.endsWith("stripe")?"EUR":"AR",{p:prod,o}=await order(id,mail.data,currency);if(currency==="EUR"){const s=await stripe().checkout.sessions.create({mode:"payment",customer_email:mail.data,line_items:[{quantity:1,price_data:{currency:"eur",unit_amount:o.amount,product_data:{name:prod.name}}}],metadata:{order_id:o.id,order_number:o.order_number},success_url:new URL(req.url).origin+"/payment/success?session_id={CHECKOUT_SESSION_ID}",cancel_url:new URL(req.url).origin+"/payment/failed"});const {error:sessionSaveError}=await db().from("emp_orders").update({provider_payment_id:s.id}).eq("id",o.id).eq("status","pending");if(sessionSaveError||!s.url)throw Error("Stripe session could not be saved");return NextResponse.redirect(s.url,303)}const e=env();if(!e.papiKey||!e.site)throw Error("Configuration Papi manquante");const body:any={paymentMethod:provider,amount:o.amount,currency:"MGA",reference:o.order_number,description:"Commande "+o.order_number,notificationUrl:e.site+"/api/webhooks/papi",clientName:"Edit Market Pro",payerEmail:mail.data,phoneNumber:phone,lang:"fr"};if(provider==="ORANGE_MONEY")body.temporaryCode=temporaryCode;const res=await fetch("https://app.papi.mg/engine/api/v1/payments",{method:"POST",headers:{"Token":e.papiKey,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});if(!res.ok)throw Error("Papi init failed");const payload=await res.json() as any,d=payload.data;if(!d||d.reference!==o.order_number||Number(d.amount)!==Number(o.amount)||d.currency!=="MGA"||d.paymentMethod!==provider||typeof d.notificationToken!=="string"||!d.notificationToken||!["PENDING","SUCCESS","FAILED"].includes(d.paymentStatus))throw Error("Invalid Papi response");const {error:saveError}=await db().from("emp_orders").update({provider_payment_id:d.notificationToken,status:d.paymentStatus==="FAILED"?"failed":"pending"}).eq("id",o.id).eq("status","pending");if(saveError)throw Error("Papi reference could not be saved");if(d.paymentStatus==="FAILED")return NextResponse.redirect(new URL("/payment/failed",req.url),303);return NextResponse.redirect(new URL("/payment/papi/pending?order="+encodeURIComponent(o.id)+"&provider="+encodeURIComponent(provider),req.url),303)}catch{return NextResponse.redirect(new URL("/payment/failed",req.url),303)}}
 if(p==="webhooks/stripe"&&method==="POST"){const raw=await req.text(),sig=req.headers.get("stripe-signature");if(!sig||!env().stripeHook)return json({error:"signature required"},400);let ev;try{ev=stripe().webhooks.constructEvent(raw,sig,env().stripeHook)}catch{return json({error:"invalid signature"},400)}if(ev.type==="checkout.session.completed"){const s=ev.data.object as any;if(s.payment_status==="paid"&&s.mode==="payment"&&s.metadata?.order_id){const {data:o}=await db().from("emp_orders").select("id,amount,currency,payment_provider,provider_payment_id,customer_email,status").eq("id",s.metadata.order_id).maybeSingle();const paidAmount=Number(s.amount_total),paidCurrency=String(s.currency||"").toUpperCase(),mail=String(s.customer_details?.email||s.customer_email||"").toLowerCase(),pi=typeof s.payment_intent==="string"?s.payment_intent:s.payment_intent?.id||s.id;if(!o||!(o.status==="pending"||o.status==="paid")||o.payment_provider!=="stripe"||o.currency!=="EUR"||paidCurrency!=="EUR"||paidAmount!==Number(o.amount)||mail!==String(o.customer_email).toLowerCase()||(o.status==="pending"&&String(o.provider_payment_id||"")!==String(s.id))||(o.status==="paid"&&String(o.provider_payment_id||"")!==String(pi)))return json({error:"payment mismatch"},400);const done=await paid(o.id,String(pi),"stripe",ev.id);if(done){const {data:pr}=await db().from("emp_products").select("name").eq("id",done.o.product_id).single();await receiptOnce(done.o,pr?.name||"Produit",done.t,"Stripe")}}}return json({received:true})}
@@ -11,4 +63,4 @@ if(p==="webhooks/papi"&&method==="POST"){const raw=await req.text(),header=req.h
 if(p[0]==="download"&&p.length===3&&method==="POST"){const [,t,lid]=p;if(!/^[A-Za-z0-9_-]{40,60}$/.test(t)||!/^[0-9a-f-]{36}$/i.test(lid))return new Response("Lien expiré",{status:410});const {data,error}=await db().rpc("emp_consume_download_link",{p_token_hash:hash(t),p_link_id:lid});if(error||!data)return new Response("Lien expiré",{status:410,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});try{const u=new URL(String(data));if(!["https:","http:"].includes(u.protocol))throw Error();return NextResponse.redirect(u,{status:303,headers:{"Cache-Control":"no-store, private","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer"}})}catch{return new Response("Lien expiré",{status:410})}}
 return json({error:"Not found"},404)}
 export async function GET(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}
-export async function POST(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}
+export async function POST(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}\nexport async function PUT(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}\nexport async function DELETE(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}
