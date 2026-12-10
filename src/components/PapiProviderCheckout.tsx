@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import CheckoutActivityGraph from "@/components/CheckoutActivityGraph";
 
 type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY"};
 export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider}:Props){
@@ -16,10 +17,11 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
-    <div className="mobile-provider-card"><span className="checkout-eyebrow">PAYMENT METHOD</span><div className="mobile-provider-brand"><span className="mobile-provider-symbol">{orange?"O":"A"}</span><div><strong>{brand}</strong><small>via PAPI.MG</small></div><span className="mobile-provider-check">✓</span></div><div className="mobile-provider-price"><span>Total to pay</span><strong>{price}</strong></div><div className="mobile-provider-steps"><div><i>1</i><span>Enter your payment details</span></div><div><i>2</i><span>Confirm the payment on your phone</span></div><div><i>3</i><span>We verify your payment securely</span></div></div></div>
+    <CheckoutActivityGraph/>
    </section>
    <section className="checkout-form-column">
     <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> MADAGASCAR</span><h1>Pay with <em>{orange?"Orange Money":"Airtel Money"}.</em></h1><p>Complete your details to initiate your secure Mobile Money payment.</p></div>
+    <div className="mobile-provider-card"><span className="checkout-eyebrow">PAYMENT METHOD</span><div className="mobile-provider-brand"><span className="mobile-provider-symbol">{orange?"O":"A"}</span><div><strong>{brand}</strong><small>via PAPI.MG</small></div><span className="mobile-provider-check">✓</span></div><div className="mobile-provider-price"><span>Total to pay</span><strong>{price}</strong></div><div className="mobile-provider-steps"><div><i>1</i><span>Enter your payment details</span></div><div><i>2</i><span>Confirm the payment on your phone</span></div><div><i>3</i><span>We verify your payment securely</span></div></div></div>
     <div className="checkout-order-card"><div><span className="checkout-eyebrow">ORDER SUMMARY</span><strong>{productName}</strong><small>Digital product · Access after payment confirmation</small></div><div className="checkout-price">{price}</div></div>
     <form action="/api/payments/papi" method="post" className="checkout-form" onSubmit={()=>setSending(true)}>
      <input type="hidden" name="productId" value={productId}/><input type="hidden" name="provider" value={provider}/>
