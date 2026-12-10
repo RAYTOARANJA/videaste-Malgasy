@@ -7,12 +7,12 @@ export const dynamic="force-dynamic";
 const providers=["MVOLA","ORANGE_MONEY","AIRTEL_MONEY"];
 
 const operatorCards=[
- {key:"ORANGE_MONEY",name:"Orange Money",priceLabel:"Orange Money",logoClass:"orange",logoPath:"/payment-logos/orange-money.png"},
- {key:"MVOLA",name:"MVola",priceLabel:"MVola",logoClass:"mvola",logoPath:"/payment-logos/mvola.png"},
- {key:"AIRTEL_MONEY",name:"Airtel Money",priceLabel:"Airtel Money",logoClass:"airtel",logoPath:"/payment-logos/airtel-money.png"},
+ {key:"ORANGE_MONEY",name:"Orange Money",logoClass:"orange"},
+ {key:"MVOLA",name:"MVola",logoClass:"mvola"},
+ {key:"AIRTEL_MONEY",name:"Airtel Money",logoClass:"airtel"},
 ];
 
-const pageStyles = String.raw\`
+const pageStyles = String.raw`
 .papi-selection{position:relative;isolation:isolate;min-height:100vh;padding-bottom:64px}
 .papi-selection:before,.papi-selection:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
 .papi-selection:before{width:460px;height:460px;top:12%;left:-330px;background:radial-gradient(circle,rgba(255,145,48,.09),transparent 68%)}
@@ -39,12 +39,12 @@ const pageStyles = String.raw\`
 .papi-return{display:inline-flex;align-items:center;gap:8px;color:#aab5ce;font-size:13px;transition:color .2s}
 .papi-return:hover{color:#fff}
 .papi-return:before{content:"←";font-size:17px}
-@keyframes papi-border-rotate{to{--papi-angle:360deg}}
+@keyframes papi-border-rotate{to{transform:rotate(360deg)}}
 @keyframes papi-light-breathe{0%,100%{opacity:.48;transform:translate3d(-2%,0,0) scale(.94)}50%{opacity:.9;transform:translate3d(2%,-5%,0) scale(1.08)}}
 @media(max-width:760px){.papi-operator-grid{grid-template-columns:1fr;max-width:460px;margin:28px auto 24px;gap:15px}.papi-operator-card{min-height:220px;padding:22px 18px;display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:start;align-content:center;column-gap:19px;row-gap:8px;text-align:left}.papi-logo-slot{grid-column:1;grid-row:1/4;width:100px;height:100px;align-self:center}.papi-operator-name,.papi-operator-action,.papi-operator-price{grid-column:2}.papi-operator-name{align-self:end}.papi-operator-action{align-self:center}.papi-operator-price{align-self:start}}
 @media(max-width:420px){.papi-selection .hero{padding-top:28px}.papi-operator-card{min-height:190px;grid-template-columns:82px minmax(0,1fr);column-gap:15px;padding:19px 15px}.papi-logo-slot{width:82px;height:82px;border-radius:19px}.papi-operator-name{font-size:18px}.papi-operator-action{font-size:11px}.papi-operator-price{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.papi-operator-card,.papi-operator-card:before,.papi-operator-card:after,.papi-logo-slot{animation:none!important;transition:none!important}}
-\`;
+`;
 
 export default async function PapiPay({params,searchParams}:{params:Promise<{produit:string}>;searchParams:Promise<{provider?:string}>}){
  const {produit}=await params,{provider=""}=await searchParams;
