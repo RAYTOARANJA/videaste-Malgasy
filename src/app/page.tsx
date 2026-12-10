@@ -10,7 +10,8 @@ export default async function Home({searchParams}:HomeProps){
  const country=(requestHeaders.get("x-vercel-ip-country")||requestHeaders.get("cf-ipcountry")||"").toUpperCase();
  const isMadagascar=country==="MG",brandName=isMadagascar?"Vidéaste malgache":"Edit Market Pro";
  const query=(rawQuery||"").trim().slice(0,100);
- const {data:assetRow}=await db().from("emp_design_assets").select("logo_url,homepage_fonts").eq("id",1).maybeSingle();\n const {data:settingRow}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
+ const {data:assetRow}=await db().from("emp_design_assets").select("logo_url,homepage_fonts").eq("id",1).maybeSingle();
+ const {data:settingRow}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
  const settings={...defaults,...(settingRow?.settings||{})};
  let productQuery=db().from("emp_products").select("id,name,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,original_price_ariary,original_price_eur_cents").eq("published",true).order("created_at",{ascending:false});
  if(query)productQuery=productQuery.ilike("name","%"+query.replace(/[%,]/g," ")+"%");
