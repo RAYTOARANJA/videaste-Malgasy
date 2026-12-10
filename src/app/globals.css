@@ -486,3 +486,21 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 .product-gallery-nav button:hover{border-color:rgba(110,235,255,.55);background:rgba(110,235,255,.08)}
 @media(max-width:700px){.product-gallery{gap:10px;padding:4px 0}.product-gallery-arrow{width:36px;height:36px;font-size:24px}.product-gallery-arrow.previous{left:9px}.product-gallery-arrow.next{right:9px}.product-gallery-controls{gap:8px}.product-gallery-count{font-size:10px}.product-gallery-nav button{width:31px;height:31px}}
 @media(prefers-reduced-motion:reduce){.product-gallery-track,.product-gallery-arrow,.product-gallery-dots button{transition:none!important}}
+
+
+/* Per-category background videos: video stays inside the card, content stays above it */
+.explore-category-card:has(.explore-category-bg-video){position:relative;overflow:hidden}
+.explore-category-bg-video{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.explore-category-image:has(.explore-category-bg-video):after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(4,7,17,.06) 15%,rgba(4,7,17,.18) 48%,rgba(4,7,17,.84) 100%);pointer-events:none}
+.explore-category-image:has(.explore-category-bg-video) img,
+.explore-category-image:has(.explore-category-bg-video) .explore-category-placeholder{position:relative;z-index:0}
+.explore-category-image:has(.explore-category-bg-video) .explore-category-open{z-index:4}
+.explore-category-card:has(.explore-category-bg-video) .explore-category-meta{position:absolute;left:18px;right:18px;bottom:17px;z-index:4;padding:0;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.explore-category-card:has(.explore-category-bg-video) .explore-category-meta b{font-size:13px;color:#fff}
+.explore-category-card:has(.explore-category-bg-video) .explore-category-meta span{color:rgba(255,255,255,.82)}
+.category-hero{isolation:isolate}
+.category-hero-bg-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.48;pointer-events:none}
+.category-hero:has(.category-hero-bg-video):after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,10,22,.9),rgba(7,10,22,.48) 65%,rgba(7,10,22,.35));pointer-events:none}
+.category-hero:has(.category-hero-bg-video) .category-hero-copy,
+.category-hero:has(.category-hero-bg-video) .category-hero-art{z-index:1}
+@media(prefers-reduced-motion:reduce){.explore-category-bg-video,.category-hero-bg-video{display:none}}
