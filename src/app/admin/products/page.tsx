@@ -1,9 +1,9 @@
 "use client";
 import {useEffect,useState} from "react";
-type Category={id:string;title:string;slug:string;subcategories:string[];visible?:boolean};
+import {DEFAULT_CATEGORIES,Category} from "@/lib/categories";
 export default function Products(){
   const [categories,C]=useState<Category[]>([]),[categorySlug,CS]=useState(""),[subcategory,SS]=useState("");
-  useEffect(()=>{fetch("/api/explorer",{cache:"no-store"}).then(r=>r.json()).then(d=>{const list=Array.isArray(d.categories)?d.categories.filter((x:Category)=>x&&x.visible!==false):[];C(list);if(list.length)CS(old=>old||list[0].slug)}).catch(()=>{});},[]);
+  useEffect(()=>{fetch("/api/explorer",{cache:"no-store"}).then(r=>r.json()).then(d=>{const list=Array.isArray(d.categories)&&d.categories.length?d.categories.filter((x:Category)=>x&&x.visible!==false):DEFAULT_CATEGORIES;C(list);if(list.length)CS(old=>old||list[0].slug)}).catch(()=>{});},[]);
   const activeCategory=categories.find(c=>c.slug===categorySlug);
   const [name,N]=useState(""),[description,DESC]=useState(""),[ar,A]=useState(""),[eur,E]=useState(""),[oldAr,OA]=useState(""),[oldEur,OE]=useState(""),[preview,V]=useState(""),[imageUrl,I]=useState(""),[uploading,U]=useState(false),[links,D]=useState([""]),[msg,M]=useState(""),[busy,B]=useState(false);
   async function save(e:React.FormEvent){
