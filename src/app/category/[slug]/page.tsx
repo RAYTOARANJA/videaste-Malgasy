@@ -23,11 +23,11 @@ export default async function CategoryPage({params,searchParams}:Props){
   const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
   const q=(rawQ||"").trim().slice(0,100);
   const subcategory=subcategories.includes(rawSub||"")?(rawSub||""):"";
-  let query=db().from("emp_products").select("id,name,image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).or("category_slug.eq."+slug+",category_slug.is.null").not("preview_url","is",null).order("created_at",{ascending:false}).limit(120);
+  let query=db().from("emp_products").select("id,name,image_url,preview_image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).or("category_slug.eq."+slug+",category_slug.is.null").order("created_at",{ascending:false}).limit(120);
   if(q)query=query.ilike("name","%"+q.replace(/[%,]/g," ")+"%");
   if(subcategory)query=query.eq("subcategory",subcategory);
   const {data}=await query;
-  let products=(data||[]).filter(p=>p.category_slug===slug||(!p.category_slug&&matchesCategory(p.name,category))).filter(p=>typeof p.preview_url==="string"&&p.preview_url.trim().length>0);
+  let products=(data||[]).filter(p=>p.category_slug===slug||(!p.category_slug&&matchesCategory(p.name,category))).filter(p=>(typeof p.preview_url==="string"&&p.preview_url.trim().length>0)||(typeof p.preview_image_url==="string"&&p.preview_image_url.trim().length>0));
   if(sort==="name")products=[...products].sort((a,b)=>a.name.localeCompare(b.name));
   if(sort==="oldest")products=[...products].sort((a,b)=>new Date(a.created_at).getTime()-new Date(b.created_at).getTime());
   return <main className="category-shell">
@@ -52,8 +52,8 @@ export default async function CategoryPage({params,searchParams}:Props){
       </form>
     </section>
     {subcategories.length>0&&<section className="category-subcategory-section"><div className="category-subcategory-heading"><div><span>PARCOURIR</span><h2>Sous-catégories</h2></div><a href={"/category/"+encodeURIComponent(slug)}>Tout afficher</a></div><div className="category-subcategory-pills"><a className={!subcategory?"active":""} href={"/category/"+encodeURIComponent(slug)+(q?"?q="+encodeURIComponent(q):"")}>Tout</a>{subcategories.map(s=><a key={s} className={subcategory===s?"active":""} href={"/category/"+encodeURIComponent(slug)+"?"+(q?"q="+encodeURIComponent(q)+"&":"")+"subcategory="+encodeURIComponent(s)}>{s}</a>)}</div></section>}
-    <section className="category-results"><div className="category-results-heading"><div><span>RESSOURCES VIDÉO</span><h2>{subcategory||"Toutes les ressources"}</h2></div><span className="category-count">{products.length} aperçu{products.length===1?"":"s"}</span></div>
-      {products.length?<div className="category-video-grid">{products.map(p=><article className="category-video-card" key={p.id}><VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url}/><a className="category-view-product" href={"/product/"+p.id} aria-label="Voir le produit" title="Voir le produit">◉</a></article>)}</div>:<div className="explore-no-results"><span>⌕</span><h3>Aucune ressource trouvée</h3><p>Essaie un autre mot-clé ou sélectionne une autre sous-catégorie.</p><a href={"/category/"+encodeURIComponent(slug)}>Effacer les filtres</a></div>}
+    <section className="category-results"><div className="category-results-heading"><div><span>APERÇUS DES PRODUITS</span><h2>{subcategory||"Toutes les ressources"}</h2></div><span className="category-count">{products.length} aperçu{products.length===1?"":"s"}</span></div>
+      {products.length?<div className="category-video-grid">{products.map(p=><article className="category-video-card" key={p.id}><VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url} previewImageUrl={p.preview_image_url}/><a className="category-view-product" href={"/product/"+p.id} aria-label="Voir le produit" title="Voir le produit">◉</a></article>)}</div>:<div className="explore-no-results"><span>⌕</span><h3>Aucune ressource trouvée</h3><p>Essaie un autre mot-clé ou sélectionne une autre sous-catégorie.</p><a href={"/category/"+encodeURIComponent(slug)}>Effacer les filtres</a></div>}
     </section>
     <footer className="explore-footer"><span>© Edit Market Pro</span><span>Ressources créatives pour vos projets.</span></footer>
   </main>;
