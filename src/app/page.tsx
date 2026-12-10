@@ -24,7 +24,7 @@ export default async function Home({searchParams}:HomeProps){
  return <main className={settings.animations===false?"home-shell":"home-shell home-animated"}>
   <header className="home-header">
    <a className="home-brand" href="/" aria-label="Edit Market Pro — Accueil"><span className="home-brand-mark">E</span><span>{brandName}</span></a>
-   <nav className="home-nav" aria-label="Navigation principale"><a href="#products">{settings.nav_explore}</a><a href="#products">{settings.nav_products}</a></nav>
+   <nav className="home-nav" aria-label="Navigation principale"><a href="/explore">{settings.nav_explore}</a><a href="#products">{settings.nav_products}</a></nav>
    <a className="home-admin" href="/admin">Administration <span aria-hidden="true">↗</span></a>
   </header>
   <section className="home-search-wrap" aria-label="Recherche de produits">
