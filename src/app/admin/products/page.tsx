@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-type Category={id:string;title:string;slug:string;subcategories:string[]};
+type Category={id:string;title:string;slug:string;subcategories:string[];visible?:boolean};
 export default function Products(){
   const [categories,C]=useState<Category[]>([]),[categorySlug,CS]=useState(""),[subcategory,SS]=useState("");
   useEffect(()=>{fetch("/api/explorer",{cache:"no-store"}).then(r=>r.json()).then(d=>{const list=Array.isArray(d.categories)?d.categories.filter((x:Category)=>x&&x.visible!==false):[];C(list);if(list.length)CS(old=>old||list[0].slug)}).catch(()=>{});},[]);
