@@ -1,5 +1,6 @@
 import {db} from "@/lib/server";
 import {getPreview} from "@/lib/preview";
+import VideoPreviewCard from "@/components/VideoPreviewCard";
 import {headers} from "next/headers";
 export const dynamic="force-dynamic";
 type HomeProps={searchParams:Promise<{q?:string}>};
@@ -44,7 +45,7 @@ export default async function Home({searchParams}:HomeProps){
   </section>
   <section className="home-products" id="products">
    <div className="home-section-heading"><div><span className="home-eyebrow">{settings.section_eyebrow}</span><h2>{query?"Résultats de recherche":settings.section_title}</h2><p>{query?"Résultats correspondant à « "+query+" ».":settings.section_description}</p></div><span className="home-count">{products.length} produit{products.length===1?"":"s"}</span></div>
-   {products.filter(p=>p.preview_url&&preview(p.preview_url)).length?<div className="home-video-grid">{products.filter(p=>p.preview_url).map((p)=>{const media=preview(p.preview_url!);if(!media)return null;return <div className="home-video-frame" key={p.id}>{media.isMp4?<video autoPlay muted loop playsInline controls preload="metadata"><source src={media.src} type="video/mp4"/></video>:<iframe src={media.src} title="Aperçu vidéo" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>}</div>}).filter(Boolean)}</div>:<div className="home-empty"><span>⌕</span><h3>{query?"Aucune vidéo trouvée":settings.empty_heading}</h3><p>{query?"Essayez un autre mot-clé.":"Les vidéos de présentation apparaîtront ici dès qu’elles seront ajoutées aux produits."}</p>{query?<a href="/" className="home-clear-search">Effacer la recherche</a>:null}</div>}
+   {products.filter(p=>p.preview_url&&preview(p.preview_url)).length?<div className="home-video-grid">{products.filter(p=>p.preview_url&&preview(p.preview_url)).map(p=><VideoPreviewCard key={p.id} previewUrl={p.preview_url!} imageUrl={p.image_url} className="home-video-frame"/>)}</div>:<div className="home-empty"><span>⌕</span><h3>{query?"Aucune vidéo trouvée":settings.empty_heading}</h3><p>{query?"Essayez un autre mot-clé.":"Les vidéos de présentation apparaîtront ici dès qu’elles seront ajoutées aux produits."}</p>{query?<a href="/" className="home-clear-search">Effacer la recherche</a>:null}</div>}
   </section>
   <footer className="home-footer"><a className="home-brand" href="/"><span className="home-brand-mark">E</span><span>{brandName}</span></a><span>{settings.footer_note}</span><span>© {new Date().getFullYear()} Edit Market Pro</span></footer>
  </main>;
