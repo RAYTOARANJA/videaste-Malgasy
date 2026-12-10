@@ -1,6 +1,7 @@
 import {notFound,redirect} from "next/navigation";
 import {db} from "@/lib/server";
 import PapiProviderCheckout from "@/components/PapiProviderCheckout";
+import MvolaCheckoutPanel from "@/components/MvolaCheckoutPanel";
 
 export const dynamic="force-dynamic";
 const providers=["MVOLA","ORANGE_MONEY","AIRTEL_MONEY"];
@@ -24,18 +25,5 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
  if(provider==="AIRTEL_MONEY"||provider==="ORANGE_MONEY"){
   return <PapiProviderCheckout productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} provider={provider}/>;
  }
- const label="MVola";
- return <main className="wrap">
-  <header className="top"><b className="logo">Papi.mg</b> · {label} · Paiement sécurisé</header>
-  <section className="hero grid">
-   <div className="panel"><h1>{p.name}</h1>{p.image_url?<img src={p.image_url} alt={"Miniature — "+p.name} style={{display:"block",width:"100%",aspectRatio:"16 / 9",objectFit:"cover",borderRadius:14}}/>:<div className="video" style={{display:"grid",placeItems:"center",aspectRatio:"16 / 9",color:"var(--muted)"}}>Miniature non disponible</div>}</div>
-   <div className="panel stack"><h2>{label}</h2><p>Clients de Madagascar · Paiement 100 % sécurisé</p><h2>{price} Ar</h2>
-    <form action="/api/payments/papi" method="post" className="stack"><input type="hidden" name="productId" value={p.id}/><input type="hidden" name="provider" value={provider}/>
-     <label className="field">Adresse email obligatoire<input type="email" name="email" required maxLength={254}/></label>
-     <label className="field">Numéro {label}<input type="tel" name="phoneNumber" required minLength={8} maxLength={24} placeholder="+261..." pattern="[+0-9(). -]{8,24}"/></label>
-     <button className="btn">Confirmer le paiement</button>
-    </form><a href={"/pay/"+p.id+"/papi"}>Changer de moyen de paiement</a>
-   </div>
-  </section>
- </main>;
+ return <MvolaCheckoutPanel productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"}/>;
 }
