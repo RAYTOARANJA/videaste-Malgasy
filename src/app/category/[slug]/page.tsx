@@ -10,7 +10,8 @@ type Props={params:Promise<{slug:string}>;searchParams:Promise<{q?:string;subcat
 export default async function CategoryPage({params,searchParams}:Props){
   const [{slug},{q:rawQ,subcategory:rawSub,sort}]=await Promise.all([params,searchParams]);
   const {data:settings}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
-  const saved=Array.isArray(settings?.settings?.categories)?settings.settings.categories:[];\n  const categories=(saved.length?saved:DEFAULT_CATEGORIES) as Category[];
+  const saved=Array.isArray(settings?.settings?.categories)?settings.settings.categories:[];
+  const categories=(saved.length?saved:DEFAULT_CATEGORIES) as Category[];
   const category=categories.find(c=>c.slug===slug&&c.visible!==false);
   if(!category)notFound();
   const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
