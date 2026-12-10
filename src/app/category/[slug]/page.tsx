@@ -1,16 +1,16 @@
 import {notFound} from "next/navigation";
 import {db} from "@/lib/server";
+import {DEFAULT_CATEGORIES,Category} from "@/lib/categories";
 import VideoPreviewCard from "@/components/VideoPreviewCard";
 
 export const dynamic="force-dynamic";
 
-type Category={id:string;title:string;slug:string;image_url:string;description:string;visible:boolean;subcategories?:string[]};
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{q?:string;subcategory?:string;sort?:string}>};
 
 export default async function CategoryPage({params,searchParams}:Props){
   const [{slug},{q:rawQ,subcategory:rawSub,sort}]=await Promise.all([params,searchParams]);
   const {data:settings}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
-  const categories=(Array.isArray(settings?.settings?.categories)?settings.settings.categories:[]) as Category[];
+  const saved=Array.isArray(settings?.settings?.categories)?settings.settings.categories:[];\n  const categories=(saved.length?saved:DEFAULT_CATEGORIES) as Category[];
   const category=categories.find(c=>c.slug===slug&&c.visible!==false);
   if(!category)notFound();
   const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
