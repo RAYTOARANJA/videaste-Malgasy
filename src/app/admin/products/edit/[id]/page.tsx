@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {useParams,useRouter} from "next/navigation";
-type Category={id:string;title:string;slug:string;subcategories:string[]};
+type Category={id:string;title:string;slug:string;subcategories:string[];visible?:boolean};
 type Product={id:string;name:string;category_slug?:string|null;subcategory?:string|null;description:string;price_ariary:number;price_eur_cents:number;original_price_ariary:number|null;original_price_eur_cents:number|null;preview_url:string;image_url:string;download_links:string[]};
 export default function EditProduct(){
  const params=useParams<{id:string}>(),router=useRouter(),id=params.id;
