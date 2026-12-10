@@ -1,0 +1,33 @@
+import {NextRequest,NextResponse} from "next/server";
+import {admin,db,json} from "@/lib/server";
+import {z} from "zod";
+export const dynamic="force-dynamic";
+const settingsSchema=z.object({
+ eyebrow:z.string().trim().max(90).default("L’univers des créateurs"),
+ hero_title:z.string().trim().min(1).max(140),
+ hero_highlight:z.string().trim().max(100),
+ hero_description:z.string().trim().max(500),
+ hero_cta:z.string().trim().max(70),
+ section_eyebrow:z.string().trim().max(90),
+ section_title:z.string().trim().max(120),
+ section_description:z.string().trim().max(300),
+ floating_tag:z.string().trim().max(90),
+ footer_note:z.string().trim().max(180),
+ hero_images:z.array(z.string().trim().max(2048)).length(3),
+ featured_product_ids:z.array(z.string().uuid()).max(24),
+ animations:z.boolean().default(true)
+});
+export async function GET(){
+ const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
+ if(error)return json({error:"Impossible de charger le design."},500);
+ return NextResponse.json(data?.settings||{},{headers:{"Cache-Control":"no-store"}});
+}
+export async function PUT(req:NextRequest){
+ if(!(await admin()))return json({error:"Non autorisé"},401);
+ let body:unknown;try{body=await req.json()}catch{return json({error:"Données invalides."},400)}
+ const parsed=settingsSchema.safeParse(body);
+ if(!parsed.success)return json({error:"Vérifie les champs du design."},400);
+ const {error}=await db().from("emp_homepage_settings").upsert({id:1,settings:parsed.data,updated_at:new Date().toISOString()},{onConflict:"id"});
+ if(error){console.error("[homepage-settings]",error);return json({error:"Enregistrement impossible."},500)}
+ return json({ok:true});
+}
