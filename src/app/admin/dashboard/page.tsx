@@ -4,7 +4,7 @@ const groups=[{name:"MENU",items:[["⌂","Dashboard","/admin/dashboard"],["＋",
 const actions=[["＋","Publier un produit","Ajouter une ressource au marketplace.","/admin/products","violet"],["▤","Gérer les produits","Consulter et modifier les produits publiés.","/admin/products/list","pink"],["✦","Personnaliser le site","Modifier les pages, visuels et couleurs.","/admin/design","blue"],["▦","Catégories","Organiser les catégories et sous-catégories.","/admin/explorer","green"]];
 export default function AdminDashboard(){
  const [date,setDate]=useState("");
- useEffect(()=>{setDate(new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date()));},[]);
+ useEffect(()=>{setDate(new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date()));fetch("/api/admin/explorer",{cache:"no-store"}).then(r=>{if(r.status===401)location.href="/admin";}).catch(()=>{});},[]);
  async function logout(){try{await fetch("/api/admin/logout",{method:"POST"});}finally{location.href="/admin";}}
  return <main className="emp-dashboard"><aside className="emp-sidebar">
  <a className="emp-brand" href="/admin/dashboard"><span className="emp-brand-mark">E</span><span><b>Edit Market Pro</b><small>ADMIN WORKSPACE</small></span></a>
