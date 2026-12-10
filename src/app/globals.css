@@ -409,3 +409,50 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 .explore-search-subcategory select{max-width:170px;padding:5px 0;border:0;background:transparent;color:#eef2ff;font-size:11px;outline:none}
 .explore-search-subcategory select option{background:#151a2b;color:#fff}
 @media(max-width:700px){.explore-search-subcategory{grid-column:1/-1;grid-row:2;padding:8px 9px;border-left:0;border-top:1px solid rgba(169,181,255,.15)}.explore-search-input{grid-row:3!important}.explore-search>button{grid-row:3!important}}
+
+
+/* Natural dimensions for image-only product previews across the storefront */
+.video-preview-card.video-preview-image{
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+  cursor:default;
+  background:transparent;
+}
+.video-preview-card.video-preview-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  transform:none;
+  filter:none;
+}
+.home-video-frame:has(>.video-preview-image){
+  height:auto;
+  aspect-ratio:auto;
+}
+.explore-product-visual.video-preview-image{
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+}
+.explore-product-visual.video-preview-image img{
+  height:auto;
+  object-fit:contain;
+}
+.category-video-card:has(.video-preview-image){
+  height:auto;
+  aspect-ratio:auto;
+}
+.category-video-card .video-preview-image{
+  height:auto;
+  aspect-ratio:auto;
+}
+.product-preview-image{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+}
