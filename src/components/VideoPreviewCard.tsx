@@ -2,7 +2,7 @@
 
 import {useState} from "react";
 
-type Props={previewUrl:string;imageUrl?:string|null;className?:string};
+type Props={previewUrl?:string|null;imageUrl?:string|null;previewImageUrl?:string|null;className?:string};
 
 function getVideoSource(url:string){
   try{
@@ -27,10 +27,10 @@ function getVideoSource(url:string){
   }catch{return null}
 }
 
-export default function VideoPreviewCard({previewUrl,imageUrl,className=""}:Props){
+export default function VideoPreviewCard({previewUrl,imageUrl,previewImageUrl,className=""}:Props){
   const [playing,setPlaying]=useState(false);
-  const media=getVideoSource(previewUrl);
-  if(!media)return null;
+  const media=previewUrl?getVideoSource(previewUrl):null;
+  if(!media){const image=previewImageUrl||imageUrl;if(!image)return null;return <div className={className+" video-preview-card video-preview-image"}><img src={image} alt="Aperçu du produit" loading="lazy"/></div>}
   const poster=imageUrl||media.thumbnail;
   if(playing){
     if(media.isMp4)return <div className={className+" video-preview-card"}><video src={media.src} controls autoPlay playsInline preload="metadata"/></div>;
