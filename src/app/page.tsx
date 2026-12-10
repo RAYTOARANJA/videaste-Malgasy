@@ -12,11 +12,11 @@ export default async function Home({searchParams}:HomeProps){
  const query=(rawQuery||"").trim().slice(0,100);
  const {data:settingRow}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
  const settings={...defaults,...(settingRow?.settings||{})};
- let productQuery=db().from("emp_products").select("id,name,image_url,preview_url,price_ariary,price_eur_cents,original_price_ariary,original_price_eur_cents").eq("published",true).order("created_at",{ascending:false});
+ let productQuery=db().from("emp_products").select("id,name,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,original_price_ariary,original_price_eur_cents").eq("published",true).order("created_at",{ascending:false});
  if(query)productQuery=productQuery.ilike("name","%"+query.replace(/[%,]/g," ")+"%");
  const {data:allProducts}=await productQuery;
  const selected=Array.isArray(settings.featured_product_ids)?settings.featured_product_ids:[];
- const products=(query?(allProducts||[]):selected.length?(allProducts||[]).filter(p=>selected.includes(p.id)).sort((a,b)=>selected.indexOf(a.id)-selected.indexOf(b.id)):(allProducts||[])).filter(p=>Boolean(p.preview_url));
+ const products=(query?(allProducts||[]):selected.length?(allProducts||[]).filter(p=>selected.includes(p.id)).sort((a,b)=>selected.indexOf(a.id)-selected.indexOf(b.id)):(allProducts||[])).filter(p=>Boolean(p.preview_url||p.preview_image_url));
  const heroProducts=(allProducts||[]).filter(p=>p.image_url).slice(0,3);
  const heroImages=Array.isArray(settings.hero_images)?settings.hero_images:[];
  const formatAr=(n:number)=>new Intl.NumberFormat("fr-FR").format(n)+" Ar";
@@ -45,7 +45,7 @@ export default async function Home({searchParams}:HomeProps){
   </section>
   <section className="home-products" id="products">
    <div className="home-section-heading"><div><span className="home-eyebrow">{settings.section_eyebrow}</span><h2>{query?"Résultats de recherche":settings.section_title}</h2><p>{query?"Résultats correspondant à « "+query+" ».":settings.section_description}</p></div><span className="home-count">{products.length} produit{products.length===1?"":"s"}</span></div>
-   {products.filter(p=>p.preview_url&&preview(p.preview_url)).length?<div className="home-video-grid">{products.filter(p=>p.preview_url&&preview(p.preview_url)).map(p=><VideoPreviewCard key={p.id} previewUrl={p.preview_url!} imageUrl={p.image_url} className="home-video-frame"/>)}</div>:<div className="home-empty"><span>⌕</span><h3>{query?"Aucune vidéo trouvée":settings.empty_heading}</h3><p>{query?"Essayez un autre mot-clé.":"Les vidéos de présentation apparaîtront ici dès qu’elles seront ajoutées aux produits."}</p>{query?<a href="/" className="home-clear-search">Effacer la recherche</a>:null}</div>}
+   {products.filter(p=>(p.preview_url&&preview(p.preview_url))||p.preview_image_url).length?<div className="home-video-grid">{products.filter(p=>(p.preview_url&&preview(p.preview_url))||p.preview_image_url).map(p=><VideoPreviewCard key={p.id} previewUrl={p.preview_url} imageUrl={p.image_url} previewImageUrl={p.preview_image_url} className="home-video-frame"/>)}</div>:<div className="home-empty"><span>⌕</span><h3>{query?"Aucun aperçu trouvé":settings.empty_heading}</h3><p>{query?"Essayez un autre mot-clé.":"Les aperçus vidéo ou image apparaîtront ici dès qu’ils seront ajoutés aux produits."}</p>{query?<a href="/" className="home-clear-search">Effacer la recherche</a>:null}</div>}
   </section>
   <footer className="home-footer"><a className="home-brand" href="/"><span className="home-brand-mark">E</span><span>{brandName}</span></a><span>{settings.footer_note}</span><span>© {new Date().getFullYear()} Edit Market Pro</span></footer>
  </main>;
