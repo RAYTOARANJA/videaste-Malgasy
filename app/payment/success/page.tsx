@@ -1,13 +1,14 @@
 import {redirect} from "next/navigation";
-import {db,downloadToken,paid,receiptOnce,stripe} from "@/lib/server";
+import {db,paid,receiptOnce,stripe} from "@/lib/server";
 export const dynamic="force-dynamic";
 export const revalidate=0;
 export default async function Success({searchParams}:{searchParams:Promise<{session_id?:string}>}){
  const {session_id=""}=await searchParams;
  if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(session_id))return <Pending/>;
+ let downloadPath="";
  try{
   const s=await stripe().checkout.sessions.retrieve(session_id);
-  if(s.status!=="complete"||s.payment_status!=="paid"||s.mode!=="payment"||!s.metadata?.order_id) return <Pending/>;
+  if(s.status!=="complete"||s.payment_status!=="paid"||s.mode!=="payment"||!s.metadata?.order_id)return <Pending/>;
   const orderId=String(s.metadata.order_id),paymentId=typeof s.payment_intent==="string"?s.payment_intent:s.payment_intent?.id||"";
   if(!paymentId)return <Pending/>;
   const {data:o}=await db().from("emp_orders").select("id,order_number,product_id,customer_email,currency,amount,payment_provider,status,provider_payment_id").eq("id",orderId).maybeSingle();
@@ -17,10 +18,9 @@ export default async function Success({searchParams}:{searchParams:Promise<{sess
   if(!done)return <Pending/>;
   const {data:p}=await db().from("emp_products").select("name").eq("id",done.o.product_id).maybeSingle();
   try{await receiptOnce(done.o,p?.name||"Produit",done.t,"Stripe")}catch{/* Le webhook Stripe pourra retenter l'envoi du reçu. */}
-  redirect("/download/"+done.t);
- }catch(error){
-  if(error&&typeof error==="object"&&"digest" in error&&String((error as any).digest).startsWith("NEXT_REDIRECT"))throw error;
-  return <Pending/>;
- }
+  downloadPath="/download/"+done.t;
+ }catch{return <Pending/>;}
+ if(downloadPath)redirect(downloadPath);
+ return <Pending/>;
 }
 function Pending(){return <main className="wrap"><header className="top"><b>EDIT MARKET PRO</b><span className="muted">Paiement sécurisé</span></header><section className="hero"><div className="panel status-card"><div className="status-mark">✓</div><p className="muted">PAIEMENT REÇU · VALIDATION SERVEUR</p><h1>Confirmation en cours</h1><p>Nous vérifions la confirmation officielle de Stripe. Cette page s'actualisera automatiquement. Votre espace de téléchargement sera ouvert uniquement après validation du paiement.</p><meta httpEquiv="refresh" content="5"/></div></section></main>}
