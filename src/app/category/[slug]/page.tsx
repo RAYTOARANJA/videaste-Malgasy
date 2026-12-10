@@ -36,7 +36,7 @@ export default async function CategoryPage({params,searchParams}:Props){
       <nav className="category-breadcrumb"><a href="/explore">Explorer</a><span>/</span><strong>{category.title}</strong></nav>
       <a className="explore-account" href="/explore">Toutes les catégories ↗</a>
     </header>
-    <section className="category-hero">
+    <section className="category-hero">{category.background_video_url&&<video className="category-hero-bg-video" src={category.background_video_url} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/>}
       <div className="category-hero-copy"><span className="explore-eyebrow">EDIT MARKET PRO · CATÉGORIE</span><h1>{category.title}</h1><p>{category.description||"Explorez les ressources créatives de cette catégorie."}</p></div>
       {category.image_url&&<div className="category-hero-art"><img src={category.image_url} alt=""/></div>}
     </section>
