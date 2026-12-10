@@ -4,6 +4,12 @@ import {DEFAULT_CATEGORIES,Category} from "@/lib/categories";
 import VideoPreviewCard from "@/components/VideoPreviewCard";
 
 export const dynamic="force-dynamic";
+function matchesCategory(name:string,category:Category){
+ const n=name.toLowerCase();
+ const words=(category.title+" "+category.slug).toLowerCase().replace(/[-_]/g," ").split(/\\s+/).filter(x=>x.length>2);
+ return words.some(w=>n.includes(w))||(category.slug==="video-templates"&&/template|transition|intro|outro|lower third|slideshow|title|opener/i.test(n))||(category.slug==="motion-graphics"&&/motion|graphic|animation/i.test(n))||(category.slug==="sound-effects"&&/sound|effect|sfx/i.test(n));
+}
+
 
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{q?:string;subcategory?:string;sort?:string}>};
 
@@ -17,11 +23,11 @@ export default async function CategoryPage({params,searchParams}:Props){
   const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
   const q=(rawQ||"").trim().slice(0,100);
   const subcategory=subcategories.includes(rawSub||"")?(rawSub||""):"";
-  let query=db().from("emp_products").select("id,name,image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).eq("category_slug",slug).order("created_at",{ascending:false}).limit(72);
+  let query=db().from("emp_products").select("id,name,image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).or("category_slug.eq."+slug+",category_slug.is.null").not("preview_url","is",null).order("created_at",{ascending:false}).limit(120);
   if(q)query=query.ilike("name","%"+q.replace(/[%,]/g," ")+"%");
   if(subcategory)query=query.eq("subcategory",subcategory);
   const {data}=await query;
-  let products=data||[];
+  let products=(data||[]).filter(p=>p.category_slug===slug||(!p.category_slug&&matchesCategory(p.name,category))).filter(p=>typeof p.preview_url==="string"&&p.preview_url.trim().length>0);
   if(sort==="name")products=[...products].sort((a,b)=>a.name.localeCompare(b.name));
   if(sort==="oldest")products=[...products].sort((a,b)=>new Date(a.created_at).getTime()-new Date(b.created_at).getTime());
   return <main className="category-shell">
