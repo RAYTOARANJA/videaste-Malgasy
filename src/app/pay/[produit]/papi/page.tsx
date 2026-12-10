@@ -55,8 +55,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
   <style>{pageStyles}</style>
   <header className="top"><b className="logo">Papi.mg</b><span>· Paiement sécurisé</span></header>
   <section className="hero">
-   <h1>{p.name}</h1><p>Choisis ton service Mobile Money · {price} Ar</p>
-   {p.image_url?<img src={p.image_url} alt={"Miniature — "+p.name} style={{display:"block",width:"100%",maxWidth:680,aspectRatio:"16 / 9",objectFit:"cover",borderRadius:16,margin:"18px auto"}}/>:<div className="panel" style={{aspectRatio:"16 / 9",maxWidth:680,margin:"18px auto",display:"grid",placeItems:"center"}}>Miniature non disponible</div>}
+   <p>Choisis ton service Mobile Money · {price} Ar</p>
    <div className="papi-operator-grid">{operatorCards.map(item=><a className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
     <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Emplacement du logo "+item.name}/>
     <strong className="papi-operator-name">{item.name}</strong>
