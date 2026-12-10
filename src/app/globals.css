@@ -393,3 +393,12 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 @media(max-width:1000px){.category-shell{width:calc(100% - 40px)}.category-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.category-shell{width:calc(100% - 28px)}.category-topbar{height:66px;gap:12px}.category-topbar .explore-brand{font-size:13px}.category-breadcrumb{gap:6px;font-size:10px}.category-topbar>.explore-account{display:none}.category-hero{min-height:175px;margin:17px 0;padding:22px;border-radius:15px}.category-hero h1{font-size:32px}.category-hero p{max-width:100%;font-size:11px}.category-hero-art{width:60%;opacity:.2}.category-toolbar{align-items:stretch;flex-direction:column;gap:9px}.category-search{min-height:54px}.category-search button{padding:10px 11px;font-size:10px}.category-sort{justify-content:space-between}.category-sort select{flex:1;max-width:none}.category-subcategory-section{padding:15px;margin-bottom:22px}.category-subcategory-pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.category-subcategory-pills::-webkit-scrollbar{display:none}.category-subcategory-pills a{flex:none;white-space:nowrap}.category-results{padding-top:19px}.category-video-grid{grid-template-columns:1fr;gap:13px}.category-view-product{opacity:1;transform:none;width:31px;height:31px}.category-subcategory-heading h2,.category-results-heading h2{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.category-video-card,.category-subcategory-pills a,.category-view-product{transition:none!important}}
+
+/* Filtres de sélection des produits et vidéos de preview dans l'administration */
+.preview-product-filters{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(2,minmax(150px,1fr));gap:12px;margin:18px 0 12px}
+.preview-product-filters .field{min-width:0}
+.preview-product-filters input,.preview-product-filters select{width:100%;min-width:0;padding:12px 13px;border:1px solid rgba(169,181,255,.2);border-radius:11px;background:rgba(5,9,21,.68);color:var(--text);font:inherit}
+.preview-product-filters select option{background:#151a2b;color:#fff}
+.preview-product-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#aab5ce;font-size:11px}
+.preview-product-summary span{padding:6px 9px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:700px){.preview-product-filters{grid-template-columns:1fr;gap:9px}.preview-product-summary{align-items:flex-start;flex-direction:column}}
