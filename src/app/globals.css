@@ -1032,3 +1032,7 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 .admin-preview-hint{font-size:11px;color:#9ca3af;margin:12px 2px 0}
 .emp-logo-strip-controls{display:flex;align-items:center;gap:12px;max-width:100%;padding:0 12px}.emp-logo-strip-controls>button{flex:0 0 34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.06);color:inherit;cursor:pointer}.emp-logo-strip-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;scrollbar-width:none}.emp-logo-strip-track::-webkit-scrollbar{display:none}.emp-logo-strip-track>.emp-logo-tile{flex:0 0 clamp(130px,18vw,210px);scroll-snap-align:start}
 @media(max-width:700px){.admin-live-preview{padding:12px}.adp-login{grid-template-columns:1fr}.emp-logo-strip-controls{gap:6px}.emp-logo-strip-controls>button{flex-basis:30px}}
+
+
+.homepage-section-sort{display:grid;gap:8px}.homepage-section-sort-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.035);cursor:grab}.homepage-section-sort-item:active{cursor:grabbing}.homepage-section-sort-item>span{font-size:20px;color:#b9f36b}.homepage-section-sort-item small{margin-left:auto;color:#9ca3af}
+.emp-home-sections{display:flex;flex-direction:column}
