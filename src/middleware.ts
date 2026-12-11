@@ -6,14 +6,15 @@ export async function middleware(request:NextRequest){
  const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_PUBLISHABLE_KEY;
  const path=request.nextUrl.pathname;
  const adminPage=path.startsWith("/admin/");
+ if(adminPage&&(!url||!key)){const target=request.nextUrl.clone();target.pathname="/admin";target.search="";const redirect=NextResponse.redirect(target);redirect.headers.set("Cache-Control","no-store, no-cache, must-revalidate, private");redirect.headers.set("Pragma","no-cache");redirect.headers.set("Expires","0");return redirect}
  if(url&&key){
   const supabase=createServerClient(url,key,{cookies:{getAll(){return request.cookies.getAll()},setAll(values){values.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});values.forEach(({name,value,options})=>response.cookies.set(name,value,options))}}});
   if(adminPage){
    const {data,error}=await supabase.auth.getUser();
    let authorized=!error&&data.user?.email?.toLowerCase()==="editmarketpronew@gmail.com";
    if(authorized){
-    const {data:aal,error:aalError}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    authorized=!aalError&&aal?.currentLevel==="aal2";
+    const [{data:aal,error:aalError},{data:factors,error:factorError}]=await Promise.all([supabase.auth.mfa.getAuthenticatorAssuranceLevel(),supabase.auth.mfa.listFactors()]);
+    authorized=!aalError&&!factorError&&aal?.currentLevel==="aal2"&&(factors?.totp||[]).some((factor:any)=>factor.status==="verified");
    }
    if(!authorized){const target=request.nextUrl.clone();target.pathname="/admin";target.search="";const redirect=NextResponse.redirect(target);redirect.headers.set("Cache-Control","no-store, no-cache, must-revalidate, private");redirect.headers.set("Pragma","no-cache");redirect.headers.set("Expires","0");return redirect}
   }else{await supabase.auth.getUser()}
