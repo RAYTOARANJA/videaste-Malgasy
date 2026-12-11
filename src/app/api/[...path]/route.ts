@@ -153,6 +153,9 @@ if(p==="downloads/consume"&&method==="POST"){
  if(!result?.download_url)return json({error:"Ce lien a déjà été utilisé ou n’est plus disponible."},409);
  try{const target=new URL(result.download_url);if(!["http:","https:"].includes(target.protocol))throw Error()}
  catch{return json({error:"Lien de téléchargement invalide"},502)}
+ if(req.headers.get("accept")?.includes("application/json")){
+  return NextResponse.json({url:result.download_url,remaining:Number(result.remaining)},{headers:{"Cache-Control":"no-store, private","X-Robots-Tag":"noindex, nofollow"}});
+ }
  return NextResponse.redirect(result.download_url,{status:303,headers:{"Cache-Control":"no-store, private","X-Robots-Tag":"noindex, nofollow"}});
 }
 return json({error:"Not found"},404)}
