@@ -10,7 +10,9 @@ const settingsSchema=z.object({
  section_eyebrow:z.string().trim().max(90),section_title:z.string().trim().max(120),section_description:z.string().trim().max(300),
  floating_tag:z.string().trim().max(90),footer_note:z.string().trim().max(180),
  product_view_label:z.string().trim().max(60),empty_heading:z.string().trim().max(100),empty_description:z.string().trim().max(180),
- hero_background_video_url:z.string().trim().max(2048).default(""),\n feature_cards:z.array(z.object({title:z.string().trim().max(100),description:z.string().trim().max(300),media_url:z.string().trim().max(2048)})).length(3).default([{title:"Process Automation",description:"",media_url:""},{title:"Performance Analytics",description:"",media_url:""},{title:"Creative Strategy",description:"",media_url:""}]),\n hero_images:z.array(z.string().trim().max(2048)).length(3),featured_product_ids:z.array(z.string().uuid()).max(24),animations:z.boolean()
+ hero_background_video_url:z.string().trim().max(2048).default(""),
+ feature_cards:z.array(z.object({title:z.string().trim().max(100),description:z.string().trim().max(300),media_url:z.string().trim().max(2048)})).length(3).default([{title:"Process Automation",description:"",media_url:""},{title:"Performance Analytics",description:"",media_url:""},{title:"Creative Strategy",description:"",media_url:""}]),
+ hero_images:z.array(z.string().trim().max(2048)).length(3),featured_product_ids:z.array(z.string().uuid()).max(24),animations:z.boolean()
 });
 export async function GET(){
  const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
