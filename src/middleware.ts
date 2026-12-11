@@ -1,3 +1,33 @@
-import {NextRequest,NextResponse} from "next/server";import {createServerClient} from "@supabase/ssr";
-export async function middleware(request:NextRequest){let response=NextResponse.next({request});const url=process.env.SUPABASE_URL;const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_PUBLISHABLE_KEY;if(url&&key){const supabase=createServerClient(url,key,{cookies:{getAll(){return request.cookies.getAll()},setAll(values){values.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});values.forEach(({name,value,options})=>response.cookies.set(name,value,options));response.headers.set("Cache-Control","private, no-store");response.headers.set("Expires","0");response.headers.set("Pragma","no-cache")}}});await supabase.auth.getUser()}response.headers.set("X-Content-Type-Options","nosniff");response.headers.set("X-Frame-Options","SAMEORIGIN");response.headers.set("Referrer-Policy","strict-origin-when-cross-origin");response.headers.set("Permissions-Policy","camera=(), microphone=(), geolocation=()");return response}
+import {NextRequest,NextResponse} from "next/server";
+import {createServerClient} from "@supabase/ssr";
+export async function middleware(request:NextRequest){
+ let response=NextResponse.next({request});
+ const url=process.env.SUPABASE_URL;
+ const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_PUBLISHABLE_KEY;
+ const path=request.nextUrl.pathname;
+ const adminPage=path.startsWith("/admin/");
+ if(url&&key){
+  const supabase=createServerClient(url,key,{cookies:{getAll(){return request.cookies.getAll()},setAll(values){values.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});values.forEach(({name,value,options})=>response.cookies.set(name,value,options))}}});
+  if(adminPage){
+   const {data,error}=await supabase.auth.getUser();
+   let authorized=!error&&data.user?.email?.toLowerCase()==="editmarketpronew@gmail.com";
+   if(authorized){
+    const {data:aal,error:aalError}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    authorized=!aalError&&aal?.currentLevel==="aal2";
+   }
+   if(!authorized){const target=request.nextUrl.clone();target.pathname="/admin";target.search="";const redirect=NextResponse.redirect(target);redirect.headers.set("Cache-Control","no-store, no-cache, must-revalidate, private");redirect.headers.set("Pragma","no-cache");redirect.headers.set("Expires","0");return redirect}
+  }else{await supabase.auth.getUser()}
+ }
+ if(path==="/admin"||adminPage||path.startsWith("/api/admin/")){
+  response.headers.set("Cache-Control","no-store, no-cache, must-revalidate, private");
+  response.headers.set("Pragma","no-cache");
+  response.headers.set("Expires","0");
+  response.headers.set("Vary","Cookie");
+ }
+ response.headers.set("X-Content-Type-Options","nosniff");
+ response.headers.set("X-Frame-Options","SAMEORIGIN");
+ response.headers.set("Referrer-Policy","strict-origin-when-cross-origin");
+ response.headers.set("Permissions-Policy","camera=(), microphone=(), geolocation=()");
+ return response;
+}
 export const config={matcher:["/((?!_next/static|_next/image|favicon.ico).*)"]};
