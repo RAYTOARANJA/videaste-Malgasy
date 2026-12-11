@@ -19,7 +19,38 @@ if(p==="admin/products/image-upload"&&method==="POST"){
 }
 if(p==="explorer"&&method==="GET"){const {data,error}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();if(error)return json({error:"Impossible de charger Explorer"},500);return NextResponse.json(data?.settings||{categories:[]},{headers:{"Cache-Control":"no-store"}})}
 if(p==="admin/explorer"&&method==="GET"){if(!(await admin()))return json({error:"Non autorisé"},401);const {data,error}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();if(error)return json({error:"Impossible de charger les catégories"},500);return json(data?.settings||{categories:[]})}
-if(p==="admin/explorer"&&method==="PUT"){if(!(await admin()))return json({error:"Non autorisé"},401);let b:any;try{b=await req.json()}catch{return json({error:"Données invalides"},400)}if(!b||!Array.isArray(b.categories)||b.categories.length>40)return json({error:"Liste de catégories invalide"},400);const seen=new Set<string>();for(const c of b.categories){if(!c||typeof c.id!=="string"||c.id.length>80||typeof c.title!=="string"||!c.title.trim()||c.title.length>60||typeof c.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug)||c.slug.length>60||seen.has(c.slug)||typeof c.image_url!=="string"||c.image_url.length>2048||typeof c.description!=="string"||c.description.length>140||typeof c.visible!=="boolean"||!Array.isArray(c.subcategories)||c.subcategories.length>60||c.subcategories.some((s:any)=>typeof s!=="string"||!s.trim()||s.length>60)||new Set(c.subcategories.map((s:string)=>s.trim().toLowerCase())).size!==c.subcategories.length)return json({error:"Vérifie le titre, l’identifiant, les sous-catégories, l’image et la visibilité de chaque catégorie."},400);seen.add(c.slug);if(c.image_url){try{const u=new URL(c.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL de miniature est invalide."},400)}}if(typeof c.background_video_url!=="undefined"&&(typeof c.background_video_url!=="string"||c.background_video_url.length>2048))return json({error:"Le lien de vidéo est invalide."},400);if(c.background_video_url){try{const u=new URL(c.background_video_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Le lien de vidéo doit être une URL HTTP ou HTTPS valide."},400)}}}const {error}=await db().from("emp_explorer_settings").upsert({id:1,settings:{categories:b.categories},updated_at:new Date().toISOString()},{onConflict:"id"});if(error){console.error("[explorer-settings]",error);return json({error:"Enregistrement impossible"},500)}return json({ok:true})}
+if(p==="admin/explorer"&&method==="PUT"){
+ if(!(await admin()))return json({error:"Non autorisé"},401);
+ let b:any;try{b=await req.json()}catch{return json({error:"Données invalides"},400)}
+ if(!b||!Array.isArray(b.categories)||b.categories.length>40)return json({error:"Liste de catégories invalide"},400);
+ const seen=new Set<string>();
+ for(const c of b.categories){
+  if(!c||typeof c.id!=="string"||c.id.length>80||typeof c.title!=="string"||!c.title.trim()||c.title.length>60||typeof c.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug)||c.slug.length>60||seen.has(c.slug)||typeof c.image_url!=="string"||c.image_url.length>2048||typeof c.description!=="string"||c.description.length>140||typeof c.visible!=="boolean"||!Array.isArray(c.subcategories)||c.subcategories.length>60||c.subcategories.some((v:any)=>typeof v!=="string"||!v.trim()||v.length>60)||new Set(c.subcategories.map((v:string)=>v.trim().toLowerCase())).size!==c.subcategories.length)return json({error:"Vérifie le titre, l’identifiant, les sous-catégories, l’image et la visibilité de chaque catégorie."},400);
+  seen.add(c.slug);
+  if(c.image_url){try{const u=new URL(c.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL de miniature est invalide."},400)}}
+  if(typeof c.background_video_url!=="undefined"&&(typeof c.background_video_url!=="string"||c.background_video_url.length>2048))return json({error:"Le lien de vidéo est invalide."},400);
+  if(c.background_video_url){try{const u=new URL(c.background_video_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Le lien de vidéo doit être une URL HTTP ou HTTPS valide."},400)}}
+ }
+ const current=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
+ if(current.error)return json({error:"Impossible de lire les réglages Explorer."},500);
+ const previous=current.data?.settings||{};
+ let cards=Array.isArray(previous.featured_cards)?previous.featured_cards:[];
+ if(Object.prototype.hasOwnProperty.call(b,"featured_cards")){
+  if(!Array.isArray(b.featured_cards)||b.featured_cards.length>16)return json({error:"Liste des cartes produits invalide."},400);
+  const ids:string[]=[];
+  for(const card of b.featured_cards){
+   if(!card||typeof card.id!=="string"||card.id.length>80||typeof card.product_id!=="string"||!/^[0-9a-f-]{36}$/i.test(card.product_id)||typeof card.image_url!=="string"||card.image_url.length>2048||typeof card.title!=="string"||card.title.length>100||typeof card.subtitle!=="string"||card.subtitle.length>160||typeof card.visible!=="boolean")return json({error:"Vérifie l’image, le titre et le produit associé à chaque carte."},400);
+   if(card.image_url){try{const u=new URL(card.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL d’image de carte est invalide."},400)}}
+   ids.push(card.product_id);
+  }
+  if(new Set(ids).size!==ids.length)return json({error:"Un même produit ne peut être associé qu’à une seule carte."},400);
+  if(ids.length){const {data:published,error}=await db().from("emp_products").select("id").in("id",ids).eq("published",true);if(error)return json({error:"Impossible de vérifier les produits associés."},500);const valid=new Set((published||[]).map((x:any)=>x.id));if(ids.some(id=>!valid.has(id)))return json({error:"Un produit associé n’est plus publié. Choisis un autre produit."},400)}
+  cards=b.featured_cards;
+ }
+ const {error}=await db().from("emp_explorer_settings").upsert({id:1,settings:{...previous,categories:b.categories,featured_cards:cards},updated_at:new Date().toISOString()},{onConflict:"id"});
+ if(error){console.error("[explorer-settings]",error);return json({error:"Enregistrement impossible"},500)}
+ return json({ok:true});
+}
 if(p==="admin/explorer/image-upload"&&method==="POST"){if(!(await admin()))return json({error:"Non autorisé"},401);const form=await req.formData(),file=form.get("file");if(!(file instanceof File))return json({error:"Aucune image reçue"},400);const allowed=new Set(["image/jpeg","image/png","image/webp","image/avif"]);if(!allowed.has(file.type)||file.size<1||file.size>5*1024*1024)return json({error:"Formats autorisés : JPG, PNG, WEBP ou AVIF, 5 Mo maximum."},400);const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"} as Record<string,string>)[file.type],key=randomUUID()+"."+ext;const {error}=await db().storage.from("explorer-category-assets").upload(key,await file.arrayBuffer(),{contentType:file.type,upsert:false,cacheControl:"31536000"});if(error){console.error("[explorer-category-upload]",error);return json({error:"Impossible d’enregistrer cette image."},500)}const {data}=db().storage.from("explorer-category-assets").getPublicUrl(key);return json({url:data.publicUrl},201)}
 if(p.startsWith("admin/products/")&&p.split("/").length===3){
  const id=p.split("/")[2];
