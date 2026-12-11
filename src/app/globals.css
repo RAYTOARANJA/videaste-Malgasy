@@ -980,3 +980,20 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 @media(prefers-reduced-motion:reduce){
   .explore-category-track .explore-category-card{transition:none}
 }
+
+
+/* Explorer featured product cards — keep the same media ratio and frame radius as existing product cards. */
+.explore-featured-section{margin:0 0 39px;padding:25px 0 0;border-top:1px solid rgba(169,181,255,.12)}
+.explore-featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.explore-featured-card{min-width:0;overflow:hidden;border:1px solid rgba(169,181,255,.14);border-radius:13px;background:linear-gradient(145deg,rgba(24,30,52,.88),rgba(12,16,31,.9));transition:transform .25s,border-color .25s,box-shadow .25s}
+.explore-featured-card:hover{transform:translateY(-4px);border-color:rgba(110,235,255,.38);box-shadow:0 18px 35px rgba(0,0,0,.25)}
+.explore-featured-visual{position:relative;overflow:hidden;aspect-ratio:16/10;background:#11182b}
+.explore-featured-visual>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.explore-featured-card:hover .explore-featured-visual>img{transform:scale(1.04)}
+.explore-featured-open{position:absolute;right:9px;bottom:9px;padding:7px 9px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(7,10,22,.78);font-size:9px;font-weight:750;opacity:0;transition:opacity .2s}
+.explore-featured-card:hover .explore-featured-open{opacity:1}
+.explore-featured-info{display:grid;gap:4px;padding:12px}
+.explore-featured-info b{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.explore-featured-info span{font-size:10px;line-height:1.5;color:#98a5c5}
+@media(max-width:900px){.explore-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.explore-featured-grid{gap:10px}.explore-featured-info{padding:10px}}
