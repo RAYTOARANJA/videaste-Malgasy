@@ -12,7 +12,15 @@ const settingsSchema=z.object({
  product_view_label:z.string().trim().max(60),empty_heading:z.string().trim().max(100),empty_description:z.string().trim().max(180),
  hero_background_video_url:z.string().trim().max(2048).default(""),
  feature_cards:z.array(z.object({title:z.string().trim().max(100),description:z.string().trim().max(300),media_url:z.string().trim().max(2048)})).length(3).default([{title:"Process Automation",description:"",media_url:""},{title:"Performance Analytics",description:"",media_url:""},{title:"Creative Strategy",description:"",media_url:""}]),
- hero_images:z.array(z.string().trim().max(2048)).length(3),featured_product_ids:z.array(z.string().uuid()).max(24),animations:z.boolean()
+ hero_images:z.array(z.string().trim().max(2048)).length(3),featured_product_ids:z.array(z.string().uuid()).max(24),animations:z.boolean(),logo_strip_items:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(100),description:z.string().trim().max(240).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional(),logo_url:z.string().trim().max(2048).optional(),slug:z.string().trim().max(100).optional(),format:z.enum(["portrait","landscape"]).optional()})).max(30).optional().default([]),
+ showcase_video_url:z.string().trim().max(2048).optional().default(""),
+ video_gallery_items:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(100),description:z.string().trim().max(240).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional()})).max(30).optional().default([]),
+ homepage_category_cards:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(100),description:z.string().trim().max(240).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional(),logo_url:z.string().trim().max(2048).optional(),slug:z.string().trim().max(100).optional(),format:z.enum(["portrait","landscape"])})).max(40).optional().default([]),
+ promo_cards:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(100),description:z.string().trim().max(240).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional()})).max(30).optional().default([]),
+ software_cards:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(100),description:z.string().trim().max(240).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional(),logo_url:z.string().trim().max(2048).optional()})).max(30).optional().default([]),
+ secondary_media_url:z.string().trim().max(2048).optional().default(""),
+ marquee_text:z.string().trim().max(300).optional().default(""),
+ signature_text:z.string().trim().max(100).optional().default("Edit Market Pro"),
 });
 export async function GET(){
  const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
