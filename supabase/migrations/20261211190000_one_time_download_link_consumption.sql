@@ -8,6 +8,8 @@ create table public.emp_order_download_links (
   constraint emp_order_download_links_url_check check (download_url ~* '^https?://')
 );
 
+create index emp_order_download_links_link_id_idx on public.emp_order_download_links(link_id);
+
 alter table public.emp_order_download_links enable row level security;
 revoke all on table public.emp_order_download_links from anon, authenticated;
 grant select, insert on table public.emp_order_download_links to service_role;
@@ -56,6 +58,8 @@ create table public.emp_download_link_consumptions (
   consumed_at timestamptz not null default now(),
   constraint emp_download_link_consumptions_order_link_key unique (order_id, link_id)
 );
+
+create index emp_download_link_consumptions_link_id_idx on public.emp_download_link_consumptions(link_id);
 
 alter table public.emp_download_link_consumptions enable row level security;
 revoke all on table public.emp_download_link_consumptions from anon, authenticated;
