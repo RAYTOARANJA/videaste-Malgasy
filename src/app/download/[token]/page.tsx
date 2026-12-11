@@ -1,4 +1,5 @@
 import {db,hash} from "@/lib/server";
+import DownloadLinks from "@/components/DownloadLinks";
 export const dynamic="force-dynamic";
 export const revalidate=0;
 
@@ -11,27 +12,31 @@ export default async function Download({params}:{params:Promise<{token:string}>}
   .eq("token_hash",hash(token)).maybeSingle();
  if(tokenError||!t||(t.emp_orders as any).status!=="paid")return <Unavailable/>;
 
+ const orderId=t.order_id;
  const productId=(t.emp_orders as any).product_id;
- const {data:links,error:linksError}=await c.from("emp_download_links")
-  .select("id,download_url,position").eq("product_id",productId)
-  .eq("active",true).order("position",{ascending:true});
- const available=(links||[]).filter((link)=> {
-  try { const url=new URL(link.download_url); return url.protocol==="https:"||url.protocol==="http:"; }
-  catch { return false; }
+ const [{data:links,error:linksError},{data:consumed,error:consumedError}]=await Promise.all([
+  c.from("emp_download_links").select("id,position,download_url")
+   .eq("product_id",productId).eq("active",true).order("position",{ascending:true}),
+  c.from("emp_download_link_consumptions").select("link_id").eq("order_id",orderId)
+ ]);
+ if(linksError||consumedError)return <Unavailable/>;
+ const used=new Set((consumed||[]).map((item:any)=>item.link_id));
+ const available=(links||[]).filter((link:any)=>{
+  try {const url=new URL(link.download_url);return !used.has(link.id)&&(url.protocol==="https:"||url.protocol==="http:")}
+  catch{return false}
  });
- if(linksError||!available.length)return <main className="wrap"><header className="top"><b>EDIT MARKET PRO</b></header><section className="hero"><div className="panel status-card"><div className="status-mark failed">!</div><h1>Lien de téléchargement indisponible</h1><p>Le lien du fichier n’est pas disponible pour le moment. Contactez notre support.</p><a className="btn secondary" href="mailto:editmarketpronew@gmail.com">Contacter le support</a></div></section></main>;
+ if(!available.length)return <Unavailable completed={used.size>0}/>;
 
  return <main className="wrap">
   <header className="top"><b>EDIT MARKET PRO</b><span className="muted">Téléchargement de votre achat</span></header>
   <section className="hero"><div className="panel download-card">
    <div className="status-mark">✓</div><p className="muted">PAIEMENT CONFIRMÉ</p><h1>Votre achat est prêt.</h1>
-   <p className="muted">Cliquez sur le bouton pour ouvrir directement votre lien de téléchargement.</p>
-   <div style={{marginTop:24}}>{available.map((link,i)=><div className="download-item" key={link.id}>
-    <div><b>Fichier {i+1}</b><div className="muted">Lien de téléchargement</div></div>
-    <a className="btn" href={link.download_url} target="_blank" rel="noopener noreferrer">Télécharger <span aria-hidden="true">↓</span></a>
-   </div>)}</div>
+   <p className="muted">Chaque lien peut être utilisé une seule fois. Le fichier s’ouvrira dans un nouvel onglet.</p>
+   <DownloadLinks token={token} links={available.map((link:any)=>({id:link.id,position:link.position}))}/>
   </div></section>
  </main>;
 }
 
-function Unavailable(){return <main className="wrap"><header className="top"><b>EDIT MARKET PRO</b></header><section className="hero"><div className="panel status-card"><div className="status-mark failed">×</div><h1>Lien indisponible</h1><p>Cette page de téléchargement est invalide ou la commande n’est pas confirmée. Si vous avez besoin d'aide, contactez notre support.</p><a className="btn secondary" href="mailto:editmarketpronew@gmail.com">Contacter le support</a></div></section></main>}
+function Unavailable({completed=false}:{completed?:boolean}){
+ return <main className="wrap"><header className="top"><b>EDIT MARKET PRO</b></header><section className="hero"><div className="panel status-card"><div className="status-mark failed">×</div><h1>{completed?"Téléchargements terminés":"Lien indisponible"}</h1><p>{completed?"Tous les liens de téléchargement de cette commande ont déjà été utilisés. Pour obtenir un nouvel accès, une nouvelle commande est nécessaire.":"Cette page de téléchargement est invalide ou la commande n’est pas confirmée. Si vous avez besoin d'aide, contactez notre support."}</p><a className="btn secondary" href="mailto:editmarketpronew@gmail.com">Contacter le support</a></div></section></main>
+}
