@@ -1,3 +1,5 @@
+"use client";
+import {useRef} from "react";
 import {DEFAULT_CATEGORIES} from "@/lib/categories";
 
 type MediaItem={id:string;title:string;description?:string;media_url:string;href?:string;logo_url?:string;slug?:string;format?:string};
@@ -23,6 +25,7 @@ function Marquee({children,reverse=false}:{children:React.ReactNode;reverse?:boo
  return <div className={"emp-marquee"+(reverse?" is-reverse":"")}><div className="emp-marquee-track">{children}{children}</div></div>;
 }
 export default function HomepageArtlistSections({settings}:{settings:Settings}){
+ const track=useRef<HTMLDivElement>(null);
  const defaults:MediaItem[]=DEFAULT_CATEGORIES.slice(0,6).map(c=>({id:c.id,title:c.title,description:c.description,media_url:c.image_url||"",slug:c.slug,format:"portrait"}));
  const logos=settings.logo_strip_items?.length?settings.logo_strip_items:Array.from({length:5},(_,i)=>({id:"logo-"+i,title:["Creative assets","Video templates","Motion design","Sound library","Creator tools"][i],media_url:""}));
  const categories=settings.homepage_category_cards?.length?settings.homepage_category_cards:defaults;
@@ -30,7 +33,7 @@ export default function HomepageArtlistSections({settings}:{settings:Settings}){
  const gallery=settings.video_gallery_items||[],promos=settings.promo_cards||[],software=settings.software_cards||[];
  const animated=settings.animations!==false;
  return <div className={"emp-home-sections"+(animated?" has-motion":"")}>
-  <section className="emp-logo-strip" aria-label="Univers créatif"><Marquee>{logos.map(item=><div className="emp-logo-tile" key={item.id}><div className="emp-logo-image"><Media url={item.media_url} title={item.title}/></div><span>{item.title}</span></div>)}</Marquee></section>
+  <section className="emp-logo-strip" aria-label="Univers créatif"><div className="emp-logo-strip-controls"><button type="button" aria-label="Défiler vers la gauche" onClick={()=>track.current?.scrollBy({left:-Math.max(240,(track.current?.clientWidth||400)*.72),behavior:"smooth"})}>←</button><div className="emp-logo-strip-track" ref={track}>{logos.map(item=><div className="emp-logo-tile" key={item.id}><div className="emp-logo-image"><Media url={item.media_url} title={item.title}/></div><span>{item.title}</span></div>)}</div><button type="button" aria-label="Défiler vers la droite" onClick={()=>track.current?.scrollBy({left:Math.max(240,(track.current?.clientWidth||400)*.72),behavior:"smooth"})}>→</button></div></section>
   {settings.showcase_video_url&&<section className="emp-showcase emp-wide-section"><div className="emp-showcase-frame"><Media url={settings.showcase_video_url} title="Présentation Edit Market Pro"/></div></section>}
   {gallery.length>0&&<section className="emp-gallery-section emp-wide-section"><SectionHeading eyebrow="À explorer" title="De nouvelles idées, à portée de clic." description="Des ressources et inspirations pour enrichir chaque projet."/><div className="emp-gallery-track">{gallery.map((item,i)=><a className="emp-gallery-card" href={item.href||"/explore"} key={item.id}><div className="emp-gallery-media"><Media url={item.media_url} title={item.title}/></div><div className="emp-gallery-copy"><span>0{i+1}</span><h3>{item.title}</h3>{item.description&&<p>{item.description}</p>}</div></a>)}</div></section>}
   <section className="emp-category-section emp-wide-section"><SectionHeading eyebrow="Explorer par univers" title="Tout pour votre prochain projet." description="Parcourez les catégories et trouvez les bons outils pour créer."/><div className="emp-category-grid">{categories.map((item,i)=><a className={"emp-category-card format-"+(item.format||"portrait")} href={item.href||("/category/"+(item.slug||""))} key={item.id}><div className="emp-category-media"><Media url={item.media_url} title={item.title}/><span className="emp-category-number">0{i+1}</span></div><div className="emp-category-info">{item.logo_url&&<img src={item.logo_url} alt="" loading="lazy"/>}<div><h3>{item.title}</h3>{item.description&&<p>{item.description}</p>}</div><span className="emp-category-arrow">↗</span></div></a>)}</div></section>
