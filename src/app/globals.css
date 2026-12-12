@@ -1126,3 +1126,44 @@ html body .papi-selection .papi-return:hover{color:#fff!important}
 .admin-workspace-content .design-hub-card strong,.admin-workspace-content .design-hub-head .product-kicker{color:#ddd!important}
 .admin-workspace-content input:focus,.admin-workspace-content textarea:focus,.admin-workspace-content select:focus{border-color:#ddd!important;box-shadow:0 0 0 3px rgba(255,255,255,.07)!important}
 @media(prefers-reduced-motion:reduce){.trust-home *,.checkout-page *,.papi-selection *{animation:none!important;transition:none!important}}
+
+
+/* Artlist monochrome finish for Explorer, editorial rails and category pages */
+.explore-shell,.category-shell{color:#f5f5f5!important}
+.explore-topbar,.category-topbar{border-color:rgba(255,255,255,.13)!important}
+.explore-brand-mark{background:#eee!important;color:#111!important;border-radius:8px!important}
+.explore-main-nav a,.category-breadcrumb,.explore-search-category span{color:#aaa!important}
+.explore-main-nav a.active:after{background:#eee!important}
+.explore-search,.explore-search-category select,.explore-sort select,.category-search,.category-sort{
+  background:#141414!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none!important;color:#f4f4f4!important
+}
+.explore-search input,.category-search input{background:transparent!important;color:#f4f4f4!important}
+.explore-search button,.category-search button{background:#eee!important;color:#111!important;border-radius:6px!important}
+.explore-category-card,.explore-product-card,.explore-product-tile,.explore-no-results{
+  background:#151515!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none!important
+}
+.explore-category-card:hover,.explore-product-card:hover,.explore-product-tile:hover{
+  border-color:rgba(255,255,255,.48)!important;box-shadow:0 16px 38px rgba(0,0,0,.35)!important
+}
+.explore-category-card h3,.explore-product-card h3,.explore-section-title h2{color:#f5f5f5!important}
+.explore-category-card p,.explore-product-card p,.explore-section-title>span{color:#aaa!important}
+.explore-account,.explore-sort,.explore-filter{color:#ddd!important}
+.explore-eyebrow,.category-hero .explore-eyebrow{color:#c7c7c7!important}
+.category-hero{background:#151515!important;border-color:rgba(255,255,255,.14)!important;border-radius:14px!important}
+.category-hero p{color:#aaa!important}
+.category-toolbar,.category-search,.category-sort{border-color:rgba(255,255,255,.14)!important}
+.category-product-card,.category-product-grid article{background:#151515!important;border-color:rgba(255,255,255,.13)!important}
+.category-product-card:hover{border-color:rgba(255,255,255,.48)!important}
+.explore-no-results{color:#eee!important}
+
+/* Explorer editorial hero: neutral UI framing, preserve the colours of actual media */
+.explorer-editorial{color:#f5f5f5!important}
+.ex-hero-stage{background:#111!important;border-color:rgba(255,255,255,.14)!important;border-radius:16px!important;box-shadow:0 28px 75px rgba(0,0,0,.35)!important}
+.ex-hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.08) 100%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 54%)!important}
+.ex-kicker{color:#ddd!important}
+.ex-hero-cta{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.4)!important;border-radius:7px!important}
+.ex-category-tile{background:rgba(18,18,18,.78)!important;border-color:rgba(255,255,255,.2)!important;border-radius:10px!important}
+.ex-category-tile:hover,.ex-category-tile.is-active{border-color:rgba(255,255,255,.7)!important;background:rgba(45,45,45,.88)!important}
+.ex-category-arrow,.ex-hero-progress span{color:#fff!important;background:#eee!important}
+.ex-intro-row,.ex-feature-card,.ex-product-card{border-color:rgba(255,255,255,.14)!important}
+.explore-shell .muted,.category-shell .muted{color:#aaa!important}
