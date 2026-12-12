@@ -78,7 +78,7 @@ if(p==="admin/explorer"&&method==="PUT"){
   if(ids.length){const {data:published,error}=await db().from("emp_products").select("id").in("id",ids).eq("published",true);if(error)return json({error:"Impossible de vérifier les produits associés."},500);const valid=new Set((published||[]).map((x:any)=>x.id));if(ids.some(id=>!valid.has(id)))return json({error:"Un produit associé n’est plus publié. Choisis un autre produit."},400)}
   cards=b.featured_cards;
  }
- const {error}=await db().from("emp_explorer_settings").upsert({id:1,settings:{...previous,categories:b.categories,featured_cards:cards},updated_at:new Date().toISOString()},{onConflict:"id"});
+ const {error}=await db().from("emp_explorer_settings").upsert({id:1,settings:{...previous,categories:b.categories,featured_cards:cards,...(b.settings&&typeof b.settings==="object"&&!Array.isArray(b.settings)?b.settings:{})},updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error){console.error("[explorer-settings]",error);return json({error:"Enregistrement impossible"},500)}
  return json({ok:true});
 }
