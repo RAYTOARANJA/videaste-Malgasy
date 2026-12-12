@@ -1,0 +1,21 @@
+import {NextRequest,NextResponse} from "next/server";
+import {admin,db} from "@/lib/server";
+import {z} from "zod";
+export const dynamic="force-dynamic";
+const image=z.string().trim().max(2048).refine(v=>!v||/^https?:\/\//i.test(v),"URL d’image invalide.");
+const section=z.object({
+ title:z.string().trim().max(180).optional(),
+ description:z.string().trim().max(1200).optional(),
+ instructions:z.string().trim().max(1200).optional(),
+ buttonText:z.string().trim().max(80).optional(),
+ imageUrl:image.optional(),
+ backgroundColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+ cardColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+ textColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+ accentColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+ logos:z.record(z.string(),image).optional()
+}).strict();
+const schema=z.object({payment:section,success:section,download:section}).strict();
+const defaults={payment:{title:"Choisis ton service Mobile Money",description:"Paiement sécurisé · Choisis ton opérateur",buttonText:"Continuer avec",backgroundColor:"#080d1b",cardColor:"#11182b",textColor:"#ffffff",accentColor:"#8b9cff",logos:{MVOLA:"",ORANGE_MONEY:"",AIRTEL_MONEY:""}},success:{title:"Paiement confirmé",description:"Merci pour votre achat. Votre téléchargement est prêt.",imageUrl:"",buttonText:"Accéder au téléchargement",accentColor:"#65d6a6"},download:{title:"Votre achat est prêt.",description:"Retrouvez ci-dessous vos liens de téléchargement.",instructions:"Cliquez sur le bouton pour récupérer votre fichier.",imageUrl:"",buttonText:"Télécharger",accentColor:"#8b9cff"}};
+export async function GET(){const {data,error}=await db().from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();if(error)return NextResponse.json({error:"Impossible de charger les réglages."},{status:500});return NextResponse.json(data?.settings||defaults,{headers:{"Cache-Control":"no-store"}})}
+export async function PUT(req:NextRequest){if(!(await admin()))return NextResponse.json({error:"Non autorisé"},{status:401});let body:unknown;try{body=await req.json()}catch{return NextResponse.json({error:"Données invalides."},{status:400})}const parsed=schema.safeParse(body);if(!parsed.success)return NextResponse.json({error:"Vérifie les champs et les liens d’images."},{status:400});const {error}=await db().from("emp_checkout_design_settings").upsert({id:1,settings:parsed.data,updated_at:new Date().toISOString()},{onConflict:"id"});if(error)return NextResponse.json({error:"Enregistrement impossible."},{status:500});return NextResponse.json({ok:true})}
