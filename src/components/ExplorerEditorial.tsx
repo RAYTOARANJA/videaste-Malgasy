@@ -16,7 +16,7 @@ export default function ExplorerEditorial({categories,featuredCards,products,set
  const [galleryIndexes,setGalleryIndexes]=useState<Record<string,number>>({});
  const current=visible[active]||visible[0];
  useEffect(()=>{if(visible.length<2)return;const id=window.setInterval(()=>setActive(v=>(v+1)%visible.length),8500);return()=>window.clearInterval(id)},[visible.length]);
- const byId=useMemo(()=>new Map(products.map(p=>[p.id,p])),[products]);
+ const byId=useMemo(()=>new Map<string,AnyRecord>(products.map(p=>[p.id,p] as [string,AnyRecord])),[products]);
  const heroProduct=byId.get(settings.hero_product_id)||products.find(p=>p.id===settings.hero_product_id);
  const bottomProduct=byId.get(settings.bottom_product_id)||products.find(p=>p.id===settings.bottom_product_id);
  const galleries=Array.isArray(settings.gallery_sections)?settings.gallery_sections:fallbackGallery;
