@@ -24,13 +24,16 @@ export default async function Download({params}:{params:Promise<{token:string}>}
   try {const url=new URL(link.download_url);return !used.has(link.link_id)&&(url.protocol==="https:"||url.protocol==="http:")}
   catch{return false}
  });
- if(!available.length)return <Unavailable completed={used.size>0}/>;\n const {data:designRow}=await c.from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();\n const successDesign=designRow?.settings?.success||{};\n const downloadDesign=designRow?.settings?.download||{};
+ if(!available.length)return <Unavailable completed={used.size>0}/>;
+ const {data:designRow}=await c.from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();
+ const successDesign=designRow?.settings?.success||{};
+ const downloadDesign=designRow?.settings?.download||{};
 
  return <main className="wrap">
   <header className="top"><b>EDIT MARKET PRO</b><span className="muted">Téléchargement de votre achat</span></header>
   <section className="hero"><div className="panel download-card" style={{borderColor:downloadDesign.accentColor||undefined}}>
-   <div className="status-mark">✓</div><p className="muted">PAIEMENT CONFIRMÉ</p><h1>Votre achat est prêt.</h1>
-   <p className="muted">Chaque lien peut être utilisé une seule fois. Le fichier s’ouvrira dans un nouvel onglet.</p>
+   <div className="status-mark" style={{color:successDesign.accentColor||undefined}}>✓</div><p className="muted">PAIEMENT CONFIRMÉ</p><h2 style={{color:successDesign.accentColor||undefined}}>{successDesign.title||"Paiement confirmé"}</h2><p>{successDesign.description||"Merci pour votre achat. Votre téléchargement est prêt."}</p>{successDesign.imageUrl?<img src={successDesign.imageUrl} alt="Illustration de confirmation" style={{display:"block",maxWidth:220,maxHeight:150,objectFit:"contain",margin:"18px auto"}}/>:null}<h1>{downloadDesign.title||"Votre achat est prêt."}</h1>
+   <p className="muted">{downloadDesign.description||"Retrouvez ci-dessous vos liens de téléchargement."}</p>{downloadDesign.imageUrl?<img src={downloadDesign.imageUrl} alt="Illustration de téléchargement" style={{display:"block",maxWidth:220,maxHeight:150,objectFit:"contain",margin:"18px auto"}}/>:null}<p className="muted">{downloadDesign.instructions||"Chaque lien peut être utilisé une seule fois. Le fichier s’ouvrira dans un nouvel onglet."}</p>
    <DownloadLinks token={token} links={available.map((link:any)=>({id:link.link_id,position:link.position}))} buttonLabel={downloadDesign.buttonText||"Télécharger"}/>
   </div></section>
  </main>;
