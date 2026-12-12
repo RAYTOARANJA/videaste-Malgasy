@@ -120,6 +120,7 @@ export default function TechText({
         ctx.globalAlpha = hovering ? 0.92 : 0.5;
         ctx.strokeText(text, 0, baseline - bounceY);
         ctx.restore();
+      }
 
       if (guides || particles.length) {
         ctx.save();
