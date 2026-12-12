@@ -3,7 +3,7 @@ import {headers} from "next/headers";
 import {db} from "@/lib/server";
 import type {Metadata} from "next";
 import ProductImageGallery from "@/components/ProductImageGallery";
-import RichText from "@/components/RichText";
+import RichText,{plainRichText} from "@/components/RichText";
 export const dynamic="force-dynamic";
 type Props={params:Promise<{id:string}>};
 function videoEmbed(raw:string){
@@ -16,7 +16,7 @@ function videoEmbed(raw:string){
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {id}=await params;if(!/^[0-9a-f-]{36}$/i.test(id))return {title:"Produit introuvable | Edit Market Pro"};
  const {data:p}=await db().from("emp_products").select("name,description").eq("id",id).eq("published",true).maybeSingle();
- return p?{title:p.name+" | Edit Market Pro",description:p.description?.slice(0,160)||"Découvrez ce produit numérique sur Edit Market Pro."}:{title:"Produit introuvable | Edit Market Pro"};
+ return p?{title:plainRichText(p.name)+" | Edit Market Pro",description:plainRichText(p.description||"").slice(0,160)||"Découvrez ce produit numérique sur Edit Market Pro."}:{title:"Produit introuvable | Edit Market Pro"};
 }
 export default async function ProductPage({params}:Props){
  const {id}=await params;if(!/^[0-9a-f-]{36}$/i.test(id))notFound();
