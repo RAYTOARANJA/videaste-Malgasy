@@ -4,14 +4,14 @@ import RichText from "@/components/RichText";
 import {useEffect,useMemo,useState} from "react";
 
 type AnyRecord=Record<string,any>;
-type Props={categories:AnyRecord[];featuredCards:AnyRecord[];products:AnyRecord[];settings?:AnyRecord;moneyLabel?:(p:AnyRecord)=>string};
+type Props={categories:AnyRecord[];featuredCards:AnyRecord[];products:AnyRecord[];settings?:AnyRecord;isMadagascar?:boolean};
 const fallbackGallery=[{id:"gallery-1",title:"Images à découvrir",subtitle:"Ressources créatives sélectionnées",image_urls:[]}];
 function Media({url,alt="",className=""}:{url?:string;alt?:string;className?:string}){
  if(!url)return <div className={"explorer-media-placeholder "+className}>EDIT MARKET PRO</div>;
  if(/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(url))return <video className={className} src={url} autoPlay muted loop playsInline aria-label={alt}/>;
  return <img className={className} src={url} alt={alt} loading="lazy"/>;
 }
-export default function ExplorerEditorial({categories,featuredCards,products,settings={},moneyLabel}:Props){
+export default function ExplorerEditorial({categories,featuredCards,products,settings={},isMadagascar=false}:Props){
  const visible=categories.filter(c=>c.visible!==false);
  const [active,setActive]=useState(0);
  const [galleryIndexes,setGalleryIndexes]=useState<Record<string,number>>({});
@@ -25,7 +25,7 @@ export default function ExplorerEditorial({categories,featuredCards,products,set
  const floating=settings.floating_note||{};
  const preview=settings.bottom_media||{};
  const featured=(card:AnyRecord)=>byId.get(card.product_id);
- const price=(p:AnyRecord)=>moneyLabel?moneyLabel(p):"";
+ const price=(p:AnyRecord)=>isMadagascar?new Intl.NumberFormat("fr-FR").format(Number(p.price_ariary||0))+" Ar":(Number(p.price_eur_cents||0)/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
  return <div className="explorer-editorial">
   <section className="ex-hero-stage">
    <div className="ex-hero-media" key={current?.id||"default"}>
