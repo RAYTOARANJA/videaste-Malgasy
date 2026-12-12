@@ -50,7 +50,10 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
  const {produit}=await params,{provider=""}=await searchParams;
  const {data:p}=await db().from("emp_products").select("id,name,price_ariary,image_url,preview_image_url").eq("id",produit).eq("published",true).maybeSingle();
  if(!p)notFound();
- const price=new Intl.NumberFormat("fr-FR").format(p.price_ariary);\n const {data:designRow}=await db().from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();\n const paymentDesign=designRow?.settings?.payment||{};\n const operatorLogos=paymentDesign.logos||{};
+ const price=new Intl.NumberFormat("fr-FR").format(p.price_ariary);
+ const {data:designRow}=await db().from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();
+ const paymentDesign=designRow?.settings?.payment||{};
+ const operatorLogos=paymentDesign.logos||{};
  if(!provider)return <main className="wrap papi-selection" style={{backgroundColor:paymentDesign.backgroundColor||undefined,color:paymentDesign.textColor||undefined}}>
   <style>{pageStyles}</style>
   <header className="top"><b className="logo">Papi.mg</b><span>· Paiement sécurisé</span></header>
