@@ -73,9 +73,9 @@ if(p==="admin/explorer"&&method==="PUT"){
   if(!Array.isArray(b.featured_cards)||b.featured_cards.length>16)return json({error:"Liste des cartes produits invalide."},400);
   const ids:string[]=[];
   for(const card of b.featured_cards){
-   if(!card||typeof card.id!=="string"||card.id.length>80||typeof card.product_id!=="string"||!/^[0-9a-f-]{36}$/i.test(card.product_id)||typeof card.image_url!=="string"||card.image_url.length>2048||typeof card.title!=="string"||card.title.length>5000||typeof card.subtitle!=="string"||card.subtitle.length>10000||typeof card.visible!=="boolean")return json({error:"Vérifie l’image, le titre et le produit associé à chaque carte."},400);
+   if(!card||typeof card.id!=="string"||card.id.length>80||typeof card.product_id!=="string"||(card.product_id!==""&&!/^[0-9a-f-]{36}$/i.test(card.product_id))||typeof card.image_url!=="string"||card.image_url.length>2048||typeof card.title!=="string"||card.title.length>5000||typeof card.subtitle!=="string"||card.subtitle.length>10000||typeof card.visible!=="boolean")return json({error:"Vérifie l’image, le titre et le produit associé à chaque carte."},400);
    if(card.image_url){try{const u=new URL(card.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL d’image de carte est invalide."},400)}}
-   ids.push(card.product_id);
+   if(card.product_id)ids.push(card.product_id);
   }
   if(new Set(ids).size!==ids.length)return json({error:"Un même produit ne peut être associé qu’à une seule carte."},400);
   if(ids.length){const {data:published,error}=await db().from("emp_products").select("id").in("id",ids).eq("published",true);if(error)return json({error:"Impossible de vérifier les produits associés."},500);const valid=new Set((published||[]).map((x:any)=>x.id));if(ids.some(id=>!valid.has(id)))return json({error:"Un produit associé n’est plus publié. Choisis un autre produit."},400)}
