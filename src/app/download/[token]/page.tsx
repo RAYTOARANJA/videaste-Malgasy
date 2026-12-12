@@ -31,7 +31,7 @@ export default async function Download({params}:{params:Promise<{token:string}>}
   <section className="hero"><div className="panel download-card" style={{borderColor:downloadDesign.accentColor||undefined}}>
    <div className="status-mark">✓</div><p className="muted">PAIEMENT CONFIRMÉ</p><h1>Votre achat est prêt.</h1>
    <p className="muted">Chaque lien peut être utilisé une seule fois. Le fichier s’ouvrira dans un nouvel onglet.</p>
-   <DownloadLinks token={token} links={available.map((link:any)=>({id:link.link_id,position:link.position}))}/>
+   <DownloadLinks token={token} links={available.map((link:any)=>({id:link.link_id,position:link.position}))} buttonLabel={downloadDesign.buttonText||"Télécharger"}/>
   </div></section>
  </main>;
 }
