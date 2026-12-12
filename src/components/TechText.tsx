@@ -46,6 +46,7 @@ export default function TechText({
     let frame = 0;
     let width = 0;
     let height = 0;
+    let effectiveFontSize = 64;
     let dpr = 1;
     let pointerX = -10000;
     let pointerY = -10000;
@@ -63,13 +64,16 @@ export default function TechText({
 
     const resize = () => {
       const style = window.getComputedStyle(host);
-      const fontSize = Math.max(12, parseFloat(style.fontSize) || 64);
+      const requestedSize = Math.max(12, parseFloat(style.fontSize) || 64);
       const fontFamily = style.fontFamily || "Inter, sans-serif";
-      const font = `${fontWeight} ${fontSize}px ${fontFamily}`;
-      ctx.font = font;
+      ctx.font = `${fontWeight} ${requestedSize}px ${fontFamily}`;
       const measured = ctx.measureText(text).width;
-      width = Math.ceil(measured + fontSize * 0.12);
-      height = Math.ceil(fontSize * 1.2);
+      const available = Math.max(80, host.parentElement?.clientWidth || measured);
+      effectiveFontSize = measured > available ? requestedSize * (available / measured) : requestedSize;
+      ctx.font = `${fontWeight} ${effectiveFontSize}px ${fontFamily}`;
+      const fittedWidth = ctx.measureText(text).width;
+      width = Math.ceil(fittedWidth + effectiveFontSize * 0.12);
+      height = Math.ceil(effectiveFontSize * 1.2);
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
@@ -82,7 +86,7 @@ export default function TechText({
       if (disposed) return;
       const dt = Math.min(40, time - (lastTime || time));
       lastTime = time;
-      const fontSize = Math.max(12, parseFloat(window.getComputedStyle(host).fontSize) || 64);
+      const fontSize = effectiveFontSize;
       const baseline = height * 0.82;
       const centerY = height * 0.52;
       const sweepX = reducedMotion || !sweep
@@ -116,17 +120,6 @@ export default function TechText({
         ctx.globalAlpha = hovering ? 0.92 : 0.5;
         ctx.strokeText(text, 0, baseline - bounceY);
         ctx.restore();
-
-        // Softly fade the technical outline toward the edges of the reveal area.
-        ctx.save();
-        const gradient = ctx.createRadialGradient(focusX, focusY, 2, focusX, focusY, radius);
-        gradient.addColorStop(0, `rgba(255,255,255,${softness})`);
-        gradient.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.globalCompositeOperation = "destination-in";
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, width, height);
-        ctx.restore();
-      }
 
       if (guides || particles.length) {
         ctx.save();
