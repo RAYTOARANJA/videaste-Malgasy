@@ -1,6 +1,6 @@
 import {notFound} from "next/navigation";
 import {db} from "@/lib/server";
-import RichText from "@/components/RichText";
+import RichText,{plainRichText} from "@/components/RichText";
 import {DEFAULT_CATEGORIES,Category} from "@/lib/categories";
 import VideoPreviewCard from "@/components/VideoPreviewCard";
 
@@ -44,7 +44,7 @@ export default async function CategoryPage({params,searchParams}:Props){
     <section className="category-toolbar">
       <form action={"/category/"+encodeURIComponent(slug)} className="category-search">
         {subcategory&&<input type="hidden" name="subcategory" value={subcategory}/>}
-        <span aria-hidden="true">⌕</span><input type="search" name="q" defaultValue={q} placeholder={"Rechercher dans "+category.title+"…"}/><button type="submit">Rechercher</button>
+        <span aria-hidden="true">⌕</span><input type="search" name="q" defaultValue={q} placeholder={"Rechercher dans "+plainRichText(category.title)+"…"}/><button type="submit">Rechercher</button>
       </form>
       <form action={"/category/"+encodeURIComponent(slug)} className="category-sort">
         {q&&<input type="hidden" name="q" value={q}/>}
