@@ -23,7 +23,7 @@ export default async function CategoryPage({params,searchParams}:Props){
   if(!category)notFound();
   const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
   const q=(rawQ||"").trim().slice(0,100);
-  const subcategory=subcategories.includes(rawSub||"")?(rawSub||""):"";
+  const subcategory=subcategories.some(s=>plainRichText(s)===(rawSub||""))?(rawSub||""):"";
   let query=db().from("emp_products").select("id,name,image_url,preview_image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).or("category_slug.eq."+slug+",category_slug.is.null").order("created_at",{ascending:false}).limit(120);
   if(q)query=query.ilike("name","%"+q.replace(/[%,]/g," ")+"%");
   if(subcategory)query=query.eq("subcategory",subcategory);
@@ -52,7 +52,7 @@ export default async function CategoryPage({params,searchParams}:Props){
         <label htmlFor="category-sort">Trier par</label><select id="category-sort" name="sort" defaultValue={sort||"recent"}><option value="recent">Plus récents</option><option value="oldest">Plus anciens</option><option value="name">Nom A–Z</option></select><button type="submit" aria-label="Appliquer le tri">↕</button>
       </form>
     </section>
-    {subcategories.length>0&&<section className="category-subcategory-section"><div className="category-subcategory-heading"><div><span>PARCOURIR</span><h2>Sous-catégories</h2></div><a href={"/category/"+encodeURIComponent(slug)}>Tout afficher</a></div><div className="category-subcategory-pills"><a className={!subcategory?"active":""} href={"/category/"+encodeURIComponent(slug)+(q?"?q="+encodeURIComponent(q):"")}>Tout</a>{subcategories.map(s=><a key={s} className={subcategory===s?"active":""} href={"/category/"+encodeURIComponent(slug)+"?"+(q?"q="+encodeURIComponent(q)+"&":"")+"subcategory="+encodeURIComponent(s)}>{s}</a>)}</div></section>}
+    {subcategories.length>0&&<section className="category-subcategory-section"><div className="category-subcategory-heading"><div><span>PARCOURIR</span><h2>Sous-catégories</h2></div><a href={"/category/"+encodeURIComponent(slug)}>Tout afficher</a></div><div className="category-subcategory-pills"><a className={!subcategory?"active":""} href={"/category/"+encodeURIComponent(slug)+(q?"?q="+encodeURIComponent(q):"")}>Tout</a>{subcategories.map(s=><a key={s} className={subcategory===plainRichText(s)?"active":""} href={"/category/"+encodeURIComponent(slug)+"?"+(q?"q="+encodeURIComponent(q)+"&":"")+"subcategory="+encodeURIComponent(plainRichText(s))}><RichText value={s}/></a>)}</div></section>}
     <section className="category-results"><div className="category-results-heading"><div><span>APERÇUS DES PRODUITS</span><h2>{subcategory||"Toutes les ressources"}</h2></div><span className="category-count">{products.length} aperçu{products.length===1?"":"s"}</span></div>
       {products.length?<div className="category-video-grid">{products.map(p=><article className="category-video-card" key={p.id}><VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url} previewImageUrl={p.preview_image_url}/><a className="category-view-product" href={"/product/"+p.id} aria-label="Voir le produit" title="Voir le produit">◉</a></article>)}</div>:<div className="explore-no-results"><span>⌕</span><h3>Aucune ressource trouvée</h3><p>Essaie un autre mot-clé ou sélectionne une autre sous-catégorie.</p><a href={"/category/"+encodeURIComponent(slug)}>Effacer les filtres</a></div>}
     </section>
