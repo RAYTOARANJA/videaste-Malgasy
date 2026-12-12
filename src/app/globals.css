@@ -1167,3 +1167,90 @@ html body .papi-selection .papi-return:hover{color:#fff!important}
 .ex-category-arrow,.ex-hero-progress span{color:#fff!important;background:#eee!important}
 .ex-intro-row,.ex-feature-card,.ex-product-card{border-color:rgba(255,255,255,.14)!important}
 .explore-shell .muted,.category-shell .muted{color:#aaa!important}
+
+
+/* Yellow Liquid Glass buttons — deliberately exclude the two payment-method selection screens.
+   Their selectable payment cards (.paychoice and .papi-operator-card) remain untouched. */
+:root{
+  --emp-button-yellow:#ffd928;
+  --emp-button-yellow-light:#fff3a6;
+  --emp-button-yellow-deep:#e6ad00;
+  --emp-button-ink:#171307;
+}
+button:not(.papi-selection button),
+.btn:not(.paychoice),
+a.btn:not(.paychoice),
+.trust-cta,
+.trust-cta-outline,
+.home-search-button,
+.explore-search button,
+.category-search button,
+.ex-hero-cta{
+  color:var(--emp-button-ink)!important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.08) 34%,transparent 58%),
+    linear-gradient(135deg,var(--emp-button-yellow-light) 0%,var(--emp-button-yellow) 46%,var(--emp-button-yellow-deep) 100%)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  border-radius:12px!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.78),
+    inset 0 -1px 0 rgba(135,91,0,.18),
+    0 5px 16px rgba(226,174,0,.2),
+    0 1px 3px rgba(0,0,0,.22)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);
+  backdrop-filter:blur(14px) saturate(1.3);
+  text-shadow:none!important;
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+button:not(.papi-selection button):hover:not(:disabled),
+.btn:not(.paychoice):hover,
+a.btn:not(.paychoice):hover,
+.trust-cta:hover,
+.trust-cta-outline:hover,
+.home-search-button:hover,
+.explore-search button:hover,
+.category-search button:hover,
+.ex-hero-cta:hover{
+  color:#100d04!important;
+  filter:brightness(1.055) saturate(1.06)!important;
+  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.88)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(135,91,0,.16),
+    0 9px 24px rgba(235,183,0,.28),
+    0 0 0 3px rgba(255,220,55,.08)!important;
+}
+button:not(.papi-selection button):active:not(:disabled),
+.btn:not(.paychoice):active,
+a.btn:not(.paychoice):active,
+.trust-cta:active,
+.trust-cta-outline:active,
+.home-search-button:active,
+.explore-search button:active,
+.category-search button:active,
+.ex-hero-cta:active{
+  transform:translateY(0) scale(.985);
+  filter:brightness(.98)!important;
+}
+button:not(.papi-selection button):focus-visible,
+.btn:not(.paychoice):focus-visible,
+a.btn:not(.paychoice):focus-visible,
+.trust-cta:focus-visible,
+.trust-cta-outline:focus-visible,
+.home-search-button:focus-visible,
+.explore-search button:focus-visible,
+.category-search button:focus-visible,
+.ex-hero-cta:focus-visible{
+  outline:2px solid #fff0a0!important;
+  outline-offset:3px;
+}
+button:not(.papi-selection button):disabled,
+.btn:disabled,
+.checkout-submit:disabled{
+  opacity:.55!important;
+  filter:saturate(.65)!important;
+  cursor:not-allowed!important;
+  transform:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 7px rgba(0,0,0,.16)!important;
+}
