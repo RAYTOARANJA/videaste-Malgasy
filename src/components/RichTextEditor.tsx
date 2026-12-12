@@ -90,6 +90,7 @@ export default function RichTextEditor({label,value,onChange,fonts=[],placeholde
    <select aria-label="Taille du texte sélectionné" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value)applyStyle({fontSize:e.target.value});e.target.value="";}}>
     <option value="">Taille</option>{["12px","14px","16px","18px","20px","24px","28px","32px","40px","48px"].map(size=><option key={size} value={size}>{size}</option>)}
    </select>
+   <select aria-label="Espacement des lettres" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value!=="")applyStyle({letterSpacing:e.target.value});e.target.value="";}}><option value="">Espacement</option>{["0px","0.5px","1px","1.5px","2px","3px"].map(size=><option key={size} value={size}>{size}</option>)}</select>
    <button type="button" title="Retirer la mise en forme" onClick={()=>command("removeFormat")}>↺</button>
   </div>
   <div ref={editor} className="emp-rich-content" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true" data-placeholder={placeholder} style={{minHeight}} onInput={changed} onKeyUp={remember} onMouseUp={remember} onPaste={paste} onBlur={changed}/>
