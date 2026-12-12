@@ -50,16 +50,16 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
  const {produit}=await params,{provider=""}=await searchParams;
  const {data:p}=await db().from("emp_products").select("id,name,price_ariary,image_url,preview_image_url").eq("id",produit).eq("published",true).maybeSingle();
  if(!p)notFound();
- const price=new Intl.NumberFormat("fr-FR").format(p.price_ariary);
- if(!provider)return <main className="wrap papi-selection">
+ const price=new Intl.NumberFormat("fr-FR").format(p.price_ariary);\n const {data:designRow}=await db().from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();\n const paymentDesign=designRow?.settings?.payment||{};\n const operatorLogos=paymentDesign.logos||{};
+ if(!provider)return <main className="wrap papi-selection" style={{backgroundColor:paymentDesign.backgroundColor||undefined,color:paymentDesign.textColor||undefined}}>
   <style>{pageStyles}</style>
   <header className="top"><b className="logo">Papi.mg</b><span>· Paiement sécurisé</span></header>
   <section className="hero">
-   <p>Choisis ton service Mobile Money · {price} Ar</p>
-   <div className="papi-operator-grid">{operatorCards.map(item=><a className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
-    <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Emplacement du logo "+item.name}/>
+   <h1 style={{color:paymentDesign.textColor||undefined}}>{paymentDesign.title||"Choisis ton service Mobile Money"}</h1><p>{paymentDesign.description||("Choisis ton service Mobile Money · "+price+" Ar")}</p>
+   <div className="papi-operator-grid">{operatorCards.map(item=><a style={{background:paymentDesign.cardColor||undefined,color:paymentDesign.textColor||undefined,borderColor:paymentDesign.accentColor||undefined}} className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
+    <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Logo "+item.name} style={operatorLogos[item.key]?{backgroundImage:"url("+JSON.stringify(operatorLogos[item.key])+")"}:undefined}/>
     <strong className="papi-operator-name">{item.name}</strong>
-    <span className="papi-operator-action">Continuer avec {item.name}</span>
+    <span className="papi-operator-action">{paymentDesign.buttonText||"Continuer avec"} {item.name}</span>
     <span className="papi-operator-price">{price} Ar</span>
    </a>)}</div>
    <a className="papi-return" href={"/pay/"+p.id}>Retour au choix du paiement</a>
