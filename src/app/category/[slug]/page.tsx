@@ -1,5 +1,6 @@
 import {notFound} from "next/navigation";
 import {db} from "@/lib/server";
+import RichText from "@/components/RichText";
 import {DEFAULT_CATEGORIES,Category} from "@/lib/categories";
 import VideoPreviewCard from "@/components/VideoPreviewCard";
 
@@ -37,7 +38,7 @@ export default async function CategoryPage({params,searchParams}:Props){
       <a className="explore-account" href="/explore">Toutes les catégories ↗</a>
     </header>
     <section className="category-hero">{category.background_video_url&&<><video className="category-hero-bg-video" src={category.background_video_url} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"/><div className="category-hero-glass" aria-hidden="true"/></>}
-      <div className="category-hero-copy"><span className="explore-eyebrow">EDIT MARKET PRO · CATÉGORIE</span><h1>{category.title}</h1><p>{category.description||"Explorez les ressources créatives de cette catégorie."}</p></div>
+      <div className="category-hero-copy"><span className="explore-eyebrow">EDIT MARKET PRO · CATÉGORIE</span><h1><RichText value={category.title}/></h1><p>{category.description||"Explorez les ressources créatives de cette catégorie."}</p></div>
       {category.image_url&&<div className="category-hero-art"><img src={category.image_url} alt=""/></div>}
     </section>
     <section className="category-toolbar">
