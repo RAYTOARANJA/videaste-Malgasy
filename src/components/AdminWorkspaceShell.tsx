@@ -1,0 +1,30 @@
+"use client";
+import {usePathname} from "next/navigation";
+import Link from "next/link";
+import {useMemo,useState} from "react";
+
+const groups=[
+ {title:"ESPACE",items:[["◫","Vue d’ensemble","/admin/dashboard"],["＋","Publier un produit","/admin/products"],["▤","Catalogue produits","/admin/products/list"],["▦","Catégories Explorer","/admin/explorer"]]},
+ {title:"PERSONNALISATION",items:[["✦","Centre de personnalisation","/admin/design"],["⌂","Page d’accueil","/admin/homepage"],["Aa","Logo & typographies","/admin/fonts"],["◉","Connexion administrateur","/admin/design/login"]]}
+] as const;
+
+export default function AdminWorkspaceShell({children}:{children:React.ReactNode}){
+ const pathname=usePathname(),[query,setQuery]=useState("");
+ const hidden=pathname==="/admin";
+ const visible=useMemo(()=>groups.map(g=>({...g,items:g.items.filter(i=>(i[1]+" "+i[2]).toLowerCase().includes(query.toLowerCase()))})).filter(g=>g.items.length),[query]);
+ if(hidden)return <>{children}</>;
+ async function logout(){try{const r=await fetch("/api/admin/logout",{method:"POST",cache:"no-store",credentials:"same-origin"});if(r.ok)location.replace("/admin");}catch{}}
+ return <div className="admin-workspace">
+  <aside className="admin-sidebar">
+   <Link href="/admin/dashboard" className="admin-brand"><span className="admin-brand-mark">E</span><span><b>Edit Market Pro</b><small>ADMIN WORKSPACE</small></span></Link>
+   <div className="admin-sidebar-status"><i/> Espace sécurisé <span>LIVE</span></div>
+   <label className="admin-nav-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher une page…"/></label>
+   <nav className="admin-nav">{visible.map(g=><section key={g.title}><small>{g.title}</small>{g.items.map(([icon,label,href])=><Link key={href} href={href} className={pathname===href||(href!=="/admin/dashboard"&&pathname.startsWith(href+"/"))?"active":""}><i>{icon}</i><span>{label}</span><b>›</b></Link>)}</section>)}</nav>
+   <div className="admin-sidebar-bottom"><a href="/" target="_blank" rel="noreferrer">Voir la boutique <span>↗</span></a><button onClick={logout}><i>⇥</i> Déconnexion</button></div>
+  </aside>
+  <section className="admin-workspace-main">
+   <header className="admin-workspace-topbar"><div><span>EDIT MARKET PRO</span><b>/</b><strong>{groups.flatMap(g=>g.items).find(i=>pathname===i[2]||pathname.startsWith(i[2]+"/"))?.[1]||"Administration"}</strong></div><div className="admin-topbar-right"><span className="admin-online"><i/> Système actif</span><span className="admin-user-avatar">E</span><span className="admin-user-name">Administrateur<small>Compte principal</small></span></div></header>
+   <main className="admin-workspace-content">{children}</main>
+  </section>
+ </div>;
+}
