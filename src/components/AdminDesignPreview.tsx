@@ -1,5 +1,6 @@
 "use client";
 import HomepageArtlistSections from "@/components/HomepageArtlistSections";
+import RichText from "@/components/RichText";
 
 export function AdminMediaPreview({url,title="Aperçu du média"}:{url:string;title?:string}){
  if(!url)return null;
