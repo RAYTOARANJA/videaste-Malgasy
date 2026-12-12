@@ -4,7 +4,7 @@ import {useState} from "react";
 
 type DownloadLink={id:string;position:number};
 
-export default function DownloadLinks({token,links}:{token:string;links:DownloadLink[]}){
+export default function DownloadLinks({token,links,buttonLabel="Télécharger"}:{token:string;links:DownloadLink[];buttonLabel?:string}){
  const [used,setUsed]=useState<string[]>([]);
  const [busy,setBusy]=useState<string|null>(null);
  const [error,setError]=useState("");
@@ -50,7 +50,7 @@ export default function DownloadLinks({token,links}:{token:string;links:Download
    return <div className="download-item" key={link.id}>
     <div><b>Fichier {link.position+1}</b><div className="muted">Lien de téléchargement</div></div>
     <button className="btn" type="button" disabled={consumed||busy!==null} onClick={()=>consume(link)}>
-     {busy===link.id?"Préparation…":consumed?"Déjà utilisé":"Télécharger"} <span aria-hidden="true">↓</span>
+     {busy===link.id?"Préparation…":consumed?"Déjà utilisé":buttonLabel} <span aria-hidden="true">↓</span>
     </button>
    </div>
   })}
