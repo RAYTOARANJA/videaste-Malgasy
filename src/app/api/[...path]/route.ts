@@ -56,7 +56,7 @@ if(p==="admin/explorer"&&method==="PUT"){
  if(!b||!Array.isArray(b.categories)||b.categories.length>40)return json({error:"Liste de catégories invalide"},400);
  const seen=new Set<string>();
  for(const c of b.categories){
-  if(!c||typeof c.id!=="string"||c.id.length>80||typeof c.title!=="string"||!c.title.trim()||c.title.length>60||typeof c.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug)||c.slug.length>60||seen.has(c.slug)||typeof c.image_url!=="string"||c.image_url.length>2048||typeof c.description!=="string"||c.description.length>140||typeof c.visible!=="boolean"||!Array.isArray(c.subcategories)||c.subcategories.length>60||c.subcategories.some((v:any)=>typeof v!=="string"||!v.trim()||v.length>60)||new Set(c.subcategories.map((v:string)=>v.trim().toLowerCase())).size!==c.subcategories.length)return json({error:"Vérifie le titre, l’identifiant, les sous-catégories, l’image et la visibilité de chaque catégorie."},400);
+  if(!c||typeof c.id!=="string"||c.id.length>80||typeof c.title!=="string"||!c.title.trim()||c.title.length>1000||typeof c.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug)||c.slug.length>60||seen.has(c.slug)||typeof c.image_url!=="string"||c.image_url.length>2048||typeof c.description!=="string"||c.description.length>2000||typeof c.visible!=="boolean"||!Array.isArray(c.subcategories)||c.subcategories.length>60||c.subcategories.some((v:any)=>typeof v!=="string"||!v.trim()||v.length>60)||new Set(c.subcategories.map((v:string)=>v.trim().toLowerCase())).size!==c.subcategories.length)return json({error:"Vérifie le titre, l’identifiant, les sous-catégories, l’image et la visibilité de chaque catégorie."},400);
   seen.add(c.slug);
   if(c.image_url){try{const u=new URL(c.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL de miniature est invalide."},400)}}
   if(typeof c.background_video_url!=="undefined"&&(typeof c.background_video_url!=="string"||c.background_video_url.length>2048))return json({error:"Le lien de vidéo est invalide."},400);
@@ -70,7 +70,7 @@ if(p==="admin/explorer"&&method==="PUT"){
   if(!Array.isArray(b.featured_cards)||b.featured_cards.length>16)return json({error:"Liste des cartes produits invalide."},400);
   const ids:string[]=[];
   for(const card of b.featured_cards){
-   if(!card||typeof card.id!=="string"||card.id.length>80||typeof card.product_id!=="string"||!/^[0-9a-f-]{36}$/i.test(card.product_id)||typeof card.image_url!=="string"||card.image_url.length>2048||typeof card.title!=="string"||card.title.length>100||typeof card.subtitle!=="string"||card.subtitle.length>160||typeof card.visible!=="boolean")return json({error:"Vérifie l’image, le titre et le produit associé à chaque carte."},400);
+   if(!card||typeof card.id!=="string"||card.id.length>80||typeof card.product_id!=="string"||!/^[0-9a-f-]{36}$/i.test(card.product_id)||typeof card.image_url!=="string"||card.image_url.length>2048||typeof card.title!=="string"||card.title.length>1000||typeof card.subtitle!=="string"||card.subtitle.length>2000||typeof card.visible!=="boolean")return json({error:"Vérifie l’image, le titre et le produit associé à chaque carte."},400);
    if(card.image_url){try{const u=new URL(card.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL d’image de carte est invalide."},400)}}
    ids.push(card.product_id);
   }
