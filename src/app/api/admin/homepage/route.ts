@@ -3,15 +3,15 @@ import {admin,db,json} from "@/lib/server";
 import {z} from "zod";
 export const dynamic="force-dynamic";
 const settingsSchema=z.object({
- nav_explore:z.string().trim().max(40),nav_products:z.string().trim().max(40),
- search_placeholder:z.string().trim().max(100),search_button:z.string().trim().max(40),category_label:z.string().trim().max(60),
- eyebrow:z.string().trim().max(90),hero_title:z.string().trim().min(1).max(140),hero_highlight:z.string().trim().max(100),
- hero_description:z.string().trim().max(500),hero_cta:z.string().trim().max(70),
- section_eyebrow:z.string().trim().max(90),section_title:z.string().trim().max(120),section_description:z.string().trim().max(300),
- floating_tag:z.string().trim().max(90),footer_note:z.string().trim().max(180),
- product_view_label:z.string().trim().max(60),empty_heading:z.string().trim().max(100),empty_description:z.string().trim().max(180),
+ nav_explore:z.string().trim().max(500),nav_products:z.string().trim().max(500),
+ search_placeholder:z.string().trim().max(1000),search_button:z.string().trim().max(500),category_label:z.string().trim().max(800),
+ eyebrow:z.string().trim().max(1200),hero_title:z.string().trim().min(1).max(1200),hero_highlight:z.string().trim().max(1000),
+ hero_description:z.string().trim().max(2000),hero_cta:z.string().trim().max(800),
+ section_eyebrow:z.string().trim().max(1200),section_title:z.string().trim().max(1200),section_description:z.string().trim().max(2000),
+ floating_tag:z.string().trim().max(1200),footer_note:z.string().trim().max(1500),
+ product_view_label:z.string().trim().max(800),empty_heading:z.string().trim().max(1200),empty_description:z.string().trim().max(1500),
  hero_background_video_url:z.string().trim().max(2048).default(""),
- feature_cards:z.array(z.object({title:z.string().trim().max(100),description:z.string().trim().max(300),media_url:z.string().trim().max(2048)})).length(3).default([{title:"Process Automation",description:"",media_url:""},{title:"Performance Analytics",description:"",media_url:""},{title:"Creative Strategy",description:"",media_url:""}]),
+ feature_cards:z.array(z.object({title:z.string().trim().max(1200),description:z.string().trim().max(2000),media_url:z.string().trim().max(2048)})).length(3).default([{title:"Process Automation",description:"",media_url:""},{title:"Performance Analytics",description:"",media_url:""},{title:"Creative Strategy",description:"",media_url:""}]),
  section_order:z.array(z.enum(["logo_strip","showcase","gallery","categories","promos","software","secondary_media","editorial","marquee","signature"])).max(10).optional().default(["logo_strip","showcase","gallery","categories","promos","software","secondary_media","editorial","marquee","signature"]),
  hero_images:z.array(z.string().trim().max(2048)).length(3),featured_product_ids:z.array(z.string().uuid()).max(24),animations:z.boolean(),logo_strip_items:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(1000),description:z.string().trim().max(2000).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional(),logo_url:z.string().trim().max(2048).optional(),slug:z.string().trim().max(100).optional(),format:z.enum(["portrait","landscape"]).optional()})).max(30).optional().default([]),
  showcase_video_url:z.string().trim().max(2048).optional().default(""),
@@ -20,8 +20,8 @@ const settingsSchema=z.object({
  promo_cards:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(1000),description:z.string().trim().max(2000).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional()})).max(30).optional().default([]),
  software_cards:z.array(z.object({id:z.string().max(100),title:z.string().trim().max(1000),description:z.string().trim().max(2000).optional(),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048).optional(),logo_url:z.string().trim().max(2048).optional()})).max(30).optional().default([]),
  secondary_media_url:z.string().trim().max(2048).optional().default(""),
- marquee_text:z.string().trim().max(300).optional().default(""),
- signature_text:z.string().trim().max(100).optional().default("Edit Market Pro"),
+ marquee_text:z.string().trim().max(2000).optional().default(""),
+ signature_text:z.string().trim().max(1000).optional().default("Edit Market Pro"),
 });
 export async function GET(){
  const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
