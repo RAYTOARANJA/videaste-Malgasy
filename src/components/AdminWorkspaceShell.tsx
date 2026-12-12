@@ -4,10 +4,13 @@ import Link from "next/link";
 import "./AdminWorkspaceShell.css";
 import {useMemo,useState} from "react";
 
-const groups=[
+type AdminNavItem = readonly [icon: string, label: string, href: string];
+type AdminNavGroup = { title: string; items: readonly AdminNavItem[] };
+
+const groups: readonly AdminNavGroup[] = [
  {title:"ESPACE",items:[["◫","Vue d’ensemble","/admin/dashboard"],["＋","Publier un produit","/admin/products"],["▤","Catalogue produits","/admin/products/list"],["▦","Catégories Explorer","/admin/explorer"]]},
  {title:"PERSONNALISATION",items:[["✦","Centre de personnalisation","/admin/design"],["⌂","Page d’accueil","/admin/homepage"],["Aa","Logo & typographies","/admin/fonts"],["◉","Connexion administrateur","/admin/design/login"]]}
-] as const;
+];
 
 export default function AdminWorkspaceShell({children}:{children:React.ReactNode}){
  const pathname=usePathname(),[query,setQuery]=useState("");
