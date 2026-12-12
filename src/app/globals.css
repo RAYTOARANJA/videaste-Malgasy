@@ -1043,3 +1043,13 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 
 
 .adp-login-visual{position:relative;min-height:280px;overflow:hidden;border-radius:12px;background:#151621}.adp-login-visual>img,.adp-login-visual>video,.adp-login-visual>iframe{display:block;width:100%;height:100%;min-height:280px;object-fit:cover}.adp-login-visual>div:last-child{position:absolute;left:16px;right:16px;bottom:16px;text-shadow:0 2px 12px #000}.adp-category-video{margin-top:10px}.adp-category-video iframe,.adp-category-video video{width:100%;aspect-ratio:16/9;max-height:120px;object-fit:cover}
+
+
+/* TechText — dynamic animated homepage hero title */
+.trust-hero h1.trust-hero-title{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;row-gap:.02em;max-width:100%;}
+.trust-hero-title .tech-text{font-size:inherit;letter-spacing:inherit;line-height:1.2;}
+.trust-hero-title .trust-tech-title{color:#f5f7f1;}
+.trust-hero-title .trust-tech-highlight{color:#c2ed54;}
+.trust-hero-title-space{display:none;}
+@media(max-width:600px){.trust-hero h1.trust-hero-title{column-gap:.16em;letter-spacing:-2px;}.trust-hero-title .tech-text{max-width:100%;}}
+@media(prefers-reduced-motion:reduce){.trust-hero-title .tech-text{animation:none;}}
