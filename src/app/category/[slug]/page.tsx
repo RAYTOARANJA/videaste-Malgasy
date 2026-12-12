@@ -7,7 +7,7 @@ import VideoPreviewCard from "@/components/VideoPreviewCard";
 export const dynamic="force-dynamic";
 function matchesCategory(name:string,category:Category){
  const n=name.replace(/<[^>]*>/g,"").toLowerCase();
- const words=(category.title.replace(/<[^>]*>/g,"")+" "+category.slug).toLowerCase().replace(/[-_]/g," ").split(/\\s+/).filter(x=>x.length>2);
+ const words=(category.title.replace(/<[^>]*>/g,"")+" "+category.slug).toLowerCase().replace(/[-_]/g," ").split(/\s+/).filter(x=>x.length>2);
  return words.some(w=>n.includes(w))||(category.slug==="video-templates"&&/template|transition|intro|outro|lower third|slideshow|title|opener/i.test(n))||(category.slug==="motion-graphics"&&/motion|graphic|animation/i.test(n))||(category.slug==="sound-effects"&&/sound|effect|sfx/i.test(n));
 }
 
