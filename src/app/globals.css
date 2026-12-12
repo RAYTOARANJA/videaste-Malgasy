@@ -1047,7 +1047,7 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 
 /* TechText — dynamic animated homepage hero title */
 .trust-hero h1.trust-hero-title{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;row-gap:.02em;max-width:100%;}
-.trust-hero-title .tech-text{font-size:inherit;letter-spacing:inherit;line-height:1.2;}
+.trust-hero-title .tech-text{font-size:inherit;letter-spacing:inherit;line-height:1.2;flex:0 1 auto;min-width:0;}
 .trust-hero-title .trust-tech-title{color:#f5f7f1;}
 .trust-hero-title .trust-tech-highlight{color:#c2ed54;}
 .trust-hero-title-space{display:none;}
