@@ -65,6 +65,9 @@ if(p==="admin/explorer"&&method==="PUT"){
  const current=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
  if(current.error)return json({error:"Impossible de lire les réglages Explorer."},500);
  const previous=current.data?.settings||{};
+ const extraSettings=b.settings&&typeof b.settings==="object"&&!Array.isArray(b.settings)?{...b.settings}:{};
+ delete extraSettings.categories;delete extraSettings.featured_cards;
+ if(JSON.stringify(extraSettings).length>100000)return json({error:"Les réglages Explorer sont trop volumineux. Réduis le nombre d’images ou de textes."},400);
  let cards=Array.isArray(previous.featured_cards)?previous.featured_cards:[];
  if(Object.prototype.hasOwnProperty.call(b,"featured_cards")){
   if(!Array.isArray(b.featured_cards)||b.featured_cards.length>16)return json({error:"Liste des cartes produits invalide."},400);
@@ -78,7 +81,7 @@ if(p==="admin/explorer"&&method==="PUT"){
   if(ids.length){const {data:published,error}=await db().from("emp_products").select("id").in("id",ids).eq("published",true);if(error)return json({error:"Impossible de vérifier les produits associés."},500);const valid=new Set((published||[]).map((x:any)=>x.id));if(ids.some(id=>!valid.has(id)))return json({error:"Un produit associé n’est plus publié. Choisis un autre produit."},400)}
   cards=b.featured_cards;
  }
- const {error}=await db().from("emp_explorer_settings").upsert({id:1,settings:{...previous,categories:b.categories,featured_cards:cards,...(b.settings&&typeof b.settings==="object"&&!Array.isArray(b.settings)?b.settings:{})},updated_at:new Date().toISOString()},{onConflict:"id"});
+ const {error}=await db().from("emp_explorer_settings").upsert({id:1,settings:{...previous,...extraSettings,categories:b.categories,featured_cards:cards},updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error){console.error("[explorer-settings]",error);return json({error:"Enregistrement impossible"},500)}
  return json({ok:true});
 }
