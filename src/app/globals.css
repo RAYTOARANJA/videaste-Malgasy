@@ -1003,3 +1003,126 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 .trust-hero-title-space{display:none;}
 @media(max-width:600px){.trust-hero h1.trust-hero-title{column-gap:.16em;letter-spacing:-2px;}.trust-hero-title .tech-text{max-width:100%;}}
 @media(prefers-reduced-motion:reduce){.trust-hero-title .tech-text{animation:none;}}
+
+
+/* Artlist-inspired monochrome system — public store, checkout and admin */
+:root{
+  color-scheme:dark;
+  --bg:#080808;--panel:#151515;--line:rgba(255,255,255,.12);
+  --text:#f5f5f5;--muted:#a3a3a3;--violet:#d4d4d4;--blue:#bdbdbd;
+  --cyan:#e5e5e5;--green:#dedede;
+}
+html,body{background:#080808!important;color:#f5f5f5}
+body{background:#080808!important;background-image:none!important}
+body:before,body:after{display:none!important}
+a{color:inherit}
+.panel,.product-info{background:#151515!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;box-shadow:0 18px 55px rgba(0,0,0,.34)!important;backdrop-filter:blur(16px)}
+.field,input,.field input{background:#101010!important;color:#f5f5f5!important;border-color:rgba(255,255,255,.16)!important}
+.field input:focus,input:focus{border-color:#d4d4d4!important;box-shadow:0 0 0 3px rgba(255,255,255,.08)!important}
+.btn,.trust-cta{background:#f4f4f4!important;color:#101010!important;border:1px solid #f4f4f4!important;border-radius:7px!important;box-shadow:none!important}
+.btn:hover,.trust-cta:hover{background:#d8d8d8!important;filter:none!important;box-shadow:none!important}
+.secondary,.trust-cta-outline{background:transparent!important;color:#f4f4f4!important;border:1px solid rgba(255,255,255,.32)!important}
+.paychoice{background:#151515!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;box-shadow:none!important}
+.paychoice:before{display:none!important}
+.paychoice:hover{transform:translateY(-3px)!important;border-color:rgba(255,255,255,.5)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important}
+.product-info{background:#141414!important}
+.product-kicker,.product-price,.status-mark,.status-mark.pending{color:#e5e5e5!important}
+.product-preview{border-color:rgba(255,255,255,.14)!important;background:#080808!important}
+.status-mark{background:#1a1a1a!important;border-color:rgba(255,255,255,.2)!important;animation:none!important}
+.status-mark.pending:after{border-color:rgba(255,255,255,.18)!important;border-top-color:#fff!important}
+.status-mark.failed{color:#ff9298!important}
+.row,.top,.product-top{border-color:rgba(255,255,255,.12)!important}
+
+/* Homepage: remove the lime/green signature and keep imagery as the only colour source */
+.trust-home{--trust-bg:#080808;--trust-panel:#151515;--trust-line:rgba(255,255,255,.12);--trust-lime:#f2f2f2;background:#080808!important;color:#f5f5f5!important}
+.trust-header{border-color:rgba(255,255,255,.12)!important}
+.trust-brand-mark{background:#f2f2f2!important;color:#111!important}
+.trust-start,.trust-count{border-color:rgba(255,255,255,.2)!important;color:#eee!important}
+.trust-start span,.trust-eyebrow i{color:#fff!important;background:#fff!important;box-shadow:none!important}
+.trust-hero-video{background:#080808!important}
+.trust-hero-shade{background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.48) 48%,#080808 100%),linear-gradient(90deg,rgba(0,0,0,.4),transparent 50%,rgba(0,0,0,.4))!important}
+.trust-hero-bottom-glow{background:#080808!important}
+.trust-metrics article,.trust-feature-card,.trust-product-card{background:#151515!important;border-color:rgba(255,255,255,.12)!important;box-shadow:none!important}
+.trust-metrics strong,.trust-product-info>b,.trust-feature-copy>span,.trust-product-info>span{color:#ededed!important}
+.trust-bars i{background:linear-gradient(0deg,#777,#ddd)!important}
+.trust-feature-art,.trust-feature-media{background:#202020!important}
+.trust-cta-outline{color:#f5f5f5!important;border-color:rgba(255,255,255,.35)!important}
+.trust-product-card:hover{border-color:rgba(255,255,255,.48)!important}
+.trust-product-media>span{background:rgba(0,0,0,.82)!important;color:#fff!important}
+.trust-footer{border-color:rgba(255,255,255,.12)!important}
+
+/* Hosted checkout: Stripe, PAPI, MVola, Orange Money and Airtel Money */
+.checkout-page{
+  --checkout-accent:#f0f0f0!important;
+  --checkout-accent-rgb:235,235,235!important;
+  --checkout-glow:rgba(255,255,255,.08)!important;
+  color:#f5f5f5!important;
+  background:#080808!important;
+}
+.checkout-header{border-color:rgba(255,255,255,.13)!important}
+.checkout-brand b,.checkout-brand-symbol,.checkout-lock{color:#f2f2f2!important}
+.checkout-brand-symbol{border-color:rgba(255,255,255,.28)!important;background:#171717!important;box-shadow:none!important;border-radius:8px!important}
+.checkout-lock{border-color:rgba(255,255,255,.2)!important}
+.checkout-product-card,.checkout-activity-card,.mobile-provider-card{
+  background:#141414!important;border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:14px!important;box-shadow:0 18px 50px rgba(0,0,0,.34)!important;backdrop-filter:blur(14px)!important;
+}
+.checkout-product-image{background:#202020!important}
+.checkout-image-glow{background:linear-gradient(transparent,rgba(0,0,0,.48))!important}
+.checkout-image-empty span{color:#ddd!important}
+.checkout-form-heading h1 em{color:#f1f1f1!important}
+.checkout-form-heading .checkout-eyebrow i{background:#ddd!important}
+.checkout-eyebrow,.checkout-activity-top .checkout-eyebrow{color:#aaa!important}
+.checkout-order-card{background:#111!important;border-color:rgba(255,255,255,.13)!important;border-radius:9px!important}
+.checkout-price{color:#fff!important}
+.checkout-email-wrap{background:#101010!important;border-color:rgba(255,255,255,.18)!important;border-radius:8px!important}
+.checkout-email-wrap.is-focused{border-color:#ddd!important;box-shadow:0 0 0 3px rgba(255,255,255,.07)!important}
+.checkout-email-wrap input{background:transparent!important;border:0!important;box-shadow:none!important}
+.checkout-submit{background:#f2f2f2!important;color:#111!important;border:1px solid #f2f2f2!important;border-radius:7px!important;box-shadow:none!important}
+.checkout-submit:hover{background:#d8d8d8!important;box-shadow:none!important}
+.checkout-secure-footer{border-color:rgba(255,255,255,.14)!important}
+.checkout-shield,.checkout-stripe-wordmark,.papi-wordmark{color:#eee!important}
+.checkout-footer{border-color:rgba(255,255,255,.12)!important;color:#929292!important}
+.checkout-graph-grid{opacity:.35!important}
+.checkout-graph-line{stroke:#eee!important}
+.checkout-graph-area{fill:rgba(255,255,255,.08)!important}
+.checkout-graph-point,.checkout-graph-runner{fill:#fff!important}
+.checkout-graph svg linearGradient stop{stop-color:#ddd!important}
+.checkout-graph-axis{color:#888!important}
+.checkout-live-dot i,.checkout-status-indicator{background:#ddd!important;box-shadow:0 0 8px rgba(255,255,255,.2)!important}
+.mobile-provider-card{border-radius:12px!important}
+.mobile-provider-symbol{box-shadow:none!important}
+.orange-code-panel{background:#191919!important;border-color:rgba(255,255,255,.15)!important}
+.checkout-back-link{color:#c5c5c5!important}
+.checkout-back-link:hover{color:#fff!important}
+
+/* PAPI provider selection: neutral Artlist cards; keep each provider's real logo and identity */
+html body .papi-selection{background:transparent!important}
+html body .papi-selection:before,html body .papi-selection:after{display:none!important}
+html body .papi-selection .top{border-color:rgba(255,255,255,.13)!important}
+html body .papi-selection .hero>p{color:#aaa!important}
+html body .papi-selection .papi-operator-card{
+  border:1px solid rgba(255,255,255,.15)!important;border-radius:13px!important;
+  background:#151515!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+html body .papi-selection .papi-operator-card:before,
+html body .papi-selection .papi-operator-card:after{display:none!important;animation:none!important}
+html body .papi-selection .papi-operator-card:hover{transform:translateY(-3px)!important;border-color:rgba(255,255,255,.55)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important}
+html body .papi-selection .papi-logo-slot{background-color:#202020!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none!important}
+html body .papi-selection .papi-operator-action,html body .papi-selection .papi-return{color:#aaa!important}
+html body .papi-selection .papi-operator-price{color:#fff!important}
+html body .papi-selection .papi-return:hover{color:#fff!important}
+
+/* Administration: restrained monochrome workspace, without changing controls or behavior */
+.admin-workspace{--admin-bg:#090909;--admin-panel:#151515;--admin-line:rgba(255,255,255,.12);--admin-muted:#a0a0a0;background:#090909!important;color:#f5f5f5!important}
+.admin-sidebar{background:#0d0d0d!important;border-color:rgba(255,255,255,.12)!important}
+.admin-brand-mark{background:#eee!important;color:#111!important;border-radius:8px!important}
+.admin-sidebar-status,.admin-nav-search,.admin-nav a.active{background:#191919!important;border-color:rgba(255,255,255,.16)!important}
+.admin-nav a.active,.admin-nav a.active i,.admin-workspace-topbar strong{color:#fff!important}
+.admin-sidebar-status i,.admin-sidebar-status span,.admin-online i{background:#aaa!important;color:#ddd!important;box-shadow:none!important}
+.admin-workspace-topbar{background:rgba(12,12,12,.92)!important;border-color:rgba(255,255,255,.12)!important}
+.admin-workspace-content .panel,.admin-workspace-content .design-hub-card,.admin-workspace-content .explorer-edit-card,.admin-workspace-content .design-section{background:#151515!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none!important}
+.admin-workspace-content .design-hub-icon{background:#202020!important;border-color:rgba(255,255,255,.15)!important;color:#eee!important}
+.admin-workspace-content .design-hub-card strong,.admin-workspace-content .design-hub-head .product-kicker{color:#ddd!important}
+.admin-workspace-content input:focus,.admin-workspace-content textarea:focus,.admin-workspace-content select:focus{border-color:#ddd!important;box-shadow:0 0 0 3px rgba(255,255,255,.07)!important}
+@media(prefers-reduced-motion:reduce){.trust-home *,.checkout-page *,.papi-selection *{animation:none!important;transition:none!important}}
