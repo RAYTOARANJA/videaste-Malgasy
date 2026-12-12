@@ -1,5 +1,6 @@
 "use client";
 
+import RichText from "@/components/RichText";
 import {useCallback,useRef,useState} from "react";
 import type {Category} from "@/lib/categories";
 
@@ -56,7 +57,7 @@ export default function ExploreCategoryCarousel({categories}:Props){
             <span className="explore-category-image-glow"/>
             <span className="explore-category-open">↗</span>
           </div>
-          <div className="explore-category-meta"><b>{category.title}</b><span>Explorer <i>↗</i></span></div>
+          <div className="explore-category-meta"><b><RichText value={category.title}/></b><span>Explorer <i>↗</i></span></div>
         </a>)}
       </div>
     </div>
