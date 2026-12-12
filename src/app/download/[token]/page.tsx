@@ -24,11 +24,11 @@ export default async function Download({params}:{params:Promise<{token:string}>}
   try {const url=new URL(link.download_url);return !used.has(link.link_id)&&(url.protocol==="https:"||url.protocol==="http:")}
   catch{return false}
  });
- if(!available.length)return <Unavailable completed={used.size>0}/>;
+ if(!available.length)return <Unavailable completed={used.size>0}/>;\n const {data:designRow}=await c.from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();\n const successDesign=designRow?.settings?.success||{};\n const downloadDesign=designRow?.settings?.download||{};
 
  return <main className="wrap">
   <header className="top"><b>EDIT MARKET PRO</b><span className="muted">Téléchargement de votre achat</span></header>
-  <section className="hero"><div className="panel download-card">
+  <section className="hero"><div className="panel download-card" style={{borderColor:downloadDesign.accentColor||undefined}}>
    <div className="status-mark">✓</div><p className="muted">PAIEMENT CONFIRMÉ</p><h1>Votre achat est prêt.</h1>
    <p className="muted">Chaque lien peut être utilisé une seule fois. Le fichier s’ouvrira dans un nouvel onglet.</p>
    <DownloadLinks token={token} links={available.map((link:any)=>({id:link.link_id,position:link.position}))}/>
