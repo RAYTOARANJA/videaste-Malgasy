@@ -49,7 +49,7 @@ export default async function Home({searchParams}:HomeProps){
               {p.preview_url
                 ?<VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url} previewImageUrl={p.preview_image_url} className="home-clean-video"/>
                 :<img src={p.preview_image_url||p.image_url||""} alt={p.name} loading="lazy"/>}
-            </a>
+            </div>
             <div className="home-clean-product-info">
               <h2><a href={"/product/"+p.id}>{p.name}</a></h2>
               <strong>{formatPrice(p)}</strong>
