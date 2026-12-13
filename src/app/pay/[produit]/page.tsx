@@ -38,7 +38,7 @@ function PaymentCard({method,title,subtitle,href,setting}:{method:"stripe"|"papi
   <div className="pay-card__text"><h3 className="pay-card__title">{title}</h3><p className="pay-card__subtitle">{subtitle}</p></div>
  </a>;
 }
-const cardStyles=String.raw\`
+const cardStyles=String.raw`
 .pay-card{position:relative;display:block;width:100%;max-width:485px;aspect-ratio:485/262;border-radius:28px;overflow:hidden;background:#1a1a1a;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 48px rgba(0,0,0,.28);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
 .pay-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,485px));gap:24px;justify-content:center;align-items:stretch}
 .pay-card:hover{transform:translateY(-3px);box-shadow:0 24px 58px rgba(0,0,0,.38)}
@@ -51,7 +51,7 @@ const cardStyles=String.raw\`
 .pay-card__subtitle{margin:0;color:var(--card-subtitle-color);font-family:var(--card-font)!important;font-size:17px;line-height:1.35;font-weight:500}
 @media(max-width:700px){.pay-card-grid{grid-template-columns:minmax(0,485px)}.pay-card{max-width:none}.pay-card__text{left:18px;right:18px;bottom:18px}.pay-card__title{font-size:24px}.pay-card__subtitle{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.pay-card{transition:none}.pay-card:hover{transform:none}}
-\`;
+`;
 export default async function Pay({params}:{params:Promise<{produit:string}>}){
  const {produit}=await params, database=db();
  const [{data:p},{data:design}]=await Promise.all([
