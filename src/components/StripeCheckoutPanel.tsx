@@ -1,10 +1,11 @@
 "use client";
 
 import {useState} from "react";
+import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 
-type Props={productId:string;productName:string;imageUrl:string;price:string};
+type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string};
 
-export default function StripeCheckoutPanel({productId,productName,imageUrl,price}:Props){
+export default function StripeCheckoutPanel({productId,productName,imageUrl,price,videoUrl}:Props){
  const [email,setEmail]=useState("");
  const [focused,setFocused]=useState(false);
  const [redirecting,setRedirecting]=useState(false);
@@ -18,6 +19,7 @@ export default function StripeCheckoutPanel({productId,productName,imageUrl,pric
      <div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div>
      <div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div>
     </div>
+    {videoUrl&&<CheckoutPaymentVideo videoUrl={videoUrl}/>}
     <div className="checkout-trust-line"><span>✦</span> Your payment details are handled securely by Stripe.</div>
    </section>
    <section className="checkout-form-column">
