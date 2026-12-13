@@ -8,8 +8,10 @@ type AdminNavItem = readonly [icon: string, label: string, href: string];
 type AdminNavGroup = { title: string; items: readonly AdminNavItem[] };
 
 const groups: readonly AdminNavGroup[] = [
- {title:"ESPACE",items:[["◫","Vue d’ensemble","/admin/dashboard"],["＋","Publier un produit","/admin/products"],["▤","Catalogue produits","/admin/products/list"],["▦","Catégories Explorer","/admin/explorer"]]},
- {title:"PERSONNALISATION",items:[["✦","Centre de personnalisation","/admin/design"],["⌂","Page d’accueil","/admin/homepage"],["Aa","Logo & typographies","/admin/fonts"],["◉","Connexion administrateur","/admin/design/login"]]}
+ {title:"GÉNÉRAL",items:[["◫","Tableau de bord","/admin/dashboard"]]},
+ {title:"MARKETPLACE",items:[["＋","Publier un produit","/admin/products"],["▤","Catalogue produits","/admin/products/list"],["▦","Catégories et Explorer","/admin/explorer"]]},
+ {title:"PERSONNALISATION",items:[["✦","Centre de design","/admin/design"],["⌂","Page d’accueil","/admin/homepage"],["▶","Hero cinéma","/admin/design/cinema-home"],["▧","Design Explorer","/admin/design/explorer"],["Aa","Logo et typographies","/admin/fonts"],["◉","Connexion administrateur","/admin/design/login"]]},
+ {title:"PAIEMENT",items:[["◇","Paiement et téléchargement","/admin/design/checkout"]]}
 ];
 
 export default function AdminWorkspaceShell({children}:{children:React.ReactNode}){
