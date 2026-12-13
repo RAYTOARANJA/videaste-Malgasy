@@ -1213,3 +1213,48 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .public-theme .ax-product-copy>p,.public-theme .ax-featured p,.public-theme .ax-track article p,.public-theme .ax-benefits small,.public-theme .ax-contact p,.public-theme .ax-contact-details{color:#a3a3a3}
 .public-theme .ax-footer{color:#a3a3a3}
 @media(max-width:760px){.public-theme .cinema-shell{border-radius:0}}
+
+
+/* Checkout and Mobile Money public surfaces use the same shared palette. */
+.public-theme .checkout-page{--checkout-accent:#FFDB00!important;--checkout-accent-rgb:255,219,0!important;--checkout-glow:rgba(255,219,0,.14)!important;background:#0d0d0d!important;color:#fff!important}
+.public-theme :where(.checkout-product-card,.checkout-activity-card,.mobile-provider-card){background:rgba(23,23,23,.72)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:22px!important;box-shadow:0 18px 48px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.public-theme .checkout-product-image{background:#1f1f1f!important}
+.public-theme .checkout-brand b,.public-theme .checkout-brand-symbol,.public-theme .checkout-lock,.public-theme .checkout-form-heading h1 em,.public-theme .checkout-trust-line span,.public-theme .checkout-redirect-note>span{color:#FFDB00!important}
+.public-theme .checkout-brand-symbol,.public-theme .checkout-lock{border-color:rgba(255,219,0,.28)!important;background:rgba(255,219,0,.08)!important;box-shadow:none!important;border-radius:12px!important}
+.public-theme :where(.checkout-eyebrow,.checkout-header-secure,.checkout-product-caption>span,.checkout-order-card small,.checkout-footer,.checkout-back-link,.checkout-redirect-note,.checkout-trust-line,.checkout-live-dot,.checkout-activity-status,.checkout-status-secure,.mobile-provider-brand small,.mobile-provider-steps>div,.mobile-provider-price>span,.orange-code-panel p,.orange-code-heading small){color:#a3a3a3!important}
+.public-theme .checkout-order-card{background:#1f1f1f!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important}
+.public-theme .checkout-price,.public-theme .mobile-provider-price strong{color:#fff!important}
+.public-theme .checkout-email-wrap{background:#1f1f1f!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important}
+.public-theme .checkout-email-wrap.is-focused,.public-theme .checkout-email-wrap:focus-within{border-color:rgba(255,219,0,.72)!important;box-shadow:0 0 0 3px rgba(255,219,0,.12)!important}
+.public-theme .checkout-email-wrap input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
+.public-theme .checkout-submit{background:#FFDB00!important;color:#0d0d0d!important;border:1px solid #FFDB00!important;border-radius:999px!important;box-shadow:none!important}
+.public-theme .checkout-submit:hover:not(:disabled){background:#ffe64a!important;color:#0d0d0d!important;box-shadow:0 8px 24px rgba(255,219,0,.16)!important}
+.public-theme .checkout-submit:disabled{background:#FFDB00!important;color:#0d0d0d!important;opacity:.48}
+.public-theme .checkout-secure-footer{border-color:rgba(255,255,255,.1)!important}
+.public-theme .checkout-shield,.public-theme .checkout-stripe-wordmark,.public-theme .papi-wordmark{color:#FFDB00!important}
+.public-theme .checkout-shield{border-color:rgba(255,219,0,.25)!important;background:rgba(255,219,0,.08)!important}
+.public-theme .checkout-form-column :where(label,.checkout-secure-footer b){color:#fff}
+.public-theme .checkout-graph-grid{opacity:.28!important}
+.public-theme .checkout-graph-line{stroke:#FFDB00!important}
+.public-theme .checkout-graph-area{fill:rgba(255,219,0,.12)!important}
+.public-theme .checkout-graph-point,.public-theme .checkout-graph-runner{fill:#FFDB00!important;stroke:#FFDB00!important;filter:drop-shadow(0 0 5px rgba(255,219,0,.45))!important}
+.public-theme .checkout-graph svg linearGradient stop{stop-color:#FFDB00!important}
+.public-theme .checkout-graph-axis{color:#a3a3a3!important}
+.public-theme .checkout-live-dot i,.public-theme .checkout-status-indicator{background:#FFDB00!important;box-shadow:0 0 8px rgba(255,219,0,.35)!important}
+.public-theme .mobile-provider-symbol,.public-theme .mobile-provider-steps i{color:#FFDB00!important;border-color:rgba(255,219,0,.28)!important;background:rgba(255,219,0,.08)!important}
+.public-theme .mobile-provider-check{background:rgba(255,219,0,.1)!important;color:#FFDB00!important}
+.public-theme .orange-code-panel{background:#1f1f1f!important;border-color:rgba(255,255,255,.1)!important}
+.public-theme .orange-code-icon{background:rgba(255,219,0,.1)!important;color:#FFDB00!important}
+.public-theme .orange-code-panel :where(label,b){color:#fff!important}
+.public-theme .papi-selection{background:#0d0d0d!important;color:#fff!important}
+.public-theme .papi-selection .hero>p{color:#a3a3a3!important}
+.public-theme .papi-operator-card{background:rgba(23,23,23,.72)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;box-shadow:0 18px 48px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.public-theme .papi-operator-card:before{display:none!important}
+.public-theme .papi-operator-card:after{background:radial-gradient(ellipse at center,rgba(255,219,0,.13),transparent 70%)!important;opacity:.5!important}
+.public-theme .papi-operator-card:hover{border-color:rgba(255,219,0,.48)!important;box-shadow:0 20px 52px rgba(0,0,0,.34)!important}
+.public-theme .papi-operator-name,.public-theme .papi-operator-price{color:#fff!important}
+.public-theme .papi-operator-action,.public-theme .papi-return{color:#a3a3a3!important}
+.public-theme .papi-return{padding:10px 16px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.08)}
+.public-theme .download-card{border-color:rgba(255,255,255,.08)!important}
+.public-theme .download-card .status-mark{color:#FFDB00!important}
+.public-theme .download-card h2{color:#FFDB00!important}
