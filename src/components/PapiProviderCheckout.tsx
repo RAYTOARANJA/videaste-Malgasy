@@ -1,8 +1,9 @@
 "use client";
 
 import {useState} from "react";
-type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY"};
-export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider}:Props){
+import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
+type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string};
+export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl}:Props){
  const orange=provider==="ORANGE_MONEY",brand=orange?"Orange Money":"Airtel Money";
  const [email,setEmail]=useState(""),[phone,setPhone]=useState(""),[code,setCode]=useState("");
  const [sending,setSending]=useState(false);
@@ -15,6 +16,7 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
+    {videoUrl&&<CheckoutPaymentVideo videoUrl={videoUrl}/>}
    </section>
    <section className="checkout-form-column">
     <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> MADAGASCAR</span><h1>Pay with <em>{orange?"Orange Money":"Airtel Money"}.</em></h1><p>Complete your details to initiate your secure Mobile Money payment.</p></div>
