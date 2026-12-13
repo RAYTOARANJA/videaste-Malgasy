@@ -78,10 +78,12 @@ export default function ExplorerEditorial({categories,featuredCards,products,set
  const onWheel=(event:React.WheelEvent<HTMLElement>)=>{if(Math.abs(event.deltaX)>Math.abs(event.deltaY)&&Math.abs(event.deltaX)>25){event.preventDefault();move(event.deltaX>0?1:-1)}};
  const offset=(index:number)=>{const n=visible.length;if(!n)return 0;const half=Math.floor(n/2);return((index-active+n+half)%n)-half};
  const position=(index:number):React.CSSProperties=>{
-  const scales=[1,.84,.68],x=["0px","(var(--cover-card-width, 200px) * .92 + 14px)","(var(--cover-card-width, 200px) * 1.68 + 28px)"];
+  const scales=[1,.84,.68],x=["0px","--cover-x1","--cover-x2"];
   const distance=offset(index),abs=Math.abs(distance),sign=Math.sign(distance);
-  if(abs<=2){const shift=abs===0?"0px":`calc(${sign} * ${x[abs]})`;return {transform:`translateX(${shift}) scale(${scales[abs]})`,opacity:1,filter:`brightness(${[1,.72,.5][abs]})`,zIndex:10-abs};}
-  return {transform:`translateX(calc(${sign} * ${x[2]})) scale(.5)`,opacity:0,zIndex:0,pointerEvents:"none"};
+  const shift=abs===0?"0px":sign<0?`calc(0px - var(${x[abs]}))`:`var(${x[abs]})`;
+  if(abs<=2)return {transform:`translateX(${shift}) scale(${scales[abs]})`,opacity:1,filter:`brightness(${[1,.72,.5][abs]})`,zIndex:10-abs};
+  const farShift=sign<0?"calc(0px - var(--cover-x2))":"var(--cover-x2)";
+  return {transform:`translateX(${farShift}) scale(.5)`,opacity:0,zIndex:0,pointerEvents:"none"};
  };
  const byId=useMemo(()=>new Map<string,AnyRecord>(products.map(p=>[p.id,p] as [string,AnyRecord])),[products]);
  const heroProduct=byId.get(settings.hero_product_id)||products.find(p=>p.id===settings.hero_product_id);
