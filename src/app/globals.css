@@ -608,8 +608,6 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 .checkout-product-caption{display:grid;gap:7px;padding:17px 20px 19px}
 .checkout-product-caption>span,.checkout-eyebrow{color:#8e9ab8;font-size:9px;font-weight:850;letter-spacing:1.8px}
 .checkout-product-caption strong{font-size:16px;line-height:1.35;letter-spacing:-.3px}
-.checkout-status-indicator{width:7px;height:7px;border-radius:50%;background:#70e4c1;box-shadow:0 0 10px rgba(112,228,193,.55)}
-.checkout-status-secure{margin-left:auto;color:#7886a7;font-size:8px;font-weight:850;letter-spacing:1.3px}
 .checkout-trust-line{display:flex;align-items:center;gap:9px;padding:4px 3px;color:#8793b0;font-size:10px}
 .checkout-trust-line span{color:#b4a8ff}
 .checkout-form-column{min-width:0;max-width:510px;width:100%;margin:0 auto}
@@ -658,7 +656,6 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
 .airtel-checkout .checkout-brand-symbol{border-color:rgba(239,77,112,.45);background:linear-gradient(145deg,rgba(239,77,112,.2),rgba(66,127,255,.07))}
 .airtel-checkout .checkout-submit{background:linear-gradient(105deg,#a72e54,#d33c67 58%,#8f3d83);border-color:rgba(239,77,112,.48);box-shadow:0 12px 28px rgba(239,77,112,.18)}
 .airtel-checkout .checkout-form-heading h1 em{color:#ff7893}
-.airtel-checkout .checkout-graph-line{stroke:url(#checkoutLine)}
 .orange-checkout{--checkout-accent:#ff9c3c;--checkout-accent-rgb:255,156,60}
 .orange-checkout .checkout-brand b{color:#ffb66d}
 .orange-checkout .checkout-brand-symbol{border-color:rgba(255,156,60,.48);background:linear-gradient(145deg,rgba(255,156,60,.2),rgba(255,85,42,.06))}
@@ -698,8 +695,6 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
  .checkout-content{grid-template-columns:1fr;gap:30px;padding:32px 0 40px}
  .checkout-visual-column{grid-template-columns:1fr 1fr;align-items:start}
  .checkout-product-card{grid-row:span 2}
- .checkout-activity-card{padding:15px}
- .checkout-graph{height:100px}
  .checkout-trust-line{grid-column:1/-1}
  .checkout-form-column{max-width:none}
  .mobile-checkout-content .checkout-visual-column{grid-template-columns:1fr 1fr}
@@ -715,8 +710,6 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
  .checkout-product-card{grid-row:auto}
  .checkout-product-caption{padding:13px 15px 15px}
  .checkout-product-caption strong{font-size:14px}
- .checkout-activity-card{padding:15px}
- .checkout-graph{height:102px}
  .checkout-form-heading{margin-bottom:19px}
  .checkout-form-heading h1{font-size:36px;letter-spacing:-1.7px}
  .checkout-order-card{padding:14px;gap:9px}
@@ -725,7 +718,6 @@ h2,h3{letter-spacing:-.5px;line-height:1.2}
  .mobile-provider-card{padding:17px}
 }
 @media(prefers-reduced-motion:reduce){
- .checkout-live-dot i,.checkout-graph-line,.checkout-graph-point,.checkout-graph-runner{animation:none!important}
  .checkout-submit{transition:none!important}
 }
 
