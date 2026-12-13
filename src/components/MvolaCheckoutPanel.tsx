@@ -1,7 +1,5 @@
 "use client";
 
-import CheckoutActivityGraph from "@/components/CheckoutActivityGraph";
-
 type Props={productId:string;productName:string;imageUrl:string;price:string};
 
 export default function MvolaCheckoutPanel({productId,productName,imageUrl,price}:Props){
@@ -10,7 +8,6 @@ export default function MvolaCheckoutPanel({productId,productName,imageUrl,price
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
-    <CheckoutActivityGraph/>
    </section>
    <section className="checkout-form-column">
     <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> MADAGASCAR</span><h1>Pay with <em>MVola.</em></h1><p>Clients de Madagascar · Paiement 100 % sécurisé</p></div>
