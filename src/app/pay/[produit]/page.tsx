@@ -32,7 +32,7 @@ function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|n
 function PaymentCard({method,title,subtitle,href,setting}:{method:"stripe"|"papi";title:string;subtitle:string;href:string;setting?:CardSetting}){
  const video=videoSource(setting?.videoUrl),font=safeFont(setting?.fontFamily);
  const style={"--card-title-color":safeColor(setting?.titleColor),"--card-subtitle-color":safeColor(setting?.subtitleColor),"--card-font":'"'+font+'",system-ui,sans-serif'} as React.CSSProperties;
- return <a className="pay-card" data-method={method} href={href} style={style}>
+ return <a className="pay-card" data-method={method} href={href} style={style}>\n  <link rel="stylesheet" href={"https://fonts.googleapis.com/css2?family="+encodeURIComponent(font).replace(/%20/g,"+")+":wght@400;500;600;700&display=swap"}/>
   {video&&<div className="pay-card__media" aria-hidden="true">{video.kind==="file"?<video src={video.src} autoPlay muted loop playsInline preload="metadata"/>:<iframe src={video.src} title={"Vidéo décorative "+title} allow="autoplay; encrypted-media; picture-in-picture" tabIndex={-1}/>}</div>}
   <div className="pay-card__blur" aria-hidden="true"/><div className="pay-card__tint" aria-hidden="true"/>
   <div className="pay-card__text"><h3 className="pay-card__title">{title}</h3><p className="pay-card__subtitle">{subtitle}</p></div>
