@@ -1,7 +1,7 @@
 "use client";
 import "./ExplorerEditorial.css";
 import RichText from "@/components/RichText";
-import {useCallback,useEffect,useMemo,useRef,useState} from "react";
+import React,{useCallback,useEffect,useMemo,useRef,useState} from "react";
 
 type AnyRecord=Record<string,any>;
 type Props={categories:AnyRecord[];featuredCards:AnyRecord[];products:AnyRecord[];settings?:AnyRecord;isMadagascar?:boolean};
@@ -23,8 +23,8 @@ export default function ExplorerEditorial({categories,featuredCards,products,set
  const [transition,setTransition]=useState<{url:string;clip:string}|null>(null);
  const galleryTracks=useRef<Record<string,HTMLDivElement|null>>({});
  const current=visible[active]||visible[0];
- const backgroundOf=(category:AnyRecord)=>category?.hero_image_url||category?.background_image_url||category?.image_url||"";
- const cardImageOf=(category:AnyRecord)=>category?.tile_image_url||category?.image_url||"";
+ const backgroundOf=useCallback((category:AnyRecord)=>category?.hero_image_url||category?.background_image_url||category?.image_url||"",[]);
+ const cardImageOf=useCallback((category:AnyRecord)=>category?.tile_image_url||category?.image_url||"",[]);
 
  const go=useCallback((to:number)=>{
   const count=visible.length;
@@ -48,7 +48,7 @@ export default function ExplorerEditorial({categories,featuredCards,products,set
   setTransition({url:bg,clip});
   activeRef.current=next;
   setActive(next);
- },[visible]);
+ },[visible,backgroundOf]);
 
  useEffect(()=>{
   if(!transition)return;
