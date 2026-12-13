@@ -1,58 +1,32 @@
+"use client";
 import React from "react";
-
-type NavItem={label:string;href:string};
-type Settings={title_image_url?:string;title_text?:string;description?:string;match_text?:string;year_text?:string;play_label?:string;play_href?:string;favorite_href?:string;avatar_url?:string;nav_items?:NavItem[];genres?:string[]};
+import "./TravelHome.css";
+type Card={id:string;title:string;description:string;media_url:string;href:string;rating:string};
+type Item={title:string;subtitle:string};
+type Stat={value:string;label:string};
+type Settings=Record<string,any>;
 type Product={id:string;name:string;image_url?:string|null;preview_image_url?:string|null;preview_url?:string|null;description?:string|null;category_slug?:string|null};
-const defaultNav:NavItem[]=[{label:"Accueil",href:"/"},{label:"Explorer",href:"/explore"},{label:"Catégories",href:"/explore"},{label:"Administration",href:"/admin"}];
-
+const d:any={
+ eyebrow:"THE WORLD IS WAITING",hero_title:"Adventures\nThat Stay\nWith You",hero_description:"Discover breathtaking destinations, unique experiences and unforgettable memories across the globe.",hero_cta:"Explorer",hero_cta_href:"/explore",watch_label:"Voir les ressources",watch_subtitle:"Découvrez Edit Market Pro",
+ nav_items:[{label:"Explorer",href:"/explore"},{label:"Produits",href:"/explore"},{label:"Catégories",href:"/explore"},{label:"Nouveautés",href:"/explore"},{label:"À propos",href:"/"}],
+ search_title:"Que recherchez-vous ?",search_subtitle:"Trouvez les ressources parfaites pour votre prochain projet",tab_flights:"Produits",tab_hotels:"Vidéos",tab_experiences:"Catégories",
+ from_label:"Catégorie",from_value:"Toutes les catégories",to_label:"Logiciel",to_value:"Tous les logiciels",dates_label:"Format",dates_value:"Tous les formats",travelers_label:"Type de ressource",travelers_value:"Toutes les ressources",search_button:"Explorer",
+ trust_items:[{title:"Paiement sécurisé",subtitle:"Transactions protégées"},{title:"Assistance",subtitle:"Nous sommes à votre écoute"},{title:"Accès rapide",subtitle:"Téléchargement après achat"},{title:"Ressources fiables",subtitle:"Fichiers vérifiés"}],
+ destinations_title:"Ressources populaires",destinations_link:"Tout explorer",
+ cards:[{id:"c1",title:"LUTs & Color Grading",description:"Donnez du caractère à vos images",media_url:"",href:"/explore",rating:"4.9"},{id:"c2",title:"Templates vidéo",description:"Accélérez votre montage",media_url:"",href:"/explore",rating:"4.9"},{id:"c3",title:"Motion Design",description:"Animez vos idées",media_url:"",href:"/explore",rating:"4.8"},{id:"c4",title:"Effets & transitions",description:"Un rendu professionnel",media_url:"",href:"/explore",rating:"4.9"}],
+ stats:[{value:"500+",label:"Ressources"},{value:"10K+",label:"Créateurs"},{value:"50+",label:"Outils créatifs"}],rating_value:"4.9",rating_label:"Note moyenne"
+};
+const video=(u:string)=>/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(u||"");
+function Icon({kind}:{kind:string}){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={kind==="shield"?"M12 2 20 5v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z":kind==="calendar"?"M3 5h18v16H3zM8 3v4M16 3v4":kind==="headset"?"M4 13v-2a8 8 0 0 1 16 0v2M3 13h4v7H3zM17 13h4v7h-4z":"M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>}
 export default function CinemaHome({settings,products,brandName}:{settings:Settings;products:Product[];brandName:string}){
- const nav=settings.nav_items?.length?settings.nav_items:defaultNav;
- const genres=settings.genres||[];
- return <main>
-  <header>
-   <nav aria-label="Navigation principale">
-    {nav.slice(0,4).map((item,i)=><a key={i} href={item.href||"#"}>{item.label}</a>)}
-   </nav>
-   <form action="/explore" method="get" role="search">
-    <label>
-     Rechercher
-     <input name="q" type="search" placeholder="Rechercher des ressources" aria-label="Rechercher"/>
-    </label>
-    <button type="submit">Rechercher</button>
-   </form>
-   <a href="/admin" aria-label="Profil">
-    {settings.avatar_url?<img src={settings.avatar_url} alt="Profil"/>:brandName}
-   </a>
-  </header>
-  <section aria-labelledby="home-title">
-   {genres.length>0&&<p>{genres.slice(0,3).join(" · ")}</p>}
-   {settings.title_image_url?<img src={settings.title_image_url} alt={settings.title_text||brandName}/>:<h1 id="home-title">{settings.title_text||brandName}</h1>}
-   <p>{settings.description||"Une sélection pour les créateurs"}</p>
-   {settings.match_text&&<p>{settings.match_text}</p>}
-   {settings.year_text&&<p>{settings.year_text}</p>}
-   <p>
-    <a href={settings.play_href||"/explore"}>{settings.play_label||"Explorer maintenant"}</a>
-    {" "}
-    <a href={settings.favorite_href||"#"} aria-label="Ajouter aux favoris">Ajouter aux favoris</a>
-   </p>
-  </section>
-  <section id="movies" aria-labelledby="products-title">
-   <h2 id="products-title">Produits</h2>
-   {products.length>0?
-    <ul>
-     {products.map(movie=>{
-      const image=movie.preview_image_url||movie.image_url||"";
-      return <li key={movie.id}>
-       <a href={"/product/"+movie.id}>
-        {image&&<img src={image} alt={movie.name} loading="lazy"/>}
-        <strong>{movie.name}</strong>
-       </a>
-       {movie.category_slug&&<p>{movie.category_slug.replace(/-/g," ")}</p>}
-       {movie.description&&<p>{movie.description.replace(/<[^>]*>/g," ").trim()}</p>}
-      </li>;
-     })}
-    </ul>
-    :<p>Les nouveautés arrivent bientôt.</p>}
-  </section>
- </main>;
+ const s={...d,...settings},cards=(s.cards?.length?s.cards:d.cards) as Card[],trust=(s.trust_items?.length?s.trust_items:d.trust_items) as Item[],stats=(s.stats?.length?s.stats:d.stats) as Stat[];
+ return <main className="travel-home"><section className="th-hero">
+ {s.hero_background_video_url&&<video className="th-bg-video" src={s.hero_background_video_url} autoPlay muted loop playsInline/>}<div className="th-bg-fallback"/><div className="th-shade th-left"/><div className="th-shade th-bottom"/>
+ <header className="th-header"><a className="th-brand" href="/"><svg viewBox="0 0 42 36"><path d="M1 33 15 6l7 13 5-8 14 22ZM13 33l7-13 4 8 4-4 5 9"/></svg>{brandName}</a><nav>{s.nav_items.slice(0,5).map((n:any,i:number)=><a key={i} href={n.href||"/explore"}>{n.label}</a>)}</nav><a className="th-header-btn" href="/explore">Explorer ↗</a></header>
+ <div className="th-copy"><small className="th-eyebrow"><i/>{s.eyebrow}</small><h1>{String(s.hero_title).split("\n").map((x:string,i:number)=><React.Fragment key={i}>{i>0&&<br/>}{x}</React.Fragment>)}</h1><div className="th-line"/><p>{s.hero_description}</p><div className="th-actions"><a className="th-primary" href={s.hero_cta_href||"/explore"}>{s.hero_cta}　→</a><a className="th-watch" href="/explore"><i>▶</i><span><b>{s.watch_label}</b><small>{s.watch_subtitle}</small></span></a></div></div>
+ <aside className="th-search"><b className="th-search-title">{s.search_title}</b><small>{s.search_subtitle}</small><div className="th-tabs"><a className="active" href="/explore">{s.tab_flights}</a><a href="/explore">{s.tab_hotels}</a><a href="/explore">{s.tab_experiences}</a></div><div className="th-fields">{[[s.from_label,s.from_value],[s.to_label,s.to_value],[s.dates_label,s.dates_value],[s.travelers_label,s.travelers_value]].map((f:any[],i:number)=><a href="/explore" key={i}><small>{f[0]}</small><b>{f[1]}</b></a>)}</div><a className="th-search-btn" href="/explore">{s.search_button}　→</a></aside>
+ <div className="th-trust">{trust.slice(0,4).map((x:Item,i:number)=><div key={i}><Icon kind={["shield","headset","calendar","lock"][i]}/><span><b>{x.title}</b><small>{x.subtitle}</small></span></div>)}</div>
+ <div className="th-popular"><div className="th-pop-head"><h2>{s.destinations_title}</h2><a href="/explore">{s.destinations_link} ↗</a></div><div className="th-window"><div className="th-track">{[...cards,...cards].map((c:Card,i:number)=><a className="th-card" href={c.href||"/explore"} key={c.id+"-"+i}><div className="th-media">{c.media_url?(video(c.media_url)?<video src={c.media_url} muted autoPlay loop playsInline/>:<img src={c.media_url} alt={c.title}/>):<span>✦</span>}</div><b>{c.title}</b><small>{c.description}</small><em>★ {c.rating||"4.9"}</em></a>)}</div></div></div>
+ <div className="th-stats">{stats.slice(0,3).map((x:Stat,i:number)=><div key={i}><b>{x.value}</b><small>{x.label}</small></div>)}<div><b>{s.rating_value} <i>★★★★★</i></b><small>{s.rating_label}</small></div></div>
+ </section><section className="th-products"><div><small>EDIT MARKET PRO</small><h2>Les ressources pour créer sans limites.</h2><p>Des outils créatifs prêts à donner vie à vos projets.</p></div><a href="/explore">Explorer les produits ↗</a><div className="th-product-grid">{products.slice(0,6).map(p=><a href={"/product/"+p.id} key={p.id}>{(p.preview_image_url||p.image_url)&&<img src={p.preview_image_url||p.image_url||""} alt={p.name}/>}<b>{p.name}</b></a>)}</div></section></main>
 }
