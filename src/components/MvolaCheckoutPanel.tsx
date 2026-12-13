@@ -1,13 +1,16 @@
+import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
+
 "use client";
 
-type Props={productId:string;productName:string;imageUrl:string;price:string};
+type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string};
 
-export default function MvolaCheckoutPanel({productId,productName,imageUrl,price}:Props){
+export default function MvolaCheckoutPanel({productId,productName,imageUrl,price,videoUrl}:Props){
  return <main className="checkout-page mobile-checkout mvola-checkout">
   <header className="checkout-header"><a className="checkout-brand" href="/"><span className="checkout-brand-symbol">E</span><span>Edit Market <b>Pro</b></span></a><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
+    {videoUrl&&<CheckoutPaymentVideo videoUrl={videoUrl}/>}
    </section>
    <section className="checkout-form-column">
     <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> MADAGASCAR</span><h1>Pay with <em>MVola.</em></h1><p>Clients de Madagascar · Paiement 100 % sécurisé</p></div>
