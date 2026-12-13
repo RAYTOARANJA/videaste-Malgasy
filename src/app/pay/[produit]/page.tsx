@@ -40,7 +40,8 @@ function PaymentCard({method,title,subtitle,href,setting}:{method:"stripe"|"papi
 }
 const cardStyles=String.raw\`
 .pay-card{position:relative;display:block;width:100%;max-width:485px;aspect-ratio:485/262;border-radius:28px;overflow:hidden;background:#1a1a1a;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 48px rgba(0,0,0,.28);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
-.pay-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,485px));gap:24px;justify-content:center;align-items:stretch}\n.pay-card:hover{transform:translateY(-3px);box-shadow:0 24px 58px rgba(0,0,0,.38)}
+.pay-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,485px));gap:24px;justify-content:center;align-items:stretch}
+.pay-card:hover{transform:translateY(-3px);box-shadow:0 24px 58px rgba(0,0,0,.38)}
 .pay-card__media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#1a1a1a}
 .pay-card__media video,.pay-card__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
 .pay-card__blur{position:absolute;z-index:1;left:0;right:0;bottom:0;height:58%;pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 18%,#000 65%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 18%,#000 65%)}
