@@ -2,6 +2,7 @@ import {notFound,redirect} from "next/navigation";
 import {db} from "@/lib/server";
 import PapiProviderCheckout from "@/components/PapiProviderCheckout";
 import MvolaCheckoutPanel from "@/components/MvolaCheckoutPanel";
+import StarField from "@/components/StarField";
 
 export const dynamic="force-dynamic";
 const providers=["MVOLA","ORANGE_MONEY","AIRTEL_MONEY"];
@@ -44,6 +45,44 @@ const pageStyles = String.raw`
 @media(max-width:760px){.papi-operator-grid{grid-template-columns:1fr;max-width:460px;margin:28px auto 24px;gap:15px}.papi-operator-card{min-height:220px;padding:22px 18px;display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:start;align-content:center;column-gap:19px;row-gap:8px;text-align:left}.papi-logo-slot{grid-column:1;grid-row:1/4;width:100px;height:100px;align-self:center}.papi-operator-name,.papi-operator-action,.papi-operator-price{grid-column:2}.papi-operator-name{align-self:end}.papi-operator-action{align-self:center}.papi-operator-price{align-self:start}}
 @media(max-width:420px){.papi-selection .hero{padding-top:28px}.papi-operator-card{min-height:190px;grid-template-columns:82px minmax(0,1fr);column-gap:15px;padding:19px 15px}.papi-logo-slot{width:82px;height:82px;border-radius:19px}.papi-operator-name{font-size:18px}.papi-operator-action{font-size:11px}.papi-operator-price{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.papi-operator-card,.papi-operator-card:before,.papi-operator-card:after,.papi-logo-slot{animation:none!important;transition:none!important}}
+
+/* ===== Ciel étoilé dans les cadres Mobile Money ===== */
+.papi-operator-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Le canvas des étoiles est derrière tout le contenu */
+.papi-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Tout le contenu du cadre passe au-dessus des étoiles */
+.papi-operator-card > *:not(.papi-stars) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Couleur propre à chaque opérateur (utilisée pour la lueur au survol) */
+.papi-operator-card--orange { --star-rgb: 255, 98, 0; }
+.papi-operator-card--mvola  { --star-rgb: 255, 211, 56; }
+.papi-operator-card--airtel { --star-rgb: 244, 62, 91; }
+
+/* Ajoute la lueur étoilée sans retirer les ombres de survol existantes */
+.papi-operator-card:hover {
+  box-shadow:
+    0 28px 65px rgba(0,0,0,.38),
+    0 0 32px rgba(var(--operator-rgb),.24),
+    inset 0 1px rgba(255,255,255,.13),
+    0 0 30px rgba(var(--star-rgb), 0.55);
+}
 `;
 
 export default async function PapiPay({params,searchParams}:{params:Promise<{produit:string}>;searchParams:Promise<{provider?:string}>}){
@@ -60,6 +99,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
   <section className="hero">
    <h1 style={{color:paymentDesign.textColor||undefined}}>{paymentDesign.title||"Choisis ton service Mobile Money"}</h1><p>{paymentDesign.description||("Choisis ton service Mobile Money · "+price+" Ar")}</p>
    <div className="papi-operator-grid">{operatorCards.map(item=><a style={{background:paymentDesign.cardColor||undefined,color:paymentDesign.textColor||undefined,borderColor:paymentDesign.accentColor||undefined}} className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
+    <StarField rgb={(item.key==="ORANGE_MONEY"?[255,98,0]:item.key==="MVOLA"?[255,211,56]:[244,62,91]) as [number,number,number]} seed={item.key==="ORANGE_MONEY"?11:item.key==="MVOLA"?23:37} />
     <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Logo "+item.name} style={operatorLogos[item.key]?{backgroundImage:"url("+JSON.stringify(operatorLogos[item.key])+")"}:undefined}/>
     <strong className="papi-operator-name">{item.name}</strong>
     <span className="papi-operator-action">{paymentDesign.buttonText||"Continuer avec"} {item.name}</span>
