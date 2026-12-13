@@ -259,8 +259,8 @@
 .admin-workspace-content button:hover,.admin-workspace-content .btn:hover,.admin-workspace-content a.btn:hover{
  transform:translateY(-1px);border-color:rgba(255,224,102,.38);background:rgba(255,255,255,.14)
 }
-.admin-workspace-content button:not(.secondary):not([class*="danger"]),
-.admin-workspace-content .btn:not(.secondary):not([class*="danger"]){
+.admin-workspace-content button:not(.secondary):not([class*="danger"]):not([class*="delete"]),
+.admin-workspace-content .btn:not(.secondary):not([class*="danger"]):not([class*="delete"]){
  border-color:rgba(255,255,255,.36);background:linear-gradient(180deg,#FFE066,#FFD23F);color:#1A0B07;
  box-shadow:inset 0 1px rgba(255,255,255,.65),0 8px 24px rgba(255,210,63,.12)
 }
