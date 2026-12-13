@@ -45,7 +45,7 @@ export default async function Home({searchParams}:HomeProps){
       {products.length>0?
         <div className="home-clean-products">
           {products.map((p)=><article className="home-clean-product" key={p.id}>
-            <a href={"/product/"+p.id} className="home-clean-product-media" aria-label={"Voir "+p.name}>
+            <div className="home-clean-product-media">
               {p.preview_url
                 ?<VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url} previewImageUrl={p.preview_image_url} className="home-clean-video"/>
                 :<img src={p.preview_image_url||p.image_url||""} alt={p.name} loading="lazy"/>}
