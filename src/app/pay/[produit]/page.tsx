@@ -13,7 +13,7 @@ function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|n
   const url=new URL(value.trim());if(url.protocol!=="https:"&&url.protocol!=="http:")return null;
   const host=url.hostname.toLowerCase().replace(/^www\./,"");
   if(["youtu.be","youtube.com","m.youtube.com","youtube-nocookie.com"].includes(host)){
-   const id=host==="youtu.be"?url.pathname.split("/").filter(Boolean)[0]:url.pathname.startsWith("/embed/")?url.pathname.split("/")[2]:url.pathname==="/watch"?url.searchParams.get("v"):url.pathname.startsWith("/shorts/")?url.pathname.split("/")[2]:null;
+   const id=host==="youtu.be"?url.pathname.split("/").filter(Boolean)[0]:url.pathname.startsWith("/embed/")?url.pathname.split("/")[2]:url.pathname==="/watch"?url.searchParams.get("v"):url.pathname.startsWith("/shorts/")?url.pathname.split("/")[2]:url.pathname.startsWith("/live/")?url.pathname.split("/")[2]:null;
    if(!id||!/^[\w-]{11}$/.test(id))return null;
    const embed=new URL("https://www.youtube-nocookie.com/embed/"+id);
    for(const [k,v] of Object.entries({autoplay:"1",mute:"1",loop:"1",playlist:id,controls:"0",playsinline:"1",rel:"0"}))embed.searchParams.set(k,v);
@@ -25,7 +25,7 @@ function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|n
    for(const [k,v] of Object.entries({autoplay:"1",muted:"1",loop:"1",background:"1",title:"0",byline:"0",portrait:"0"}))embed.searchParams.set(k,v);
    return {kind:"vimeo",src:embed.toString()};
   }
-  if(/\.(mp4|webm|ogg)$/i.test(url.pathname))return {kind:"file",src:url.toString()};
+  if(/\.(mp4|webm|ogg|mov)$/i.test(url.pathname))return {kind:"file",src:url.toString()};
  }catch{return null}
  return null;
 }
