@@ -2,38 +2,22 @@ import {NextRequest,NextResponse} from "next/server";
 import {admin,db,json} from "@/lib/server";
 import {z} from "zod";
 export const dynamic="force-dynamic";
-const navItem=z.object({label:z.string().trim().min(1).max(80),href:z.string().trim().max(2048)});
-const cinemaSchema=z.object({
- video_url:z.string().trim().max(2048).default(""),
- fallback_image_url:z.string().trim().max(2048).default(""),
- title_image_url:z.string().trim().max(2048).default(""),
- title_text:z.string().trim().max(160).default("Votre univers créatif"),
- description:z.string().trim().max(240).default(""),
- match_text:z.string().trim().max(80).default(""),
- year_text:z.string().trim().max(20).default(""),
- play_label:z.string().trim().max(80).default("Play now"),
- play_href:z.string().trim().max(2048).default("/explore"),
- favorite_href:z.string().trim().max(2048).default(""),
- avatar_url:z.string().trim().max(2048).default(""),
- nav_items:z.array(navItem).length(4).default([{label:"Home",href:"/"},{label:"Movies",href:"/explore"},{label:"TV Shows",href:"/explore"},{label:"My Library",href:"/admin"}]),
- genres:z.array(z.string().trim().max(40)).max(3).default(["Animation","Action","Adventure"])
+const nav=z.object({label:z.string().trim().max(100),href:z.string().trim().max(2048)});
+const copy=z.object({title:z.string().trim().max(160),subtitle:z.string().trim().max(200)});
+const card=z.object({id:z.string().max(100),title:z.string().trim().max(160),description:z.string().trim().max(240),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048),rating:z.string().trim().max(20)});
+const stat=z.object({value:z.string().trim().max(30),label:z.string().trim().max(100)});
+const schema=z.object({
+ eyebrow:z.string().trim().max(160).default("THE WORLD IS WAITING"),hero_title:z.string().trim().max(500).default("Adventures\nThat Stay\nWith You"),hero_description:z.string().trim().max(1000).default("Discover breathtaking destinations, unique experiences and unforgettable memories across the globe."),
+ hero_cta:z.string().trim().max(100).default("Explorer"),hero_cta_href:z.string().trim().max(2048).default("/explore"),watch_label:z.string().trim().max(100).default("Voir les ressources"),watch_subtitle:z.string().trim().max(160).default("Découvrez Edit Market Pro"),
+ nav_items:z.array(nav).max(5).default([{label:"Explorer",href:"/explore"},{label:"Produits",href:"/explore"},{label:"Catégories",href:"/explore"},{label:"Nouveautés",href:"/explore"},{label:"À propos",href:"/"}]),
+ search_title:z.string().trim().max(160).default("Que recherchez-vous ?"),search_subtitle:z.string().trim().max(240).default("Trouvez les ressources parfaites pour votre prochain projet"),
+ tab_flights:z.string().trim().max(80).default("Produits"),tab_hotels:z.string().trim().max(80).default("Vidéos"),tab_experiences:z.string().trim().max(80).default("Catégories"),
+ from_label:z.string().trim().max(80).default("Catégorie"),from_value:z.string().trim().max(120).default("Toutes les catégories"),to_label:z.string().trim().max(80).default("Logiciel"),to_value:z.string().trim().max(120).default("Tous les logiciels"),
+ dates_label:z.string().trim().max(80).default("Format"),dates_value:z.string().trim().max(120).default("Tous les formats"),travelers_label:z.string().trim().max(80).default("Type de ressource"),travelers_value:z.string().trim().max(120).default("Toutes les ressources"),search_button:z.string().trim().max(100).default("Explorer"),
+ trust_items:z.array(copy).length(4).default([{title:"Paiement sécurisé",subtitle:"Transactions protégées"},{title:"Assistance",subtitle:"Nous sommes à votre écoute"},{title:"Accès rapide",subtitle:"Téléchargement après achat"},{title:"Ressources fiables",subtitle:"Fichiers vérifiés"}]),
+ destinations_title:z.string().trim().max(160).default("Ressources populaires"),destinations_link:z.string().trim().max(100).default("Tout explorer"),
+ cards:z.array(card).max(30).default([{id:"c1",title:"LUTs & Color Grading",description:"Donnez du caractère à vos images",media_url:"",href:"/explore",rating:"4.9"},{id:"c2",title:"Templates vidéo",description:"Accélérez votre montage",media_url:"",href:"/explore",rating:"4.9"},{id:"c3",title:"Motion Design",description:"Animez vos idées",media_url:"",href:"/explore",rating:"4.8"},{id:"c4",title:"Effets & transitions",description:"Un rendu professionnel",media_url:"",href:"/explore",rating:"4.9"}]),
+ stats:z.array(stat).max(3).default([{value:"500+",label:"Ressources"},{value:"10K+",label:"Créateurs"},{value:"50+",label:"Outils créatifs"}]),rating_value:z.string().trim().max(20).default("4.9"),rating_label:z.string().trim().max(100).default("Note moyenne")
 });
-export async function GET(){
- if(!(await admin()))return json({error:"Non autorisé"},401);
- const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).single();
- if(error)return json({error:"Impossible de charger les réglages."},500);
- return NextResponse.json(data?.settings?.cinema_home||{},{headers:{"Cache-Control":"no-store"}});
-}
-export async function PUT(req:NextRequest){
- if(!(await admin()))return json({error:"Non autorisé"},401);
- let body:unknown;try{body=await req.json()}catch{return json({error:"Données invalides."},400)}
- const parsed=cinemaSchema.safeParse(body);
- if(!parsed.success)return json({error:"Vérifie les champs de personnalisation."},400);
- const client=db();
- const {data:row,error:readError}=await client.from("emp_homepage_settings").select("settings").eq("id",1).single();
- if(readError)return json({error:"Impossible de lire les réglages existants."},500);
- const settings={...(row?.settings||{}),cinema_home:parsed.data};
- const {error}=await client.from("emp_homepage_settings").update({settings,updated_at:new Date().toISOString()}).eq("id",1);
- if(error)return json({error:"Enregistrement impossible."},500);
- return json({ok:true});
-}
+export async function GET(){if(!(await admin()))return json({error:"Non autorisé"},401);const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).single();if(error)return json({error:"Impossible de charger les réglages."},500);return NextResponse.json(data?.settings?.cinema_home||{},{headers:{"Cache-Control":"no-store"}})}
+export async function PUT(req:NextRequest){if(!(await admin()))return json({error:"Non autorisé"},401);let body:unknown;try{body=await req.json()}catch{return json({error:"Données invalides."},400)}const parsed=schema.safeParse(body);if(!parsed.success)return json({error:"Vérifie les champs de personnalisation."},400);const client=db(),{data:row,error:readError}=await client.from("emp_homepage_settings").select("settings").eq("id",1).single();if(readError)return json({error:"Impossible de lire les réglages existants."},500);const settings={...(row?.settings||{}),cinema_home:parsed.data};const {error}=await client.from("emp_homepage_settings").update({settings,updated_at:new Date().toISOString()}).eq("id",1);if(error)return json({error:"Enregistrement impossible."},500);return json({ok:true})}
