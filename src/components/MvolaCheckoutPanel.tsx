@@ -1,6 +1,5 @@
-import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
-
 "use client";
+import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 
 type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string};
 
