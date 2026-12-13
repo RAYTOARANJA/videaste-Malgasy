@@ -32,16 +32,16 @@ function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|n
 function PaymentCard({method,title,subtitle,href,setting}:{method:"stripe"|"papi";title:string;subtitle:string;href:string;setting?:CardSetting}){
  const video=videoSource(setting?.videoUrl),font=safeFont(setting?.fontFamily);
  const style={"--card-title-color":safeColor(setting?.titleColor),"--card-subtitle-color":safeColor(setting?.subtitleColor),"--card-font":'"'+font+'",system-ui,sans-serif'} as React.CSSProperties;
- return <a className="pay-card" data-method={method} href={href} style={style}>\n  <link rel="stylesheet" href={"https://fonts.googleapis.com/css2?family="+encodeURIComponent(font).replace(/%20/g,"+")+":wght@400;500;600;700&display=swap"}/>
+ return <a className="pay-card" data-method={method} href={href} style={style}>
+  <link rel="stylesheet" href={"https://fonts.googleapis.com/css2?family="+encodeURIComponent(font).replace(/%20/g,"+")+":wght@400;500;600;700&display=swap"}/>
   {video&&<div className="pay-card__media" aria-hidden="true">{video.kind==="file"?<video src={video.src} autoPlay muted loop playsInline preload="metadata"/>:<iframe src={video.src} title={"Vidéo décorative "+title} allow="autoplay; encrypted-media; picture-in-picture" tabIndex={-1}/>}</div>}
   <div className="pay-card__blur" aria-hidden="true"/><div className="pay-card__tint" aria-hidden="true"/>
   <div className="pay-card__text"><h3 className="pay-card__title">{title}</h3><p className="pay-card__subtitle">{subtitle}</p></div>
  </a>;
 }
 const cardStyles=String.raw`
-.pay-card{position:relative;display:block;width:100%;max-width:485px;aspect-ratio:485/262;border-radius:28px;overflow:hidden;background:#1a1a1a;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 48px rgba(0,0,0,.28);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.pay-card{position:relative;display:block;width:100%;max-width:485px;aspect-ratio:485/262;border-radius:28px;overflow:hidden;background:#1a1a1a;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 48px rgba(0,0,0,.28);cursor:pointer}
 .pay-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,485px));gap:24px;justify-content:center;align-items:stretch}
-.pay-card:hover{transform:translateY(-3px);box-shadow:0 24px 58px rgba(0,0,0,.38)}
 .pay-card__media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#1a1a1a}
 .pay-card__media video,.pay-card__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
 .pay-card__blur{position:absolute;z-index:1;left:0;right:0;bottom:0;height:58%;pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 18%,#000 65%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 18%,#000 65%)}
@@ -50,7 +50,6 @@ const cardStyles=String.raw`
 .pay-card__title{margin:0 0 6px;color:var(--card-title-color);font-family:var(--card-font)!important;font-size:28px;line-height:1.12;font-weight:600;letter-spacing:-.025em}
 .pay-card__subtitle{margin:0;color:var(--card-subtitle-color);font-family:var(--card-font)!important;font-size:17px;line-height:1.35;font-weight:500}
 @media(max-width:700px){.pay-card-grid{grid-template-columns:minmax(0,485px)}.pay-card{max-width:none}.pay-card__text{left:18px;right:18px;bottom:18px}.pay-card__title{font-size:24px}.pay-card__subtitle{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.pay-card{transition:none}.pay-card:hover{transform:none}}
 `;
 export default async function Pay({params}:{params:Promise<{produit:string}>}){
  const {produit}=await params, database=db();
