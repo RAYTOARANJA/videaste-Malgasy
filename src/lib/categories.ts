@@ -1,4 +1,4 @@
-export type Category={id:string;title:string;slug:string;image_url:string;description:string;visible:boolean;subcategories:string[];subcategory_image_urls?:string[];background_video_url?:string;hero_image_url?:string;background_image_url?:string;tile_image_url?:string};
+export type Category={id:string;title:string;slug:string;image_url:string;description:string;visible:boolean;subcategories:string[];subcategory_image_urls?:string[];page_texts?:Record<string,string>;background_video_url?:string;hero_image_url?:string;background_image_url?:string;tile_image_url?:string};
 
 export const DEFAULT_CATEGORIES:Category[]=[
   {id:"video-templates",title:"Templates vidéo",slug:"video-templates",image_url:"",description:"Templates et projets de montage prêts à personnaliser.",visible:true,subcategories:["Intros","Outros","Transitions","Titles","Lower Thirds","Slideshow","Logo Reveal","Broadcast Packages"]},
