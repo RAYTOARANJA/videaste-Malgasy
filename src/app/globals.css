@@ -1344,6 +1344,6 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .public-theme .status-mark.pending{color:#FFDB00!important;border-color:rgba(255,219,0,.35)!important}
 .public-theme .checkout-image-empty span,
 .public-theme .checkout-form-heading .checkout-eyebrow i,
-.public-theme .checkout-email-valid{color:#FFDB00!important;background-color:#FFDB00}
+.public-theme .checkout-email-valid{color:#FFDB00!important}
 .public-theme .checkout-form-heading .checkout-eyebrow i{background:#FFDB00!important}
 .public-theme .checkout-image-empty small{color:#a3a3a3!important}
