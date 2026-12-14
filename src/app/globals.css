@@ -1107,7 +1107,7 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .public-theme :where(input,textarea,select)::placeholder{color:#a3a3a3}
 .public-theme :where(.field input,input,textarea,select):focus{border-color:#FFDB00;box-shadow:0 0 0 3px rgba(255,219,0,.12);outline:none}
 .public-theme :where(.btn,.category-search button,.category-sort button,.home-clean-search button,.explore-search>button){background:#FFDB00!important;background-image:none!important;color:#0d0d0d!important;border:1px solid #FFDB00!important;border-radius:999px!important;box-shadow:none!important;font-weight:700}
-.public-theme :where(.btn,.category-search button,.category-sort button,.home-clean-search button,.explore-search>button):hover{background:#ffe64a!important;color:#0d0d0d!important;box-shadow:0 8px 24px rgba(255,219,0,.16)!important;filter:none}
+.public-theme :where(.btn,.category-search button,.category-sort button,.home-clean-search button,.explore-search>button):hover{background:#fff!important;color:#0d0d0d!important;box-shadow:0 8px 24px rgba(255,219,0,.16)!important;filter:none}
 .public-theme :where(.btn.secondary,.secondary,.ax-outline,.explore-account,.category-subcategory-pills a){background:rgba(255,255,255,.08)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;box-shadow:none!important}
 .public-theme :where(.btn.secondary,.secondary,.ax-outline,.explore-account,.category-subcategory-pills a):hover{background:rgba(255,255,255,.13)!important;color:#fff!important}
 .public-theme :where(.explore-carousel-controls button,.ex-gallery-controls button,.video-preview-play,.cinema-favorite,.cinema-feature-play){background:rgba(23,23,23,.72)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -1155,7 +1155,7 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .public-theme .cinema-movies h2{color:#fff}
 .public-theme .cinema-title-mark h1,.public-theme .cinema-meta strong{color:#FFDB00}
 .public-theme .cinema-play-button{background:#FFDB00;color:#0d0d0d;border:1px solid #FFDB00;border-radius:999px;backdrop-filter:none}
-.public-theme .cinema-play-button:hover{background:#ffe64a;color:#0d0d0d}
+.public-theme .cinema-play-button:hover{background:#fff;color:#0d0d0d}
 .public-theme .cinema-feature-play{background:#FFDB00!important;color:#0d0d0d!important;border:0!important}
 .public-theme .ax-out{background:#0d0d0d;color:#fff;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
 .public-theme .ax-out:before{background-image:linear-gradient(rgba(13,13,13,.72),rgba(13,13,13,.82)),var(--outer-bg);filter:blur(18px)}
@@ -1194,7 +1194,7 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .public-theme .checkout-email-wrap.is-focused,.public-theme .checkout-email-wrap:focus-within{border-color:rgba(255,219,0,.72)!important;box-shadow:0 0 0 3px rgba(255,219,0,.12)!important}
 .public-theme .checkout-email-wrap input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
 .public-theme .checkout-submit{background:#FFDB00!important;color:#0d0d0d!important;border:1px solid #FFDB00!important;border-radius:999px!important;box-shadow:none!important}
-.public-theme .checkout-submit:hover:not(:disabled){background:#ffe64a!important;color:#0d0d0d!important;box-shadow:0 8px 24px rgba(255,219,0,.16)!important}
+.public-theme .checkout-submit:hover:not(:disabled){background:#fff!important;color:#0d0d0d!important;box-shadow:0 8px 24px rgba(255,219,0,.16)!important}
 .public-theme .checkout-submit:disabled{background:#FFDB00!important;color:#0d0d0d!important;opacity:.48}
 .public-theme .checkout-secure-footer{border-color:rgba(255,255,255,.1)!important}
 .public-theme .checkout-shield,.public-theme .checkout-stripe-wordmark,.public-theme .papi-wordmark{color:#FFDB00!important}
@@ -1347,3 +1347,10 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .public-theme .checkout-email-valid{color:#FFDB00!important}
 .public-theme .checkout-form-heading .checkout-eyebrow i{background:#FFDB00!important}
 .public-theme .checkout-image-empty small{color:#a3a3a3!important}
+
+.public-theme .product-gallery-dots button.active{
+  background:#FFDB00!important;
+  background-image:none!important;
+}
+.public-theme .product-gallery-dots button{background:rgba(255,255,255,.25)}
+.public-theme .cinema-play-button:hover{background:#fff!important;color:#0d0d0d!important}
