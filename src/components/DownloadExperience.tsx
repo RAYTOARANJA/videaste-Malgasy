@@ -205,37 +205,7 @@ export default function DownloadExperience({
     }
 
     async function finish() {
-      if (preview) {
-        toast.textContent = "Aperçu : redirection désactivée";
-        toast.classList.add("on");
-        again.classList.add("on");
-        return;
-      }
-      if (!token || !linkId) {
-        toast.textContent = "Lien de téléchargement indisponible.";
-        toast.classList.add("on");
-        again.classList.add("on");
-        return;
-      }
-      const form = new FormData();
-      form.set("token", token);
-      form.set("linkId", linkId);
-      try {
-        const response = await fetch("/api/downloads/consume", {
-          method: "POST",
-          body: form,
-          headers: {Accept: "application/json"},
-          cache: "no-store"
-        });
-        const result = await response.json();
-        const destination = safeUrl(result?.url);
-        if (!response.ok || !destination) throw new Error(result?.error || "Téléchargement indisponible. Réessaie.");
-        window.location.assign(destination);
-      } catch (error) {
-        toast.textContent = error instanceof Error ? error.message : "Une erreur est survenue. Réessaie.";
-        toast.classList.add("on");
-        again.classList.add("on");
-      }
+      window.dispatchEvent(new Event("download:verification-start"));
     }
 
     function setReady() {
