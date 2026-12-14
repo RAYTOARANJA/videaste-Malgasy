@@ -18,7 +18,7 @@ export default async function Success({searchParams}:{searchParams:Promise<{sess
   if(!done)return <Pending/>;
   const {data:p}=await db().from("emp_products").select("name").eq("id",done.o.product_id).maybeSingle();
   try{await receiptOnce(done.o,p?.name||"Produit",done.t,"Stripe")}catch{/* Le webhook Stripe pourra retenter l'envoi du reçu. */}
-  downloadPath="/download/"+done.t;
+  downloadPath="/telecharger?token="+encodeURIComponent(done.t);
  }catch{return <Pending/>;}
  if(downloadPath)redirect(downloadPath);
  return <Pending/>;
