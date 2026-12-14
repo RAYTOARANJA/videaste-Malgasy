@@ -100,7 +100,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
   <section className="hero">
    <h1 style={{color:"#fff"}}>{paymentDesign.title||"Choisis ton service Mobile Money"}</h1><p>{paymentDesign.description||("Choisis ton service Mobile Money · "+price+" Ar")}</p>
    <div className="papi-operator-grid">{operatorCards.map(item=><a style={{background:"#171717",color:"#fff",borderColor:"#FFDB00"}} className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
-    <StarField rgb={(item.key==="ORANGE_MONEY"?[255,98,0]:item.key==="MVOLA"?[255,211,56]:[244,62,91]) as [number,number,number]} seed={item.key==="ORANGE_MONEY"?11:item.key==="MVOLA"?23:37} />
+    <StarField rgb={[255,219,0] as [number,number,number]} seed={item.key==="ORANGE_MONEY"?11:item.key==="MVOLA"?23:37} />
     <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Logo "+item.name} style={operatorLogos[item.key]?{backgroundImage:"url("+JSON.stringify(operatorLogos[item.key])+")"}:undefined}/>
     <strong className="papi-operator-name">{item.name}</strong>
     <span className="papi-operator-action">{paymentDesign.buttonText||"Continuer avec"} {item.name}</span>
