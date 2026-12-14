@@ -24,9 +24,9 @@ const pageStyles = String.raw`
 .papi-operator-card{--operator-rgb:255,255,255;position:relative;isolation:isolate;display:flex;min-width:0;min-height:280px;flex-direction:column;align-items:center;justify-content:center;gap:15px;overflow:hidden;padding:26px 20px 24px;border:1px solid rgba(var(--operator-rgb),.48);border-radius:23px;background:linear-gradient(150deg,#171717,#090909 72%);color:#fff;text-align:center;box-shadow:0 22px 56px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.09),0 0 19px rgba(var(--operator-rgb),.11);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .35s}
 .papi-operator-card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--papi-angle,0deg),transparent 0deg,rgba(var(--operator-rgb),.12) 48deg,rgba(var(--operator-rgb),.95) 105deg,rgba(255,255,255,.72) 125deg,rgba(var(--operator-rgb),.2) 165deg,transparent 220deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:papi-border-rotate 7s linear infinite;pointer-events:none}
 .papi-operator-card:after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:-43%;height:78%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--operator-rgb),.34),transparent 70%);filter:blur(28px);opacity:.72;animation:papi-light-breathe 4.8s ease-in-out infinite;pointer-events:none}
-.papi-operator-card--orange{--operator-rgb:255,219,0}
-.papi-operator-card--mvola{--operator-rgb:255,219,0}
-.papi-operator-card--airtel{--operator-rgb:255,219,0}
+.papi-operator-card--orange{--operator-rgb:255,98,0}
+.papi-operator-card--mvola{--operator-rgb:255,211,56}
+.papi-operator-card--airtel{--operator-rgb:244,62,91}
 .papi-operator-card:hover{transform:translateY(-7px) scale(1.012);border-color:rgba(var(--operator-rgb),.9);box-shadow:0 28px 65px rgba(0,0,0,.38),0 0 32px rgba(var(--operator-rgb),.24),inset 0 1px rgba(255,255,255,.13)}
 .papi-operator-card:focus-visible{outline:2px solid rgba(var(--operator-rgb),.95);outline-offset:5px}
 .papi-logo-slot{width:116px;height:116px;flex:none;display:block;border-radius:25px;background-color:rgba(255,255,255,.035);background-image:var(--operator-logo);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid rgba(var(--operator-rgb),.28);box-shadow:0 0 30px rgba(var(--operator-rgb),.13),inset 0 1px rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
@@ -71,9 +71,9 @@ const pageStyles = String.raw`
 }
 
 /* Couleur propre à chaque opérateur (utilisée pour la lueur au survol) */
-.papi-operator-card--orange { --star-rgb: 255, 219, 0; }
-.papi-operator-card--mvola  { --star-rgb: 255, 219, 0; }
-.papi-operator-card--airtel { --star-rgb: 255, 219, 0; }
+.papi-operator-card--orange { --star-rgb: 255, 98, 0; }
+.papi-operator-card--mvola  { --star-rgb: 255, 211, 56; }
+.papi-operator-card--airtel { --star-rgb: 244, 62, 91; }
 
 /* Ajoute la lueur étoilée sans retirer les ombres de survol existantes */
 .papi-operator-card:hover {
@@ -99,8 +99,8 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
   <header className="top"><b className="logo">Papi.mg</b><span>· Paiement sécurisé</span></header>
   <section className="hero">
    <h1 style={{color:"#fff"}}>{paymentDesign.title||"Choisis ton service Mobile Money"}</h1><p>{paymentDesign.description||("Choisis ton service Mobile Money · "+price+" Ar")}</p>
-   <div className="papi-operator-grid">{operatorCards.map(item=><a style={{background:"#171717",color:"#fff",borderColor:"#FFDB00"}} className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
-    <StarField rgb={[255,219,0] as [number,number,number]} seed={item.key==="ORANGE_MONEY"?11:item.key==="MVOLA"?23:37} />
+   <div className="papi-operator-grid">{operatorCards.map(item=><a style={{background:"#171717",color:"#fff"}} className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
+    <StarField rgb={(item.key==="ORANGE_MONEY"?[255,98,0]:item.key==="MVOLA"?[255,211,56]:[244,62,91]) as [number,number,number]} seed={item.key==="ORANGE_MONEY"?11:item.key==="MVOLA"?23:37} />
     <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Logo "+item.name} style={operatorLogos[item.key]?{backgroundImage:"url("+JSON.stringify(operatorLogos[item.key])+")"}:undefined}/>
     <strong className="papi-operator-name">{item.name}</strong>
     <span className="papi-operator-action">{paymentDesign.buttonText||"Continuer avec"} {item.name}</span>
