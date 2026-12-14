@@ -77,3 +77,18 @@
  .ex-coverflow-card,.ex-coverflow-stage .ex-category-copy h1,.ex-coverflow-stage .ex-category-copy p{transition:none;animation:none}
  .ex-coverflow-stage .ex-hero-progress span{animation:none;transform:scaleX(1)}
 }
+
+
+/* Explorer public palette correction */
+.explorer-editorial{color:#fff}
+.ex-hero-cta,
+.ex-coverflow-stage .ex-category-copy .ex-hero-cta{
+  background:#FFDB00!important;
+  border-color:#FFDB00!important;
+  color:#0d0d0d!important;
+}
+.ex-hero-cta:hover,
+.ex-coverflow-stage .ex-category-copy .ex-hero-cta:hover{background:#fff!important;border-color:#fff!important;color:#0d0d0d!important}
+.ex-hero-progress span,
+.ex-coverflow-stage .ex-hero-progress span{background:#FFDB00}
+.ex-hero-controls button:hover{border-color:#FFDB00;color:#FFDB00}
