@@ -9,7 +9,7 @@ export default async function Pending({searchParams}:{searchParams:Promise<{orde
  const c=db();
  const {data:o}=await c.from("emp_orders").select("id,order_number,product_id,status,amount,currency,customer_email,provider_payment_id").eq("id",order).maybeSingle();
  if(!o)notFound();
- if(o.status==="paid")redirect("/download/"+downloadToken(o.id));
+ if(o.status==="paid")redirect("/telecharger?token="+encodeURIComponent(downloadToken(o.id)));
  const {data:p}=await c.from("emp_products").select("name,preview_url").eq("id",o.product_id).maybeSingle();
  if(!p)notFound();
  const label=provider==="MVOLA"?"MVola":provider==="ORANGE_MONEY"?"Orange Money":"Airtel Money";
