@@ -6,5 +6,6 @@ import type {ReactNode} from "react";
 export default function PublicTheme({children}:{children:ReactNode}){
   const pathname=usePathname()||"/";
   const isAdmin=pathname==="/admin"||pathname.startsWith("/admin/");
-  return <div className={isAdmin?undefined:"public-theme"}>{children}</div>;
+  const isDownload=pathname==="/telecharger"||pathname.startsWith("/download/");
+  return <div className={isAdmin||isDownload?undefined:"public-theme"}>{children}</div>;
 }
