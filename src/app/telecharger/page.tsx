@@ -1,5 +1,6 @@
 import {db, hash} from "@/lib/server";
 import DownloadExperience from "@/components/DownloadExperience";
+import DownloadRobotVerification from "@/components/DownloadRobotVerification";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -17,11 +18,10 @@ export default async function DownloadPage({searchParams}: {searchParams: Promis
   if (query.preview === "1") {
     const allowed = new Set(["color", "image", "video", "youtube", "vimeo"]);
     const type = allowed.has(String(query.bgType || "")) ? String(query.bgType) : "color";
-    return <DownloadExperience
-      preview
-      previewBackgroundType={type}
-      previewBackgroundUrl={String(query.bgUrl || "")}
-    />;
+    return <>
+      <DownloadExperience preview previewBackgroundType={type} previewBackgroundUrl={String(query.bgUrl || "")} />
+      <DownloadRobotVerification token="" linkId="" preview />
+    </>;
   }
 
   const token = String(query.token || "");
@@ -63,7 +63,10 @@ export default async function DownloadPage({searchParams}: {searchParams: Promis
 
   if (!available.length) return <Unavailable completed={used.size > 0} />;
 
-  return <DownloadExperience token={token} linkId={available[0].link_id} />;
+  return <>
+    <DownloadExperience token={token} linkId={available[0].link_id} />
+    <DownloadRobotVerification token={token} linkId={available[0].link_id} />
+  </>;
 }
 
 function Unavailable({completed = false}: {completed?: boolean}) {
