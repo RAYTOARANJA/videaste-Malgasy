@@ -7,13 +7,13 @@ type Stat={value:string;label:string};
 type Settings=Record<string,any>;
 type Product={id:string;name:string;image_url?:string|null;preview_image_url?:string|null;preview_url?:string|null;description?:string|null;category_slug?:string|null};
 const d:any={
- eyebrow:"THE WORLD IS WAITING",hero_title:"Adventures\nThat Stay\nWith You",hero_description:"Discover breathtaking destinations, unique experiences and unforgettable memories across the globe.",hero_cta:"Explorer",hero_cta_href:"/explore",watch_label:"Voir les ressources",watch_subtitle:"Découvrez Edit Market Pro",
+ eyebrow:"VOTRE ESPACE DE CRÉATION",hero_title:"Les ressources\nqui donnent vie\nà vos idées.",hero_description:"Découvrez des LUTs, templates, presets et effets vidéo sélectionnés pour accélérer vos créations.",hero_cta:"Explorer les ressources",hero_cta_href:"/explore",watch_label:"Découvrir la collection",watch_subtitle:"Des outils pour vos projets vidéo",
  nav_items:[{label:"Explorer",href:"/explore"},{label:"Produits",href:"/explore"},{label:"Catégories",href:"/explore"},{label:"Nouveautés",href:"/explore"},{label:"À propos",href:"/"}],
- search_title:"Que recherchez-vous ?",search_subtitle:"Trouvez les ressources parfaites pour votre prochain projet",tab_flights:"Produits",tab_hotels:"Vidéos",tab_experiences:"Catégories",
- from_label:"Catégorie",from_value:"Toutes les catégories",to_label:"Logiciel",to_value:"Tous les logiciels",dates_label:"Format",dates_value:"Tous les formats",travelers_label:"Type de ressource",travelers_value:"Toutes les ressources",search_button:"Explorer",
+ search_title:"Que recherchez-vous ?",search_subtitle:"Trouvez les ressources parfaites pour votre prochain projet",tab_flights:"Ressources",tab_hotels:"Logiciels",tab_experiences:"Catégories",
+ from_label:"Catégorie",from_value:"Toutes les catégories",to_label:"Logiciel",to_value:"Tous les logiciels",dates_label:"Format",dates_value:"Tous les formats",travelers_label:"Type de fichier",travelers_value:"Tous les formats",search_button:"Explorer",
  trust_items:[{title:"Paiement sécurisé",subtitle:"Transactions protégées"},{title:"Assistance",subtitle:"Nous sommes à votre écoute"},{title:"Accès rapide",subtitle:"Téléchargement après achat"},{title:"Ressources fiables",subtitle:"Fichiers vérifiés"}],
- destinations_title:"Ressources populaires",destinations_link:"Tout explorer",
- cards:[{id:"c1",title:"LUTs & Color Grading",description:"Donnez du caractère à vos images",media_url:"",href:"/explore",rating:"4.9"},{id:"c2",title:"Templates vidéo",description:"Accélérez votre montage",media_url:"",href:"/explore",rating:"4.9"},{id:"c3",title:"Motion Design",description:"Animez vos idées",media_url:"",href:"/explore",rating:"4.8"},{id:"c4",title:"Effets & transitions",description:"Un rendu professionnel",media_url:"",href:"/explore",rating:"4.9"}],
+ destinations_title:"Collections populaires",destinations_link:"Tout explorer",
+ cards:[{id:"c1",title:"LUTs & Color Grading",description:"Des couleurs maîtrisées pour vos vidéos",media_url:"",href:"/explore",rating:"4.9"},{id:"c2",title:"Templates vidéo",description:"Gagnez du temps au montage",media_url:"",href:"/explore",rating:"4.9"},{id:"c3",title:"Motion Design",description:"Donnez du mouvement à vos idées",media_url:"",href:"/explore",rating:"4.8"},{id:"c4",title:"Effets & transitions",description:"Des finitions professionnelles",media_url:"",href:"/explore",rating:"4.9"}],
  stats:[{value:"500+",label:"Ressources"},{value:"10K+",label:"Créateurs"},{value:"50+",label:"Outils créatifs"}],rating_value:"4.9",rating_label:"Note moyenne"
 };
 const video=(u:string)=>/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(u||"");
