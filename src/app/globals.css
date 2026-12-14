@@ -1523,3 +1523,72 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
   transform: none !important;
   filter: none !important;
 }
+
+
+/* Higher-specificity neutralization of legacy component styles. */
+.travel-home, .travel-home *,
+.explorer-editorial, .explorer-editorial *,
+.category-page-v2, .category-page-v2 *,
+.admin-workspace, .admin-workspace *,
+.admin-workspace-content, .admin-workspace-content *,
+#download-stage, #download-stage *,
+.dl-robot-overlay, .dl-robot-overlay * {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  color: #111 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+.travel-home, .explorer-editorial, .category-page-v2,
+.admin-workspace, .admin-workspace-main, .admin-workspace-content,
+#download-stage, .dl-robot-overlay {
+  background: #fff !important;
+  color: #111 !important;
+}
+.travel-home button, .travel-home input, .travel-home select,
+.explorer-editorial button, .explorer-editorial input, .explorer-editorial select,
+.category-page-v2 button, .category-page-v2 input, .category-page-v2 select,
+.admin-workspace button, .admin-workspace input, .admin-workspace select,
+.admin-workspace textarea, .admin-workspace-content button,
+.admin-workspace-content input, .admin-workspace-content select,
+.admin-workspace-content textarea {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  background: #fff !important;
+  color: #111 !important;
+  border: 1px solid #999 !important;
+  border-radius: 0 !important;
+}
+.admin-workspace .admin-sidebar,
+.admin-workspace .admin-workspace-topbar {
+  display: flex !important;
+  background: #fff !important;
+}
+.admin-workspace .admin-nav a,
+.admin-workspace .admin-sidebar-bottom a,
+.admin-workspace .admin-sidebar-bottom button {
+  color: #111 !important;
+  text-decoration: underline !important;
+}
+.travel-home .th-bg-video, .travel-home .th-bg-fallback,
+.travel-home .th-shade, .explorer-editorial .ex-hero-shade,
+.category-page-v2 .category-v2-hero-shade,
+.admin-workspace-content .emp-hero-art,
+.admin-workspace-content .emp-hero-orb,
+.explorer-editorial .ex-floating-note,
+.explorer-editorial .ex-hero-progress,
+#download-stage #dl-cur, #download-stage #dl-glow,
+#download-stage #dl-tint, #download-stage #dl-shade,
+.dl-robot-aura, .dl-robot-floor, .dl-robot-shield {
+  display: none !important;
+}
+#download-stage #dl-logo, #download-stage #dl-logo svg,
+.dl-robot-scene, .dl-robot {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
