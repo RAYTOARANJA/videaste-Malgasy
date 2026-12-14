@@ -5,7 +5,7 @@ export const dynamic="force-dynamic";
 const SAFE_FONTS=["Inter","Poppins","Montserrat","Playfair Display","Roboto","Lora"] as const;
 type CardSetting={videoUrl?:string;titleColor?:string;subtitleColor?:string;fontFamily?:string};
 type CardSettings={stripe?:CardSetting;papi?:CardSetting};
-function safeColor(value:unknown){return typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value)?value:"#ffffff"}
+function safeColor(value:unknown){return typeof value==="string"&&/^#(?:ffdb00|ffffff)$/i.test(value)?value:"#ffffff"}
 function safeFont(value:unknown){return typeof value==="string"&&(SAFE_FONTS as readonly string[]).includes(value)?value:"Inter"}
 function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|null{
  if(typeof value!=="string"||!value.trim())return null;
@@ -40,7 +40,7 @@ function PaymentCard({method,title,subtitle,href,setting}:{method:"stripe"|"papi
  </a>;
 }
 const cardStyles=String.raw`
-.pay-card{position:relative;display:block;width:100%;max-width:485px;aspect-ratio:485/262;border-radius:28px;overflow:hidden;background:#1a1a1a;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 48px rgba(0,0,0,.28);cursor:pointer}
+.pay-card{position:relative;display:block;width:100%;max-width:485px;aspect-ratio:485/262;border-radius:28px;overflow:hidden;background:#0d0d0d;color:#fff;text-decoration:none;isolation:isolate;border:1px solid #FFDB00;box-shadow:0 18px 48px rgba(0,0,0,.28);cursor:pointer}
 .pay-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,485px));gap:24px;justify-content:center;align-items:stretch}
 .pay-card__media{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#1a1a1a}
 .pay-card__media video,.pay-card__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
