@@ -70,7 +70,7 @@ export default async function DownloadPage({searchParams}: {searchParams: Promis
 }
 
 function Unavailable({completed = false}: {completed?: boolean}) {
-  return <main className="wrap">
+  return <main className="wrap download-blank-page">
     <header className="top"><b>EDIT MARKET PRO</b></header>
     <section className="hero">
       <div className="panel status-card">
