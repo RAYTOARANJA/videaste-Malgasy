@@ -5,6 +5,14 @@ export async function middleware(request:NextRequest){
  const url=(process.env.SUPABASE_URL||"").replace(/\/rest\/v1\/?$/i,"").replace(/\/+$/,"");
  const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_PUBLISHABLE_KEY;
  const path=request.nextUrl.pathname;
+ if(path==="/admin/login"){
+  const target=request.nextUrl.clone();
+  target.pathname="/admin";
+  target.search="";
+  const redirect=NextResponse.redirect(target,308);
+  redirect.headers.set("Cache-Control","no-store, no-cache, must-revalidate, private");
+  return redirect;
+ }
  const adminPage=path.startsWith("/admin/");
  if(adminPage&&(!url||!key)){const target=request.nextUrl.clone();target.pathname="/admin";target.search="";const redirect=NextResponse.redirect(target);redirect.headers.set("Cache-Control","no-store, no-cache, must-revalidate, private");redirect.headers.set("Pragma","no-cache");redirect.headers.set("Expires","0");return redirect}
  if(url&&key){
