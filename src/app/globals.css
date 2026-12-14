@@ -1592,3 +1592,22 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
   transform: none !important;
   filter: none !important;
 }
+
+.download-blank-page, .download-blank-page * {
+  color: #111 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.download-blank-page { min-height: 0 !important; background: #fff !important; }
+.download-blank-page .btn,
+.download-blank-page button {
+  appearance: auto !important;
+  background: #fff !important;
+  color: #111 !important;
+  border: 1px solid #999 !important;
+  text-decoration: underline !important;
+}
