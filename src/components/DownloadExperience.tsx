@@ -28,8 +28,8 @@ export default function DownloadExperience({
     const ext = byId("dl-ext")!;
     const logo = byId("dl-logo") as HTMLButtonElement;
     const dash = byId("dl-dash")!;
-    const oc = byId("dl-oc") as SVGPathElement;
-    const oa = byId("dl-oa") as SVGPathElement;
+    const oc = byId("dl-oc") as unknown as SVGPathElement;
+    const oa = byId("dl-oa") as unknown as SVGPathElement;
     const line = byId("dl-line")!;
     const fillG = byId("dl-fill")!;
     const arrowF = byId("dl-arrow")!;
