@@ -1,22 +1,22 @@
-#download-stage{--w:min(40vmin,300px);position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#04041a 0%,#000 70%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#c9caff;z-index:50}
+/* Download experience reset: keep the 3D sequence and controls, use only black, white and yellow. */
+#download-stage{--w:min(40vmin,300px);position:fixed;inset:0;overflow:hidden;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif;z-index:50}
 #download-stage *{box-sizing:border-box}
 #download-stage #dl-bg{position:absolute;inset:0;background:#000;background-size:cover;background-position:center}
 #download-stage #dl-bg video,#download-stage #dl-bg iframe{position:absolute;inset:50% auto auto 50%;min-width:100%;min-height:100%;width:177.78vh;height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none;object-fit:cover}
-#download-stage #dl-shade{position:absolute;inset:0;background:rgba(0,0,0,.55);pointer-events:none}
-#download-stage #dl-tint{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,rgba(10,10,160,.55),transparent 70%)}
-#download-stage #dl-glow{position:absolute;left:50%;top:50%;width:calc(var(--w)*2.6);height:calc(var(--w)*2.6);margin:calc(var(--w)*-1.3) 0 0 calc(var(--w)*-1.3);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle,rgba(34,34,255,.8) 0%,rgba(20,20,200,.35) 38%,transparent 66%)}
+#download-stage #dl-shade{position:absolute;inset:0;background:rgba(0,0,0,.58);pointer-events:none}
+#download-stage #dl-tint{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,219,0,.18),transparent 70%)}
+#download-stage #dl-glow{position:absolute;left:50%;top:50%;width:calc(var(--w)*2.6);height:calc(var(--w)*2.6);margin:calc(var(--w)*-1.3) 0 0 calc(var(--w)*-1.3);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,219,0,.5),rgba(255,219,0,.12) 38%,transparent 66%)}
 #download-stage #dl-scene{position:absolute;left:50%;top:50%;width:0;height:0;perspective:1100px}
-#download-stage #dl-dash{position:absolute;left:calc(var(--w)*-.18);top:0;width:calc(var(--w)*.36);height:0;border-top:3px dashed #fff;opacity:0;transform-origin:center}
+#download-stage #dl-dash{position:absolute;left:calc(var(--w)*-.18);top:0;width:calc(var(--w)*.36);height:0;border-top:3px dashed #ffdb00;opacity:0;transform-origin:center}
 #download-stage #dl-logo{position:absolute;left:calc(var(--w)/-2);top:calc(var(--w)*-.36);width:var(--w);aspect-ratio:460/330;padding:0;border:0;background:none;cursor:default;transform-style:preserve-3d;outline-offset:30px;-webkit-tap-highlight-color:transparent}
 #download-stage #dl-logo.ready{cursor:pointer}
-#download-stage #dl-logo:focus-visible{outline:2px solid #9c9dff}
+#download-stage #dl-logo:focus-visible{outline:2px solid #ffdb00}
 #download-stage #dl-logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#download-stage #dl-cur{position:absolute;left:0;top:0;width:calc(var(--w)*.1);opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px rgba(120,120,255,.9))}
-#download-stage #dl-hint{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;font-size:clamp(13px,3.4vw,20px);font-weight:300;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;background:linear-gradient(90deg,#5a5bff 0%,#9c9dff 30%,#fff 50%,#9c9dff 70%,#5a5bff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(70,70,255,.95)) drop-shadow(0 0 22px rgba(40,40,255,.65));opacity:0;transition:opacity .8s;pointer-events:none;animation:dl-shine 3.2s linear infinite}
+#download-stage #dl-cur{position:absolute;left:0;top:0;width:calc(var(--w)*.1);opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,219,0,.75))}
+#download-stage #dl-hint{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;font-size:clamp(13px,3.4vw,20px);font-weight:700;letter-spacing:.18em;padding:12px;color:#ffdb00;text-transform:uppercase;opacity:0;transition:opacity .4s;pointer-events:none}
 #download-stage #dl-hint.on{opacity:1;pointer-events:auto;cursor:pointer}
-@keyframes dl-shine{to{background-position:-220% 0}}
-#download-stage #dl-again{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:rgba(20,20,90,.6);color:#dcdcff;border:1px solid rgba(140,140,255,.5);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+#download-stage #dl-again{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:#111;color:#fff;border:1px solid #ffdb00;border-radius:0;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 #download-stage #dl-again.on{opacity:1;pointer-events:auto}
-#download-stage #dl-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#dcdcff;background:rgba(20,20,90,.7);border:1px solid rgba(140,140,255,.5);padding:14px 20px;border-radius:12px;font-size:15px;text-align:center;max-width:80vw;opacity:0;pointer-events:none;transition:opacity .4s}
+#download-stage #dl-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:#111;border:1px solid #ffdb00;padding:14px 20px;border-radius:0;font-size:15px;text-align:center;max-width:80vw;opacity:0;pointer-events:none;transition:opacity .3s}
 #download-stage #dl-toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){#download-stage #dl-hint{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){#download-stage #dl-hint{transition:none}}
