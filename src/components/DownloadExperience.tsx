@@ -284,6 +284,9 @@ export default function DownloadExperience({
       raf = requestAnimationFrame(frame);
     }
 
+    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted && !preview) window.location.reload(); };
+    window.addEventListener("pageshow", onPageShow);
+
     logo.addEventListener("click", go);
     hint.addEventListener("click", go);
     again.addEventListener("click", replay);
@@ -299,6 +302,7 @@ export default function DownloadExperience({
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("pageshow", onPageShow);
       logo.removeEventListener("click", go);
       hint.removeEventListener("click", go);
       again.removeEventListener("click", replay);
