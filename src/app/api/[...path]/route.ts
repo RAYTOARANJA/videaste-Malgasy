@@ -60,6 +60,8 @@ if(p==="admin/explorer"&&method==="PUT"){
   seen.add(c.slug);
   if(c.image_url){try{const u=new URL(c.image_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Une URL de miniature est invalide."},400)}}
   for(const field of ["tile_image_url","hero_image_url","background_image_url"]){const value=c[field];if(typeof value!=="undefined"&&(typeof value!=="string"||value.length>2048))return json({error:"Une URL d’image de catégorie est invalide."},400);if(value){try{const u=new URL(value);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Les images de catégorie doivent utiliser une URL HTTP ou HTTPS valide."},400)}}}
+  if(typeof c.subcategory_image_urls!=="undefined"&&(!Array.isArray(c.subcategory_image_urls)||c.subcategory_image_urls.length!==c.subcategories.length||c.subcategory_image_urls.some((value:any)=>typeof value!=="string"||value.length>2048)))return json({error:"Les photos des sous-catégories sont invalides."},400);
+  if(Array.isArray(c.subcategory_image_urls))for(const value of c.subcategory_image_urls){if(value){try{const u=new URL(value);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Chaque photo de sous-catégorie doit utiliser un lien HTTP ou HTTPS valide."},400)}}}
   if(typeof c.background_video_url!=="undefined"&&(typeof c.background_video_url!=="string"||c.background_video_url.length>2048))return json({error:"Le lien de vidéo est invalide."},400);
   if(c.background_video_url){try{const u=new URL(c.background_video_url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{return json({error:"Le lien de vidéo doit être une URL HTTP ou HTTPS valide."},400)}}
  }

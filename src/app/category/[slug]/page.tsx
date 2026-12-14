@@ -3,98 +3,28 @@ import {db} from "@/lib/server";
 import RichText,{plainRichText} from "@/components/RichText";
 import {DEFAULT_CATEGORIES,Category} from "@/lib/categories";
 import VideoPreviewCard from "@/components/VideoPreviewCard";
-
 export const dynamic="force-dynamic";
-
-function matchesCategory(name:string,category:Category){
- const n=name.replace(/<[^>]*>/g,"").toLowerCase();
- const words=(category.title.replace(/<[^>]*>/g,"")+" "+category.slug).toLowerCase().replace(/[-_]/g," ").split(/\s+/).filter(x=>x.length>2);
- return words.some(w=>n.includes(w))||(category.slug==="video-templates"&&/template|transition|intro|outro|lower third|slideshow|title|opener/i.test(n))||(category.slug==="motion-graphics"&&/motion|graphic|animation/i.test(n))||(category.slug==="sound-effects"&&/sound|effect|sfx/i.test(n));
-}
-
+function matchesCategory(name:string,category:Category){const n=name.replace(/<[^>]*>/g,"").toLowerCase();const words=(category.title.replace(/<[^>]*>/g,"")+" "+category.slug).toLowerCase().replace(/[-_]/g," ").split(/\s+/).filter(x=>x.length>2);return words.some(w=>n.includes(w))||(category.slug==="video-templates"&&/template|transition|intro|outro|lower third|slideshow|title|opener/i.test(n))||(category.slug==="motion-graphics"&&/motion|graphic|animation/i.test(n))||(category.slug==="sound-effects"&&/sound|effect|sfx/i.test(n))}
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{q?:string;subcategory?:string;sort?:string}>};
-
 export default async function CategoryPage({params,searchParams}:Props){
-  const [{slug},{q:rawQ,subcategory:rawSub,sort}]=await Promise.all([params,searchParams]);
-  const {data:settings}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
-  const saved=Array.isArray(settings?.settings?.categories)?settings.settings.categories:[];
-  const categories=(saved.length?saved:DEFAULT_CATEGORIES) as Category[];
-  const category=categories.find(c=>c.slug===slug&&c.visible!==false);
-  if(!category)notFound();
-  const subcategories=Array.isArray(category.subcategories)?category.subcategories:[];
-  const q=(rawQ||"").trim().slice(0,100);
-  const subcategory=subcategories.some(s=>plainRichText(s)===(rawSub||""))?(rawSub||""):"";
-  let query=db().from("emp_products").select("id,name,image_url,preview_image_url,preview_url,category_slug,subcategory,created_at").eq("published",true).or("category_slug.eq."+slug+",category_slug.is.null").order("created_at",{ascending:false}).limit(120);
-  if(q)query=query.ilike("name","%"+q.replace(/[%,]/g," ")+"%");
-  if(subcategory)query=query.eq("subcategory",subcategory);
-  const {data}=await query;
-  let products=(data||[]).filter(p=>p.category_slug===slug||(!p.category_slug&&matchesCategory(p.name,category))).filter(p=>(typeof p.preview_url==="string"&&p.preview_url.trim().length>0)||(typeof p.preview_image_url==="string"&&p.preview_image_url.trim().length>0));
-  if(sort==="name")products=[...products].sort((a,b)=>a.name.localeCompare(b.name));
-  if(sort==="oldest")products=[...products].sort((a,b)=>new Date(a.created_at).getTime()-new Date(b.created_at).getTime());
-
-  return <main>
-    <header>
-      <a href="/">Edit Market Pro</a>
-      <nav aria-label="Navigation">
-        <a href="/explore">Explorer</a>
-        <span> / </span>
-        <strong><RichText value={category.title}/></strong>
-        <span> </span>
-        <a href="/explore">Toutes les catégories</a>
-      </nav>
-    </header>
-
-    <section>
-      <h1><RichText value={category.title}/></h1>
-      <p><RichText value={category.description||"Explorez les ressources créatives de cette catégorie."}/></p>
-    </section>
-
-    <section aria-label="Recherche et tri">
-      <form action={"/category/"+encodeURIComponent(slug)}>
-        {subcategory&&<input type="hidden" name="subcategory" value={subcategory}/>}
-        <label htmlFor="category-search">Rechercher dans la catégorie</label>
-        <input id="category-search" type="search" name="q" defaultValue={q} placeholder="Rechercher…"/>
-        <button type="submit">Rechercher</button>
-      </form>
-      <form action={"/category/"+encodeURIComponent(slug)}>
-        {q&&<input type="hidden" name="q" value={q}/>}
-        {subcategory&&<input type="hidden" name="subcategory" value={subcategory}/>}
-        <label htmlFor="category-sort">Trier par</label>
-        <select id="category-sort" name="sort" defaultValue={sort||"recent"}>
-          <option value="recent">Plus récents</option>
-          <option value="oldest">Plus anciens</option>
-          <option value="name">Nom A–Z</option>
-        </select>
-        <button type="submit" aria-label="Appliquer le tri">Appliquer</button>
-      </form>
-    </section>
-
-    {subcategories.length>0&&<section>
-      <h2>Sous-catégories</h2>
-      <a href={"/category/"+encodeURIComponent(slug)+(q?"?q="+encodeURIComponent(q):"")}>Tout</a>
-      {subcategories.map(s=><a key={s} href={"/category/"+encodeURIComponent(slug)+"?"+(q?"q="+encodeURIComponent(q)+"&":"")+"subcategory="+encodeURIComponent(plainRichText(s))} aria-current={subcategory===plainRichText(s)?"page":undefined}>
-        {" "}<RichText value={s}/>
-      </a>)}
-    </section>}
-
-    <section>
-      <h2>{subcategory||"Toutes les ressources"}</h2>
-      <p>{products.length} aperçu{products.length===1?"":"s"}</p>
-      {products.length>0?<div>
-        {products.map(p=><article key={p.id}>
-          <VideoPreviewCard previewUrl={p.preview_url} imageUrl={p.image_url} previewImageUrl={p.preview_image_url}/>
-          <a href={"/product/"+p.id} aria-label="Voir le produit">Voir le produit</a>
-        </article>)}
-      </div>:<div>
-        <h3>Aucune ressource trouvée</h3>
-        <p>Essaie un autre mot-clé ou sélectionne une autre sous-catégorie.</p>
-        <a href={"/category/"+encodeURIComponent(slug)}>Effacer les filtres</a>
-      </div>}
-    </section>
-
-    <footer>
-      <span>© Edit Market Pro</span>
-      <span>Ressources créatives pour vos projets.</span>
-    </footer>
-  </main>;
+ const [{slug},{q:rawQ,subcategory:rawSub,sort}]=await Promise.all([params,searchParams]);
+ const {data:settings}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
+ const saved=Array.isArray(settings?.settings?.categories)?settings.settings.categories:[];
+ const categories=(saved.length?saved:DEFAULT_CATEGORIES) as Category[];
+ const category=categories.find(c=>c.slug===slug&&c.visible!==false);if(!category)notFound();
+ const subcategories=Array.isArray(category.subcategories)?category.subcategories:[],images=Array.isArray(category.subcategory_image_urls)?category.subcategory_image_urls:[];
+ const q=(rawQ||"").trim().slice(0,100),subcategory=subcategories.some(s=>plainRichText(s)===(rawSub||""))?(rawSub||""):"";
+ let query=db().from("emp_products").select("id,name,image_url,preview_image_url,preview_url,category_slug,subcategory,created_at,price_ariary,price_eur_cents").eq("published",true).or("category_slug.eq."+slug+",category_slug.is.null").order("created_at",{ascending:false}).limit(120);
+ if(q)query=query.ilike("name","%"+q.replace(/[%,]/g," ")+"%");if(subcategory)query=query.eq("subcategory",subcategory);
+ const {data}=await query;
+ let products=(data||[]).filter(p=>p.category_slug===slug||(!p.category_slug&&matchesCategory(p.name,category))).filter(p=>Boolean(p.preview_url||p.preview_image_url||p.image_url));
+ if(sort==="name")products=[...products].sort((a,b)=>a.name.localeCompare(b.name));if(sort==="oldest")products=[...products].sort((a,b)=>new Date(a.created_at).getTime()-new Date(b.created_at).getTime());
+ const heroImage=category.hero_image_url||category.image_url||category.tile_image_url||"";
+ const money=(p:any)=>p.price_ariary?new Intl.NumberFormat("fr-FR").format(p.price_ariary)+" Ar":p.price_eur_cents?new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(p.price_eur_cents/100):"";
+ return <main className="category-page-v2">
+ <header className="category-v2-nav"><a className="category-v2-brand" href="/">EDIT <span>MARKET PRO</span></a><nav><a href="/">Accueil</a><a href="/explore">Explorer</a><span>{plainRichText(category.title)}</span></nav><a className="category-v2-nav-cta" href="/explore">Toutes les catégories <b>↗</b></a></header>
+ <section className="category-v2-hero">{category.background_video_url&&<video className="category-v2-video" src={category.background_video_url} autoPlay muted loop playsInline preload="metadata"/>}<div className="category-v2-hero-shade"/><div className="category-v2-hero-copy"><span className="category-v2-eyebrow">COLLECTION · {category.slug.replace(/-/g," ").toUpperCase()}</span><h1><RichText value={category.title}/></h1><p><RichText value={category.description||"Explorez les ressources créatives de cette catégorie."}/></p><div className="category-v2-hero-meta"><span><i/> COLLECTION DISPONIBLE</span><span>{products.length} RESSOURCES</span></div></div><div className="category-v2-hero-frame">{heroImage?<img src={heroImage} alt={plainRichText(category.title)}/>:<div className="category-v2-image-placeholder"><span>EMP</span><small>CREATIVE COLLECTION</small></div>}<div className="category-v2-frame-label"><span>COLLECTION SÉLECTIONNÉE</span><b>{plainRichText(category.title)}</b></div><div className="category-v2-frame-corner">✳</div></div><div className="category-v2-scroll-note">SCROLL TO EXPLORE <span>↓</span></div></section>
+ {subcategories.length>0&&<section className="category-v2-subsection"><div className="category-v2-section-heading"><div><span className="category-v2-eyebrow">EXPLORE BY STYLE</span><h2>Sous-catégories<span>.</span></h2></div><p>Choisis une collection pour affiner ta recherche.</p></div><div className="category-v2-subgrid"><a className={"category-v2-subcard"+(!subcategory?" active":"")} href={"/category/"+encodeURIComponent(slug)}><div className="category-v2-subimage category-v2-subimage-all"><span>ALL</span></div><div className="category-v2-subcopy"><b>Toutes</b><span>Voir toute la collection</span></div><span className="category-v2-subarrow">↗</span></a>{subcategories.map((sub,index)=>{const label=plainRichText(sub),image=images[index]||"";return <a key={index} className={"category-v2-subcard"+(subcategory===label?" active":"")} href={"/category/"+encodeURIComponent(slug)+"?subcategory="+encodeURIComponent(label)+(q?"&q="+encodeURIComponent(q):"")}><div className="category-v2-subimage">{image?<img src={image} alt={label} loading="lazy"/>:<div className="category-v2-subimage-fallback"><span>{label.slice(0,2).toUpperCase()}</span></div>}<span className="category-v2-subnumber">{String(index+1).padStart(2,"0")}</span></div><div className="category-v2-subcopy"><b><RichText value={sub}/></b><span>Explorer la sélection</span></div><span className="category-v2-subarrow">↗</span></a>})}</div></section>}
+ <section className="category-v2-products"><div className="category-v2-section-heading"><div><span className="category-v2-eyebrow">CURATED DIGITAL ASSETS</span><h2>{subcategory||"Toutes les ressources"}<span>.</span></h2></div><p>{products.length} résultat{products.length===1?"":"s"} dans cette collection</p></div><div className="category-v2-tools"><form action={"/category/"+encodeURIComponent(slug)}><input type="hidden" name="subcategory" value={subcategory}/><label className="category-v2-search"><span>⌕</span><input type="search" name="q" defaultValue={q} placeholder="Rechercher dans cette catégorie…"/><button type="submit">Rechercher ↗</button></label></form><form action={"/category/"+encodeURIComponent(slug)}><input type="hidden" name="subcategory" value={subcategory}/><input type="hidden" name="q" value={q}/><select name="sort" defaultValue={sort||"recent"} aria-label="Trier les produits"><option value="recent">Plus récents</option><option value="oldest">Plus anciens</option><option value="name">Nom A–Z</option></select><button type="submit">Trier</button></form></div>{products.length?<div className="category-v2-product-grid">{products.map((product:any,index:number)=><article className="category-v2-product" key={product.id}><a className="category-v2-product-media" href={"/product/"+product.id}><VideoPreviewCard previewUrl={product.preview_url} imageUrl={product.image_url} previewImageUrl={product.preview_image_url}/><span className="category-v2-product-index">{String(index+1).padStart(2,"0")}</span><span className="category-v2-product-open">↗</span></a><div className="category-v2-product-info"><div><h3>{plainRichText(product.name)}</h3><p>{plainRichText(category.title)}</p></div><b>{money(product)}</b></div></article>)}</div>:<div className="category-v2-empty"><span>✳</span><h3>Aucune ressource trouvée</h3><p>Essaie un autre mot-clé ou sélectionne une autre sous-catégorie.</p><a href={"/category/"+encodeURIComponent(slug)}>Effacer les filtres ↗</a></div>}</section>
+ <footer className="category-v2-footer"><a className="category-v2-brand" href="/">EDIT <span>MARKET PRO</span></a><span>RESSOURCES CRÉATIVES POUR VOS PROJETS.</span><a href="/explore">RETOUR À EXPLORER ↑</a></footer></main>;
 }
