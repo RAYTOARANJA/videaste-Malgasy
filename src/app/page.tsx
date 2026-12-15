@@ -80,7 +80,7 @@ export default async function Home() {
         <section className="emh-products" aria-label="Produits disponibles">
           <div className="emh-products__head">
             <div><span>{legacy.products_eyebrow || "EDIT MARKET PRO"}</span><h2>{legacy.products_title || "Les ressources pour créer sans limites."}</h2><p>{legacy.products_description || "Des outils créatifs prêts à donner vie à vos projets."}</p></div>
-            <a href="/explore">{legacy.products_link_label || "Explorer les produits"} ↗</a>
+            <a href="/explore">{legacy.products_link_label || "Explorer les produits"}</a>
           </div>
           <div className="emh-products__grid">
             {visibleProducts.map((p: Obj) => (
