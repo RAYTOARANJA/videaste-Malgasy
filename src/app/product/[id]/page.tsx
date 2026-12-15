@@ -16,7 +16,7 @@ function videoEmbed(raw:string){
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {id}=await params;if(!/^[0-9a-f-]{36}$/i.test(id))return {title:"Produit introuvable | Edit Market Pro"};
  const {data:p}=await db().from("emp_products").select("name,description").eq("id",id).eq("published",true).maybeSingle();
- return p?{title:plainRichText(p.name)+" | Edit Market Pro",description:plainRichText(p.description||"").slice(0,160)||"Découvrez ce produit numérique sur Edit Market Pro."}:{title:"Produit introuvable | Edit Market Pro"};
+ return p?{title:plainRichText(p.name)+" | Edit Market Pro",description:plainRichText(p.description||"").slice(0,160)||"Découvrez ce produit numérique sur Edit Market Pro.",alternates:{canonical:"/product/"+id},openGraph:{title:plainRichText(p.name)+" | Edit Market Pro",description:plainRichText(p.description||"").slice(0,160)||"Découvrez ce produit numérique sur Edit Market Pro.",type:"website"}}:{title:"Produit introuvable | Edit Market Pro",robots:{index:false,follow:false}};
 }
 export default async function ProductPage({params}:Props){
  const {id}=await params;if(!/^[0-9a-f-]{36}$/i.test(id))notFound();
