@@ -2,6 +2,7 @@ import {db} from "@/lib/server";
 import {headers} from "next/headers";
 import {DEFAULT_CATEGORIES} from "@/lib/categories";
 import ExplorerEditorial from "@/components/ExplorerEditorial";
+import LegalLinks from "@/components/LegalLinks";
 
 export const dynamic="force-dynamic";
 
@@ -17,5 +18,5 @@ export default async function Explore(){
  const categories=Array.isArray(settings.categories)&&settings.categories.length?settings.categories:DEFAULT_CATEGORIES;
  const featuredCards=Array.isArray(settings.featured_cards)?settings.featured_cards:[];
  const visibleProducts=(products||[]).filter(p=>Boolean(p.image_url||p.preview_image_url||p.preview_url));
- return <main className="public-theme"><ExplorerEditorial categories={categories} featuredCards={featuredCards} products={visibleProducts} settings={settings} isMadagascar={country==="MG"}/></main>;
+ return <><main className="public-theme"><ExplorerEditorial categories={categories} featuredCards={featuredCards} products={visibleProducts} settings={settings} isMadagascar={country==="MG"}/></main><LegalLinks/></>;
 }
