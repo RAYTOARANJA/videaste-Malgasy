@@ -4,7 +4,6 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
 import {
-  ArrowRightIcon,
   ChevronDownIcon,
   CloseIcon,
   FeatureIcon,
@@ -230,7 +229,6 @@ export default function CinemaHome({
           <div className="emh-actions emh-reveal" style={{ "--emh-d": 820 } as CSSProperties}>
             <a className="emh-btn emh-btn--primary" href={content.exploreHref} data-home-action="explore">
               <span data-home-text="explore-label">{content.exploreLabel}</span>
-              <ArrowRightIcon className="emh-btn__arrow" />
             </a>
           </div>
         </div>
