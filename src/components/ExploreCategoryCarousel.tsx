@@ -55,12 +55,12 @@ export default function ExploreCategoryCarousel({categories}:Props){
           <div className="explore-category-image">
             {category.image_url?<img src={category.image_url} alt={category.title} draggable={false}/>:<div className={"explore-category-placeholder placeholder-"+(index%5)}><span>{["✦","◈","▧","✳","⌘"][index%5]}</span></div>}
             <span className="explore-category-image-glow"/>
-            <span className="explore-category-open">↗</span>
+            
           </div>
-          <div className="explore-category-meta"><b><RichText value={category.title}/></b><span>Explorer <i>↗</i></span></div>
+          <div className="explore-category-meta"><b><RichText value={category.title}/></b><span>Explorer </span></div>
         </a>)}
       </div>
     </div>
-    <div className="explore-carousel-hint"><span>←</span> Faites glisser pour découvrir <span>→</span></div>
+    <div className="explore-carousel-hint">Faites glisser pour découvrir</div>
   </section>;
 }
