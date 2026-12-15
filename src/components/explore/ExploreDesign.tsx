@@ -5,7 +5,7 @@ import "./explore.css";
 import HeroCarousel from "./HeroCarousel";
 import Marquee from "./Marquee";
 import Media from "./Media";
-import { ArrowRight, Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
+import { Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 import { defaultExploreContent } from "./defaults";
 import type { ExploreContent } from "./types";
 
@@ -34,7 +34,6 @@ export type ExploreDesignProps = {
 const Pill = ({ href, label, light = false }: { href: string; label: string; light?: boolean }) => (
   <Link href={href || "#"} className={`xp-pill ${light ? "xp-pill--light" : ""}`}>
     <span>{label}</span>
-    <span className="xp-pill__dot"><ArrowRight /></span>
   </Link>
 );
 
@@ -81,7 +80,6 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
                 <span className="xp-services__icon"><Icon name={s.icon} size={26} /></span>
                 <b>{s.title}</b>
                 <span className="xp-muted">{s.text}</span>
-                <span className="xp-services__go"><ArrowRight /></span>
               </>
             );
             return s.href ? (
@@ -175,7 +173,6 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
           <Media url={c.contact.videoUrl} alt="" />
           <Link href={c.contact.button.href || "#"} className="xp-pill xp-pill--light xp-contact__cta">
             <span>{c.contact.button.label}</span>
-            <span className="xp-pill__dot"><ArrowRight /></span>
           </Link>
         </div>
       </section>
