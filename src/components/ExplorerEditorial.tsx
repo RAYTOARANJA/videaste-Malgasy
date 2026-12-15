@@ -105,7 +105,7 @@ export default function ExplorerEditorial({categories,featuredCards,products,set
     <span className="ex-kicker">{settings.hero_eyebrow||"EDIT MARKET PRO · CATÉGORIES"}</span>
     <h1 key={current?.id||"default"}>{current?.title?<RichText value={current.title}/>:<RichText value={settings.hero_title||"Explorez votre univers créatif."}/>}</h1>
     <p key={(current?.id||"default")+"-description"}><RichText value={current?.description||settings.hero_description||"Des ressources soigneusement sélectionnées pour donner vie à vos idées."}/></p>
-    <a href={current?.slug?"/category/"+encodeURIComponent(current.slug):"#explorer-products"} className="ex-hero-cta">Explorer la catégorie <span>↗</span></a>
+    <a href={current?.slug?"/category/"+encodeURIComponent(current.slug):"#explorer-products"} className="ex-hero-cta">Explorer la catégorie </a>
    </div>
    <div className="ex-coverflow" aria-label="Catégories disponibles">
     {visible.map((category,index)=>{
