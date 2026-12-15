@@ -1,0 +1,11 @@
+Contexte : dépôt RAYTOARANJA/Edit-Market-Pro (Next.js, React, TypeScript, Tailwind, shadcn/ui, Supabase, proxy.ts à la racine, vercel.json). Je viens d'ajouter le fichier statique public/recu/recu-paiement.html : un reçu de paiement au design final, que je ne veux PAS modifier (design, couleurs, animation du graphique, logo intégré).
+
+Ce fichier lit son contenu dans l'adresse (paramètres : societe, numero, date, nom, email, produit, description, prix, reduction, total, methode, transaction, statut, support, lien). Il est servi à /recu/recu-paiement.html.
+
+À faire, dans cet ordre :
+1. Lis proxy.ts, vercel.json et la structure de src. Vérifie que la route /recu/* est accessible publiquement (pas de redirection vers la connexion, pas de blocage par le matcher du proxy, pas d'en-têtes CSP qui bloquent le script en ligne, les polices Google Fonts et les images data:).
+2. Trouve où une commande payée est enregistrée (table Supabase, route de confirmation de paiement) et où l'e-mail de confirmation est envoyé.
+3. Dans cet e-mail (ou sur la page de confirmation de commande), ajoute un lien « Voir mon reçu » qui pointe vers /recu/recu-paiement.html avec les paramètres encodés (encodeURIComponent) à partir des vraies données de la commande : nom et e-mail du client, produit, description, prix, réduction, total, méthode, identifiant de transaction, numéro de reçu, date, et le lien de téléchargement du produit dans « lien ».
+4. N'invente aucune donnée : si un champ manque, ne l'envoie pas.
+
+Règles : ne change pas le fichier recu-paiement.html ; ne touche ni au paiement réel, ni aux clés, ni aux abonnements, ni à la 2FA ; pas de fusion, pas de déploiement, pas de migration réelle ; travaille sur la branche de travail ; explique chaque changement simplement.

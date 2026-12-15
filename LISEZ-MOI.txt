@@ -1,0 +1,29 @@
+REÇU DE PAIEMENT - EDIT MARKET PRO
+==================================
+
+1) OÙ LE METTRE DANS GITHUB (dépôt RAYTOARANJA/Edit-Market-Pro)
+   Chemin exact :   public/recu/recu-paiement.html
+
+   - Dans ton dépôt, le dossier "public" est à la racine (au même niveau que "src").
+     S'il n'existe pas, il sera créé automatiquement par l'envoi.
+   - Sur GitHub : Add file > Upload files, puis glisse le dossier "public" de ce zip
+     (celui qui contient recu > recu-paiement.html). Commit sur la branche de travail,
+     pas directement sur main.
+
+2) ADRESSE DE LA PAGE UNE FOIS EN LIGNE
+   https://TON-SITE/recu/recu-paiement.html
+
+3) REMPLIR LES INFORMATIONS DU CLIENT PAR L'ADRESSE
+   Exemple :
+   /recu/recu-paiement.html?nom=Jean%20Rakoto&email=jean@email.com&numero=EMP-2026-0712-001&date=12/07/2026%20•%2016:45&produit=Pack%20Design%20Premium&description=Création%20de%20visuels%20professionnels&prix=%2479.00&reduction=-%249.00&total=%2470.00&methode=Carte%20bancaire&transaction=TXN-84K2P9M7Q1&lien=/telechargement/xxxx
+
+   Champs possibles : societe, numero, date, nom, email, produit, description,
+   prix, reduction, total, methode, transaction, statut, support, lien
+   (le signe $ s'écrit %24 dans une adresse ; "lien" = lien du bouton Télécharger,
+   seuls https://... et /chemin-du-site sont acceptés).
+
+4) SANS ADRESSE SPÉCIALE, la page affiche les informations d'exemple.
+   Pour les changer à la main : ouvre le fichier, bloc "RECU" tout en haut du script.
+
+5) La suite (brancher la page aux vraies commandes et à l'e-mail) : donne le fichier
+   PROMPT-CHATGPT.txt à ChatGPT.
