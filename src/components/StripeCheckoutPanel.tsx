@@ -33,11 +33,11 @@ export default function StripeCheckoutPanel({productId,productName,imageUrl,pric
      <div className="checkout-email-wrap"><span className="checkout-email-icon">♙</span><input id="stripe-name" type="text" name="fullName" required minLength={2} maxLength={160} autoComplete="name" placeholder="Enter your full name" value={fullName} onChange={e=>setFullName(e.target.value)}/></div>
      <label htmlFor="stripe-email">Email address</label>
      <div className={"checkout-email-wrap "+(focused?"is-focused":"")}><span className="checkout-email-icon">✉</span><input id="stripe-email" type="email" name="email" required maxLength={254} autoComplete="email" placeholder="Enter your email address" value={email} onChange={e=>setEmail(e.target.value)} onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)}/>{valid&&<span className="checkout-email-valid">✓</span>}</div>
-     <button className="checkout-submit" type="submit" disabled={!valid||redirecting}><span>{redirecting?"Redirecting to Stripe…":"Continue to secure payment"}</span><b>↗</b></button>
-     <p className="checkout-redirect-note"><span>↗</span> You will be redirected to Stripe's secure checkout to complete your payment.</p>
+     <button className="checkout-submit" type="submit" disabled={!valid||redirecting}><span>{redirecting?"Redirecting to Stripe…":"Continue to secure payment"}</span></button>
+     <p className="checkout-redirect-note">You will be redirected to Stripe's secure checkout to complete your payment.</p>
     </form>
     <div className="checkout-secure-footer"><span className="checkout-shield">✓</span><span><b>Secure checkout</b><small>Protected payment · SSL encrypted</small></span><span className="checkout-stripe-wordmark">stripe</span></div>
-    <a className="checkout-back-link" href={"/pay/"+productId}>← Back to payment methods</a>
+    <a className="checkout-back-link" href={"/pay/"+productId}>Back to payment methods</a>
    </section>
   </div>
   <footer className="checkout-footer"><span>© {new Date().getFullYear()} Edit Market Pro</span><span>Secure payment powered by Stripe</span><a href="mailto:editmarketpronew@gmail.com">Need help?</a></footer>
