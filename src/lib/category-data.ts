@@ -1,0 +1,111 @@
+import { db } from "@/lib/server";
+import { DEFAULT_CATEGORIES, type Category } from "@/lib/categories";
+
+export type CategorySubcategory = { id: string; name: string; thumbUrl: string | null };
+export type CategoryProduct = {
+  id: string;
+  name: string;
+  type: string;
+  subId: string;
+  author: string;
+  price: string;
+  duration: string;
+  thumbUrl: string | null;
+  href: string;
+};
+export type CategoryData = {
+  slug: string;
+  name: string;
+  heroUrl: string | null;
+  subs: CategorySubcategory[];
+  products: CategoryProduct[];
+  types: string[];
+  texts: Record<string, string>;
+};
+
+function plain(value: unknown): string {
+  return String(value ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function matchesCategory(name: string, category: Category) {
+  const n = plain(name).toLowerCase();
+  const words = (plain(category.title) + " " + category.slug).toLowerCase().replace(/[-_]/g, " ").split(/\s+/).filter((x) => x.length > 2);
+  return words.some((w) => n.includes(w)) ||
+    (category.slug === "video-templates" && /template|transition|intro|outro|lower third|slideshow|title|opener/i.test(n)) ||
+    (category.slug === "motion-graphics" && /motion|graphic|animation/i.test(n)) ||
+    (category.slug === "sound-effects" && /sound|effect|sfx/i.test(n));
+}
+
+function formatDuration(value: unknown): string {
+  if (typeof value === "string" && /^\d{1,2}:\d{2}$/.test(value)) return value;
+  const seconds = Number(value);
+  if (!Number.isFinite(seconds) || seconds < 0) return "—";
+  return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+}
+
+function formatPrice(product: any, isMadagascar: boolean): string {
+  const ariary = Number(product.price_ariary ?? 0);
+  const euroCents = Number(product.price_eur_cents ?? 0);
+  if (ariary <= 0 && euroCents <= 0) return "Gratuit";
+  if (isMadagascar && ariary > 0) return new Intl.NumberFormat("fr-FR").format(ariary) + " Ar";
+  if (euroCents > 0) return (euroCents / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+  if (ariary > 0) return new Intl.NumberFormat("fr-FR").format(ariary) + " Ar";
+  return "Gratuit";
+}
+
+export async function getCategoryData(slug: string, isMadagascar: boolean): Promise<CategoryData | null> {
+  const client = db();
+  const { data: settingsRow, error: settingsError } = await client
+    .from("emp_explorer_settings").select("settings").eq("id", 1).maybeSingle();
+  if (settingsError) throw settingsError;
+
+  const saved = Array.isArray(settingsRow?.settings?.categories) ? settingsRow.settings.categories : [];
+  const categories = (saved.length ? saved : DEFAULT_CATEGORIES) as Category[];
+  const category = categories.find((item) => item.slug === slug && item.visible !== false);
+  if (!category) return null;
+
+  const { data: rows, error: productsError } = await client
+    .from("emp_products").select("*").eq("published", true)
+    .or("category_slug.eq." + slug + ",category_slug.is.null")
+    .order("created_at", { ascending: false }).limit(240);
+  if (productsError) throw productsError;
+
+  const subcategories = Array.isArray(category.subcategories) ? category.subcategories : [];
+  const subImages = Array.isArray(category.subcategory_image_urls) ? category.subcategory_image_urls : [];
+  const subs = subcategories.map((value, index) => {
+    const name = plain(value);
+    return { id: name, name, thumbUrl: subImages[index] || null };
+  });
+
+  const products = (rows || [])
+    .filter((p: any) => (p.category_slug === slug || (!p.category_slug && matchesCategory(p.name, category)))
+      && Boolean(p.preview_url || p.preview_image_url || p.image_url))
+    .map((p: any) => {
+      const price = formatPrice(p, isMadagascar);
+      const rawType = p.type ?? p.product_type ?? p.asset_type ?? "";
+      const type = plain(rawType) || (price === "Gratuit" ? "Gratuit" : "");
+      return {
+        id: String(p.id),
+        name: plain(p.name) || "Produit",
+        type,
+        subId: plain(p.subcategory),
+        author: plain(p.author) || "Edit Market Pro",
+        price,
+        duration: formatDuration(p.duration_seconds ?? p.duration),
+        thumbUrl: p.preview_image_url || p.image_url || null,
+        href: "/product/" + encodeURIComponent(String(p.id)),
+      };
+    });
+
+  const types = Array.from(new Set(products.map((p) => p.type).filter(Boolean)));
+  const heroUrl = category.background_video_url || category.hero_image_url || category.background_image_url || category.image_url || null;
+  return {
+    slug,
+    name: plain(category.title) || slug,
+    heroUrl,
+    subs,
+    products,
+    types,
+    texts: category.page_texts && typeof category.page_texts === "object" ? category.page_texts : {},
+  };
+}
