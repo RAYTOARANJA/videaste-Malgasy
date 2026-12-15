@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Vérification anti-robot — styles (tous les noms commencent par « rv- »
+   pour ne jamais entrer en conflit avec Tailwind ou tes autres styles).
+   Palette : noir #0D0D0D, jaune #FFDB00, blanc #FFFFFF.
+   ========================================================================== */
+.rv-stage{
+  --rv-y:#FFDB00; --rv-bg:#0D0D0D; --rv-ink:#FFFFFF; --rv-mut:rgba(255,255,255,.72);
+  position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:var(--rv-bg);color:var(--rv-ink);font-family:var(--font-sans,inherit);line-height:1.55;
+  padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));
+  -webkit-font-smoothing:antialiased;color-scheme:dark;
+}
+.rv-stage *,.rv-stage *::before,.rv-stage *::after{box-sizing:border-box}
+.rv-stage :focus-visible{outline:2px solid var(--rv-y);outline-offset:4px}
+
+/* fonds : mêmes couleurs que les bords de la vidéo (turquoise -> brun -> vert) */
+.rv-bg{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.rv-b-idle{background:radial-gradient(ellipse 70% 60% at 50% 38%,#04201f 0%,#011312 50%,#010a0a 100%)}
+.rv-b-scan{background:radial-gradient(ellipse 70% 60% at 50% 38%,#1c1009 0%,#130a06 50%,#080403 100%)}
+.rv-b-ok{background:radial-gradient(ellipse 70% 60% at 50% 38%,#0e2209 0%,#091608 50%,#030a03 100%)}
+.rv-stage[data-bg=idle] .rv-b-idle,.rv-stage[data-bg=scan] .rv-b-scan,.rv-stage[data-bg=ok] .rv-b-ok{opacity:1}
+
+/* contenu */
+.rv-center{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.rv-scene{position:relative;width:min(680px,100%);aspect-ratio:480/340}
+.rv-copy{width:min(560px,100%);margin-top:4px;text-align:center}
+.rv-eyebrow{display:inline-block;margin:0;font-weight:600;font-size:12px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--rv-y)}
+.rv-copy h1{margin:12px 0 8px;font-family:var(--font-heading,inherit);font-weight:800;font-size:clamp(24px,4.4vw,38px);line-height:1.15;text-wrap:balance;color:var(--rv-ink)}
+.rv-copy p{margin:0;color:var(--rv-mut)}
+.rv-t{display:none;animation:rv-tin .55s cubic-bezier(.2,.7,.2,1) both}
+.rv-stage[data-grp=idle] .rv-t-idle,.rv-stage[data-grp=scan] .rv-t-scan,.rv-stage[data-grp=ok] .rv-t-ok{display:block}
+@keyframes rv-tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* barre de progression (jaune) */
+.rv-bar{width:min(320px,80%);height:6px;margin:22px auto 0;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;transition:opacity .4s}
+.rv-bar i{display:block;height:100%;width:var(--rv-p,0%);border-radius:inherit;background:var(--rv-y)}
+.rv-stage:not([data-grp=idle]) .rv-bar{opacity:1}
+
+/* indice « Cliquez sur le robot » */
+.rv-hint{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 18px;border-radius:999px;background:var(--rv-y);color:#000;font-weight:600;font-size:13px;animation:rv-hint 1.8s ease-in-out infinite}
+.rv-hint svg{width:16px;height:16px}
+.rv-stage:not([data-grp=idle]) .rv-hint{display:none}
+@keyframes rv-hint{50%{transform:translateY(-5px)}}
+
+/* boutons de fin */
+.rv-actions{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.rv-stage[data-grp=ok] .rv-actions{display:flex}
+.rv-btn{display:inline-grid;place-items:center;height:44px;padding:0 26px;border:0;border-radius:12px;background:var(--rv-y);color:#000;font:600 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.rv-btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,219,0,.28)}
+.rv-btn.rv-sec{background:#161616;color:#fff;border:1px solid rgba(255,255,255,.18)}
+.rv-btn.rv-sec:hover{box-shadow:none;border-color:var(--rv-y)}
+.rv-demo-note{display:none;margin-top:12px;font-size:12px;color:var(--rv-mut)}
+.rv-demo-note code{color:var(--rv-y);word-break:break-all}
+.rv-stage.rv-is-demo[data-grp=ok] .rv-demo-note{display:block}
+
+/* la vidéo 3D (bords fondus pour se mélanger au fond) */
+.rv-vidwrap{position:absolute;inset:0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.rv-vidwrap video{display:block;width:100%;height:100%;object-fit:cover;background:transparent;
+  -webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%);
+  mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%)}
+.rv-scene:hover .rv-vidwrap{transform:scale(1.02)}
+.rv-stage:not([data-grp=idle]) .rv-scene:hover .rv-vidwrap{transform:none}
+
+/* zone cliquable = le robot blanc (au centre de l'image) */
+.rv-robot-btn{position:absolute;left:26%;right:26%;top:6%;bottom:10%;cursor:pointer;border-radius:36%;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
+.rv-stage:not([data-grp=idle]) .rv-robot-btn{pointer-events:none;cursor:default}
+.rv-robot-btn:focus-visible{outline-offset:2px}
+.rv-verr{display:none;position:absolute;inset:auto 0 8px;margin:0;text-align:center;font-size:12px;color:var(--rv-mut)}
+.rv-scene.rv-err .rv-verr{display:block}
+
+@media (max-width:480px){.rv-copy h1{font-size:24px}.rv-hint{font-size:12px}.rv-robot-btn{left:20%;right:20%}}
+@media (prefers-reduced-motion:reduce){.rv-hint{animation:none}.rv-bg{transition-duration:.01ms}}

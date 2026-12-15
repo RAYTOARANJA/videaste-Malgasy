@@ -1,0 +1,235 @@
+<!-- ====================================================================
+  TRANCHE 1/5 — En-tête HTML + CSS (partie 1 : fonds, mise en page, textes, barre, boutons)
+  Colle les 5 tranches À LA SUITE, dans l'ordre, dans UN SEUL fichier .html
+  Place aussi robot.mp4 et robot-poster.jpg dans le même dossier que la page.
+==================================================================== -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Vérification robot 3D</title>
+<meta name="claude:search" content="Page de vérification anti-robot avec un petit robot 3D blanc. Au clic sur le robot, l'animation 3D se lance : il se retourne, scanne en jaune sur fond brun, puis un bouclier vert en nid d'abeille confirme que tu es humain, avant la redirection vers un lien. Style captcha, human verification, bot check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. VARIABLES ============ */
+:root{
+  --y:#FFDB00; --bg:#0D0D0D; --ink:#FFFFFF; --mut:rgba(255,255,255,.72);
+  --fd:'Syne',system-ui,sans-serif; --fb:'Poppins',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+
+/* ============ 2. FONDS (mêmes couleurs que les bords de la vidéo : turquoise -> brun -> vert) ============ */
+.stage{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px))}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.b-idle{background:radial-gradient(ellipse 70% 60% at 50% 38%,#04201f 0%,#011312 50%,#010a0a 100%)}
+.b-scan{background:radial-gradient(ellipse 70% 60% at 50% 38%,#1c1009 0%,#130a06 50%,#080403 100%)}
+.b-ok{background:radial-gradient(ellipse 70% 60% at 50% 38%,#0e2209 0%,#091608 50%,#030a03 100%)}
+.stage[data-bg=idle] .b-idle,.stage[data-bg=scan] .b-scan,.stage[data-bg=ok] .b-ok{opacity:1}
+
+/* ============ 3. CONTENU ============ */
+.center{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scene{position:relative;width:min(680px,100%);aspect-ratio:480/340}
+.copy{width:min(560px,100%);margin-top:4px;text-align:center}
+.eyebrow{display:inline-block;margin:0;font:600 12px/1 var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--y)}
+.copy h1{margin:12px 0 8px;font:800 clamp(24px,4.4vw,38px)/1.15 var(--fd);text-wrap:balance}
+.copy p{margin:0;color:var(--mut)}
+.t{display:none;animation:tin .55s cubic-bezier(.2,.7,.2,1) both}
+.stage[data-grp=idle] .t-idle,.stage[data-grp=scan] .t-scan,.stage[data-grp=ok] .t-ok{display:block}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* barre de progression (jaune) */
+.bar{width:min(320px,80%);height:6px;margin:22px auto 0;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;transition:opacity .4s}
+.bar i{display:block;height:100%;width:var(--p,0%);border-radius:inherit;background:var(--y)}
+.stage:not([data-grp=idle]) .bar{opacity:1}
+
+/* indice « Cliquez sur le robot » */
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font-weight:600;font-size:13px;animation:hint 1.8s ease-in-out infinite}
+.hint svg{width:16px;height:16px}
+.stage:not([data-grp=idle]) .hint{display:none}
+@keyframes hint{50%{transform:translateY(-5px)}}
+
+/* boutons de fin */
+.actions{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.stage[data-grp=ok] .actions{display:flex}
+.btn{display:inline-grid;place-items:center;height:44px;padding:0 26px;border:0;border-radius:12px;background:var(--y);color:#000;font:600 14px var(--fb);text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,219,0,.28)}
+.btn.sec{background:#161616;color:#fff;border:1px solid rgba(255,255,255,.18)}
+.btn.sec:hover{box-shadow:none;border-color:var(--y)}
+.demo-note{display:none;margin-top:12px;font-size:12px;color:var(--mut)}
+.demo-note code{color:var(--y);word-break:break-all}
+.stage.is-demo[data-grp=ok] .demo-note{display:block}
+
+/* ====================================================================
+  TRANCHE 2/5 — CSS (partie 2 : la vidéo 3D, zone cliquable, responsive)
+==================================================================== */
+
+/* ============ 4. LA VIDÉO 3D (bords fondus pour se mélanger au fond) ============ */
+.vidwrap{position:absolute;inset:0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.vidwrap video{display:block;width:100%;height:100%;object-fit:cover;background:transparent;
+  -webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%);
+  mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%)}
+.scene:hover .vidwrap{transform:scale(1.02)}
+.stage:not([data-grp=idle]) .scene:hover .vidwrap{transform:none}
+
+/* zone cliquable = le robot blanc (au centre de l'image) */
+.robot-btn{position:absolute;left:26%;right:26%;top:6%;bottom:10%;cursor:pointer;border-radius:36%;-webkit-tap-highlight-color:transparent}
+.stage:not([data-grp=idle]) .robot-btn{pointer-events:none;cursor:default}
+.robot-btn:focus-visible{outline-offset:2px}
+.verr{display:none;position:absolute;inset:auto 0 8px;text-align:center;font-size:12px;color:var(--mut)}
+.scene.err .verr{display:block}
+
+/* ============ 5. RESPONSIVE / ACCESSIBILITÉ ============ */
+@media (max-width:480px){.copy h1{font-size:24px}.hint{font-size:12px}.robot-btn{left:20%;right:20%}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}.bg{transition-duration:.01ms}}
+</style>
+
+<!-- ====================================================================
+  TRANCHE 3/5 — HTML (fonds, vidéo du robot, zone de clic, textes) et ouverture du <script>
+==================================================================== -->
+</head>
+<body>
+<main class="stage" id="stage" data-grp="idle" data-bg="idle">
+  <div class="bg b-idle"></div><div class="bg b-scan"></div><div class="bg b-ok"></div>
+
+  <div class="center">
+    <div class="scene" id="scene">
+      <!-- l'animation 3D : robot.mp4 (le script la lit au moment voulu) -->
+      <div class="vidwrap" id="vidwrap">
+        <video id="v" muted playsinline preload="auto" poster="robot-poster.jpg" aria-hidden="true">
+          <source src="robot.mp4" type="video/mp4">
+        </video>
+      </div>
+      <!-- LE ROBOT BLANC : c'est lui qu'on clique -->
+      <div class="robot-btn" id="robot" role="button" tabindex="0" aria-label="Cliquer sur le robot pour confirmer que vous n'êtes pas un robot"></div>
+      <p class="verr">La vidéo robot.mp4 est introuvable : place-la dans le même dossier que la page.</p>
+    </div>
+
+    <!-- TEXTES (modifiables dans CFG.texts) -->
+    <section class="copy" aria-live="polite">
+      <p class="eyebrow" id="tEyebrow"></p>
+      <div class="t t-idle"><h1 id="tIdleTitle"></h1><p id="tIdleSub"></p><span class="hint" id="tHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span></span></span></div>
+      <div class="t t-scan"><h1 id="tScanTitle"></h1><p id="tScanSub"></p></div>
+      <div class="t t-ok"><h1 id="tOkTitle"></h1><p id="tOkSub"></p>
+        <div class="actions"><a class="btn" id="go" href="#"></a><button class="btn sec" id="replay" type="button" hidden></button></div>
+        <p class="demo-note" id="demoNote"></p></div>
+      <div class="bar" aria-hidden="true"><i id="barI"></i></div>
+    </section>
+  </div>
+</main>
+
+<script>
+/* ====================================================================
+  TRANCHE 4/5 — JavaScript (partie 1 : réglages, textes, éléments)
+==================================================================== */
+'use strict';
+
+/* ---------- RÉGLAGES : tout ce que tu peux modifier est ici ---------- */
+const CFG={
+  redirectUrl:'https://www.dropbox.com/',   // <- COLLE ICI TON LIEN « Trial Dropbox »
+  redirectLabel:'Trial Dropbox',
+  demo:false,                                // true = aperçu sans redirection réelle
+  /* repères dans la vidéo, en secondes */
+  scanAt:1.9,        // le fond devient brun (le robot se retourne)
+  okBgAt:4.6,        // le fond devient vert
+  okAt:4.8,          // le bouclier est formé : on affiche « Vérifié ! »
+  endAt:7.1,         // la vidéo s'arrête ici, sur l'image du bouclier (juste avant qu'il disparaisse)
+  redirectDelay:700, // pause (ms) entre la fin de la vidéo et la redirection
+  texts:{
+    eyebrow:'Vérification de sécurité',
+    idleTitle:"Vérifions que vous n'êtes pas un robot",
+    idleSub:'Cliquez sur le robot blanc pour continuer.',
+    hint:'Cliquez sur le robot',
+    scanTitle:'Vérification en cours…',
+    scanSub:'Analyse de votre navigateur. Ne fermez pas cette page.',
+    okTitle:'Vérifié !',
+    okSub:'Vous êtes bien un humain. Redirection vers {label}…',
+    continueBtn:'Continuer maintenant',
+    replay:"Rejouer l'aperçu"
+  }
+};
+
+/* ---------- éléments ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const stage=$('#stage'),scene=$('#scene'),wrap=$('#vidwrap'),v=$('#v'),barI=$('#barI');
+
+/* ---------- textes ---------- */
+const X=CFG.texts;
+$('#tEyebrow').textContent=X.eyebrow;
+$('#tIdleTitle').textContent=X.idleTitle;$('#tIdleSub').textContent=X.idleSub;$('#tHint').lastElementChild.textContent=X.hint;
+$('#tScanTitle').textContent=X.scanTitle;$('#tScanSub').textContent=X.scanSub;
+$('#tOkTitle').textContent=X.okTitle;$('#tOkSub').textContent=X.okSub.replace('{label}',CFG.redirectLabel);
+const goBtn=$('#go');goBtn.textContent=X.continueBtn;goBtn.href=CFG.redirectUrl;
+const replay=$('#replay');replay.textContent=X.replay;replay.hidden=!CFG.demo;
+stage.classList.toggle('is-demo',CFG.demo);
+if(CFG.demo){goBtn.target='_blank';goBtn.rel='noopener';
+  $('#demoNote').innerHTML='Aperçu : la redirection est simulée. Sur ton site, la page ira vers <code>'+CFG.redirectUrl.replace(/</g,'&lt;')+'</code>.'}
+
+/* ====================================================================
+  TRANCHE 5/5 — JavaScript (partie 2 : lecture de la vidéo au clic, fonds, barre, redirection)
+==================================================================== */
+
+let started=false,finished=false,timer=0,startedAt=0;
+
+/* repos : l'image 1 de la vidéo reste affichée, le robot flotte doucement */
+v.addEventListener('loadedmetadata',()=>{try{v.currentTime=0}catch(e){}});
+v.addEventListener('error',()=>scene.classList.add('err'));
+v.querySelector('source').addEventListener('error',()=>scene.classList.add('err'));
+
+function setAttr(el,k,val){if(el.dataset[k]!==val)el.dataset[k]=val}
+
+/* clic sur le robot : on lance l'animation 3D */
+function start(){
+  if(started)return;started=true;startedAt=performance.now();
+  if(v.currentTime>0.05){try{v.currentTime=0}catch(e){}}
+  const p=v.play();if(p&&p.catch)p.catch(()=>{scene.classList.add('err')});
+  setAttr(stage,'grp','scan');
+}
+function finish(){
+  if(finished)return;finished=true;
+  v.pause();   // l'image du bouclier reste affichée
+  barI.style.setProperty('--p','100%');
+  timer=setTimeout(go,CFG.redirectDelay);
+}
+function go(){if(!CFG.demo)location.href=CFG.redirectUrl}
+function reset(){
+  clearTimeout(timer);v.pause();try{v.currentTime=0}catch(e){}
+  started=false;finished=false;barI.style.setProperty('--p','0%');
+  setAttr(stage,'grp','idle');setAttr(stage,'bg','idle');wrap.style.transform='';
+}
+
+/* boucle : les fonds, les textes et la barre suivent le temps de la vidéo */
+function loop(now){
+  if(!started){
+    wrap.style.translate='0 '+(5*Math.sin(now/520)).toFixed(2)+'px';   // flottement au repos
+  }else{
+    wrap.style.translate='0 0';
+    const t=v.currentTime;
+    setAttr(stage,'bg',t>=CFG.okBgAt?'ok':t>=CFG.scanAt?'scan':'idle');
+    setAttr(stage,'grp',t>=CFG.okAt?'ok':'scan');
+    if(!finished){
+      barI.style.setProperty('--p',(Math.min(1,t/CFG.endAt)*100).toFixed(1)+'%');
+      if(t>=CFG.endAt||v.ended)finish();
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- clic sur le robot (souris, doigt, clavier) ---------- */
+$('#robot').addEventListener('click',start);
+$('#robot').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
+v.addEventListener('ended',finish);
+replay.addEventListener('click',reset);
+goBtn.addEventListener('click',e=>{if(CFG.demo)return;e.preventDefault();go()});
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
