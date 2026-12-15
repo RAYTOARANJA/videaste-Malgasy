@@ -26,7 +26,7 @@ export default function StripeCheckoutPanel({productId,productName,imageUrl,pric
     <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> CHECKOUT</span><h1>Complete your <em>order.</em></h1><p>One last step before accessing your creative resource.</p></div>
     <div className="checkout-order-card"><div><span className="checkout-eyebrow">ORDER SUMMARY</span><strong>{productName}</strong><small>Digital product · Instant access after payment confirmation</small></div><div className="checkout-price">{price}</div></div>
     <form action="/api/payments/stripe" method="post" className="checkout-form" onSubmit={()=>setRedirecting(true)}>
-     <input type="hidden" name="productId" value={productId}/>
+     <input type="hidden" name="productId" value={productId}/><input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px",width:1,height:1}}/>
      <label htmlFor="stripe-email">Email address</label>
      <div className={"checkout-email-wrap "+(focused?"is-focused":"")}><span className="checkout-email-icon">✉</span><input id="stripe-email" type="email" name="email" required maxLength={254} autoComplete="email" placeholder="Enter your email address" value={email} onChange={e=>setEmail(e.target.value)} onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)}/>{valid&&<span className="checkout-email-valid">✓</span>}</div>
      <button className="checkout-submit" type="submit" disabled={!valid||redirecting}><span>{redirecting?"Redirecting to Stripe…":"Continue to secure payment"}</span><b>↗</b></button>
