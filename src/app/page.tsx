@@ -1,6 +1,7 @@
 import {db} from "@/lib/server";
 import {headers} from "next/headers";
 import CinemaHome from "@/components/homepage/CinemaHome";
+import LegalLinks from "@/components/LegalLinks";
 export const dynamic="force-dynamic";
 export default async function Home(){
  const h=await headers(),country=(h.get("x-vercel-ip-country")||h.get("cf-ipcountry")||"").toUpperCase();
@@ -10,5 +11,5 @@ export default async function Home(){
   client.from("emp_products").select("id,name,image_url,preview_image_url,preview_url,description,category_slug").eq("published",true).order("created_at",{ascending:false}).limit(24)
  ]);
  const root=row?.settings||{},settings={...root,...(root.cinema_home||{})};
- return <CinemaHome settings={settings} products={(products||[]).filter(p=>Boolean(p.image_url||p.preview_image_url||p.preview_url))} brandName={brandName}/>;
+ return <><CinemaHome settings={settings} products={(products||[]).filter(p=>Boolean(p.image_url||p.preview_image_url||p.preview_url))} brandName={brandName}/><LegalLinks/></>;
 }
