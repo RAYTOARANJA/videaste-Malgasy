@@ -39,7 +39,7 @@ const pageStyles = String.raw`
 .papi-operator-price{margin-top:2px;color:#fff;font-size:15px;font-weight:800;letter-spacing:.1px}
 .papi-return{display:inline-flex;align-items:center;gap:8px;color:#bdbdbd;font-size:13px;transition:color .2s}
 .papi-return:hover{color:#fff}
-.papi-return:before{content:"←";font-size:17px}
+.papi-return:before{content:"";font-size:17px}
 @keyframes papi-border-rotate{to{transform:rotate(360deg)}}
 @keyframes papi-light-breathe{0%,100%{opacity:.48;transform:translate3d(-2%,0,0) scale(.94)}50%{opacity:.9;transform:translate3d(2%,-5%,0) scale(1.08)}}
 @media(max-width:760px){.papi-operator-grid{grid-template-columns:1fr;max-width:460px;margin:28px auto 24px;gap:15px}.papi-operator-card{min-height:220px;padding:22px 18px;display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:start;align-content:center;column-gap:19px;row-gap:8px;text-align:left}.papi-logo-slot{grid-column:1;grid-row:1/4;width:100px;height:100px;align-self:center}.papi-operator-name,.papi-operator-action,.papi-operator-price{grid-column:2}.papi-operator-name{align-self:end}.papi-operator-action{align-self:center}.papi-operator-price{align-self:start}}
