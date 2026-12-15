@@ -158,7 +158,7 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
           </blockquote>
           <figcaption>
             <span><b>{c.quote.author}</b><small>{c.quote.place}</small></span>
-            <img className="xp-quote__avatar" src={c.quote.avatarUrl} alt="" />
+            {c.quote.avatarUrl ? <img className="xp-quote__avatar" src={c.quote.avatarUrl} alt="" /> : null}
           </figcaption>
         </figure>
       </section>
@@ -169,7 +169,7 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
           <h2 className="xp-h2">{c.contact.title}</h2>
           <p className="xp-muted">{c.contact.text}</p>
           <div className="xp-contact__lines">
-            <a href={`tel:${c.contact.phone.replace(/\s/g, "")}`}><PhoneIcon /><span>{c.contact.phone}</span></a>
+            {c.contact.phone ? <a href={`tel:${c.contact.phone.replace(/\s/g, "")}`}><PhoneIcon /><span>{c.contact.phone}</span></a> : null}
             <a href={`mailto:${c.contact.email}`}><MailIcon /><span>{c.contact.email}</span></a>
             <p><PinIcon /><span>{c.contact.address}</span></p>
           </div>
