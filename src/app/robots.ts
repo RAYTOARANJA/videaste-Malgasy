@@ -1,0 +1,2 @@
+import type {MetadataRoute} from "next";
+export default function robots():MetadataRoute.Robots{const base=(process.env.NEXT_PUBLIC_SITE_URL||"https://editmarketpro.com").replace(/\/$/,"");return {rules:[{userAgent:"*",allow:["/","/explore","/category/","/product/"],disallow:["/admin","/api/","/pay/","/payment/","/download/","/telecharger","/privacy","/terms"]}],sitemap:base+"/sitemap.xml",host:base};}
