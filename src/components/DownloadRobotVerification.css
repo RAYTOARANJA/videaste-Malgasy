@@ -12,12 +12,12 @@
 .dl-robot-canvas-wrap:disabled{cursor:default}
 .dl-robot-canvas{display:block;width:100%;height:100%;outline:none}
 .dl-robot-click-hint{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;color:#a5eaff;font-size:10px;font-weight:800;letter-spacing:.2em;text-shadow:0 0 16px rgba(31,208,255,.8);animation:dl-robot-hint 1.8s ease-in-out infinite;pointer-events:none}
-.dl-robot-canvas-wrap.scanning{background:radial-gradient(ellipse at 50% 65%,rgba(255,127,35,.16),transparent 58%)}
+.dl-robot-canvas-wrap.scanning{background:radial-gradient(ellipse at 50% 65%,rgba(35,190,255,.14),transparent 58%)}
 .dl-robot-canvas-wrap.verified{background:radial-gradient(ellipse at 50% 65%,rgba(30,255,151,.17),transparent 60%)}
 .dl-robot-success-mark{position:absolute;top:15px;right:18px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(73,255,167,.6);border-radius:50%;background:rgba(8,58,39,.7);color:#68ffb0;font-size:24px;box-shadow:0 0 24px rgba(33,255,151,.3);pointer-events:none}
 .dl-robot-progress{height:7px;margin:8px 10px 0;overflow:hidden;border:1px solid rgba(130,194,219,.12);border-radius:999px;background:rgba(255,255,255,.07)}
-.dl-robot-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff7c2e,#ffd36b);box-shadow:0 0 18px rgba(255,143,54,.55);transition:width .12s linear}
-.dl-robot-percent{margin:7px 0 0;color:#ffc17b;font-size:11px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.dl-robot-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#27d9ff,#8bbcff);box-shadow:0 0 18px rgba(39,217,255,.45);transition:width .12s linear}
+.dl-robot-percent{margin:7px 0 0;color:#8bdfff;font-size:11px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .dl-robot-turnstile{display:flex;justify-content:center;min-height:0;margin:10px auto 4px}
 .dl-robot-error{margin:10px 0 0;color:#ff9b9b;font-size:12px;line-height:1.5}
 .dl-robot-footnote{margin:12px 0 0;color:#648094;font-size:10px;letter-spacing:.08em}
