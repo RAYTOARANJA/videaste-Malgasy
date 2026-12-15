@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Télécharger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000}
+.dl-root{position:fixed;inset:0;overflow:hidden;--dl-s:1}
+.dl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dl-hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:transparent;border:0;padding:0;cursor:default;border-radius:calc(110px*var(--dl-s));width:calc(440px*var(--dl-s));height:calc(440px*var(--dl-s));-webkit-tap-highlight-color:transparent}
+.dl-hit[data-phase="tile"],.dl-hit[data-phase="text"]{cursor:pointer}
+.dl-hit[data-phase="text"]{width:calc(480px*var(--dl-s));height:calc(130px*var(--dl-s));border-radius:calc(30px*var(--dl-s))}
+.dl-hit:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:6px}
+.dl-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:800 clamp(28px,6vw,56px) "Unbounded","Arial Black",sans-serif;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="dl-root" id="root">
+  <canvas class="dl-canvas" id="cv" aria-hidden="true"></canvas>
+  <h1 class="dl-sr" id="h1"></h1>
+  <button class="dl-hit" id="hit" data-phase="intro" disabled></button>
+  <noscript><a class="dl-fallback" href="https://exemple.com/votre-fichier.zip">Télécharger</a></noscript>
+</div>
+<script type="module">
+import { DownloadFX } from "./engine.js";
+
+/* ====== À MODIFIER ====== */
+const CONFIG = {
+  downloadUrl: "https://exemple.com/votre-fichier.zip", // lien de redirection
+  label: "Télécharger",                                 // mot final
+  mode: "click",                                        // "click" ou "auto"
+  redirectDelayMs: 700,
+  openInNewTab: false,
+};
+/* ======================== */
+
+document.getElementById("h1").textContent = CONFIG.label;
+const hit = document.getElementById("hit");
+let clicked = false, redirected = false;
+const go = () => { if (redirected) return; redirected = true; CONFIG.openInNewTab ? window.open(CONFIG.downloadUrl, "_blank", "noopener") : location.assign(CONFIG.downloadUrl); };
+const fx = new DownloadFX(document.getElementById("cv"), {
+  text: CONFIG.label, fontFamily: '"Unbounded","Arial Black",sans-serif', mode: CONFIG.mode,
+  reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  onPhase: (p) => { hit.dataset.phase = p; hit.disabled = (p === "intro" || p === "busy"); },
+  onDone: () => { if (clicked) setTimeout(go, CONFIG.redirectDelayMs); },
+});
+fx.init().then((ok) => { if (!ok) document.getElementById("root").innerHTML = `<a class="dl-fallback" href="${CONFIG.downloadUrl}">${CONFIG.label}</a>`; });
+hit.addEventListener("click", () => { clicked = true; const p = fx.getPhase(); if (p === "tile") fx.click(); else if (p === "text") go(); });
+["mouseenter","focus"].forEach(e => hit.addEventListener(e, () => fx.setHover(true)));
+["mouseleave","blur"].forEach(e => hit.addEventListener(e, () => fx.setHover(false)));
+</script>
+</body>
+</html>

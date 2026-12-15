@@ -1,0 +1,10 @@
+/* Page de téléchargement — classes préfixées dl- */
+.dl-root { position: fixed; inset: 0; overflow: hidden; --dl-s: 1; }
+.dl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dl-hit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: transparent; border: 0; padding: 0; cursor: default; border-radius: calc(110px * var(--dl-s));
+  width: calc(440px * var(--dl-s)); height: calc(440px * var(--dl-s)); -webkit-tap-highlight-color: transparent; }
+.dl-hit[data-phase="tile"], .dl-hit[data-phase="text"] { cursor: pointer; }
+.dl-hit[data-phase="text"] { width: calc(480px * var(--dl-s)); height: calc(130px * var(--dl-s)); border-radius: calc(30px * var(--dl-s)); }
+.dl-hit:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 6px; }
+.dl-fallback { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font: 800 clamp(28px, 6vw, 56px) "Unbounded", "Arial Black", sans-serif; text-decoration: none; }
