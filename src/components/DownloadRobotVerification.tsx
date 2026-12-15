@@ -223,14 +223,14 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
         arms[0].rotation.z = THREE.MathUtils.lerp(0.12, 0.78, Math.sin(scan * Math.PI) ** 2);
         arms[1].rotation.z = THREE.MathUtils.lerp(-0.12, -0.78, Math.sin(scan * Math.PI) ** 2);
         eyes.forEach(eye => {
-          eye.color.set("#ff9a36");
-          eye.emissive.set("#ff6b16");
+          eye.color.set("#66e8ff");
+          eye.emissive.set("#12bfff");
           eye.emissiveIntensity = 3.8 + Math.sin(elapsed * 18) * 1.2;
         });
-        rim.color.set("#ff9a36");
+        rim.color.set("#27d9ff");
         rings.forEach((ring, index) => {
           ring.material = ring.material as THREE.MeshBasicMaterial;
-          (ring.material as THREE.MeshBasicMaterial).color.set("#ff9a36");
+          (ring.material as THREE.MeshBasicMaterial).color.set("#35dfff");
           ring.rotation.z = elapsed * (0.4 + index * 0.12);
         });
       } else if (success) {
