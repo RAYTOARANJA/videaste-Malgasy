@@ -416,7 +416,7 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
         {verified && <span className="dl-robot-success-mark">✓</span>}
       </button>
       {started && <div className="dl-robot-progress"><span style={{width: progress + "%"}}/></div>}
-      {started && <p className="dl-robot-percent">{progress}%</p>}
+      {started && <p className="dl-robot-percent">{progress}% <span aria-hidden="true">·</span> 00:0{Math.max(0, 4 - Math.floor(progress / 25))}</p>}
       <div id="dl-robot-turnstile" className="dl-robot-turnstile"/>
       {error && <p className="dl-robot-error" role="alert">{error}</p>}
       <p className="dl-robot-footnote">Protection anti-robot sécurisée.</p>
