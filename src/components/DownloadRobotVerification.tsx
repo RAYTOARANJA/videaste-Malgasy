@@ -39,11 +39,13 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
   const widgetId = useRef<string | null>(null);
   const startedAt = useRef(0);
   const challengeRef = useRef("");
-  const completedRef = useRef(false);\n  const waitingRef = useRef(false);
+  const completedRef = useRef(false);
+  const waitingRef = useRef(false);
   const startedRef = useRef(false);
   const verifiedRef = useRef(false);
 
   useEffect(() => {
+    if (preview) setVisible(true);
     const begin = () => {
       setVisible(true);
       setStarted(false);
@@ -51,6 +53,7 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
       setChallengeToken("");
       challengeRef.current = "";
       completedRef.current = false;
+      waitingRef.current = false;
       setProgress(0);
       setError("");
       setVerified(false);
@@ -310,6 +313,7 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
         theme: "dark",
         callback: (value: string) => {
           challengeRef.current = value;
+          waitingRef.current = false;
           setChallengeToken(value);
         },
         "expired-callback": () => {
@@ -356,7 +360,10 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
         completedRef.current = true;
         void consume(challengeRef.current);
       } else if (!completedRef.current) {
-        setMessage("Analyse terminée. Validation de sécurité en attente…");
+        if (!waitingRef.current) {
+          waitingRef.current = true;
+          setMessage("Analyse terminée. Validation de sécurité en attente…");
+        }
         raf = requestAnimationFrame(animate);
       }
     };
