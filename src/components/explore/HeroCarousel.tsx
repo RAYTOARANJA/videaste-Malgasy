@@ -130,7 +130,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
 
       {/* LOGO + NOM DU SITE (haut gauche) */}
       <header className="xp-brand">
-        {brand.logoUrl ? <img className="xp-brand__logo" src={brand.logoUrl} alt="" /> : <span className="xp-brand__mark" aria-hidden />}
+        {brand.logoUrl ? <img className="xp-brand__logo" src={brand.logoUrl} alt="" /> : null}
         <span className="xp-brand__text">
           <strong>{brand.siteName}</strong>
           <small>{brand.tagline}</small>
