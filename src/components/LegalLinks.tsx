@@ -1,0 +1,1 @@
+export default function LegalLinks(){return <nav className="emp-legal-links" aria-label="Informations légales"><a href="/privacy">Politique de confidentialité</a><a href="/terms">Conditions générales</a></nav>}
