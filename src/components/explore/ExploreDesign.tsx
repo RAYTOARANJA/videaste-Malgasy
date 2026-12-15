@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./explore.css";
 import HeroCarousel from "./HeroCarousel";
 import Marquee from "./Marquee";
@@ -10,8 +9,6 @@ import { ArrowRight, Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 import { defaultExploreContent } from "./defaults";
 import type { ExploreContent } from "./types";
 
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--xp-serif", display: "swap" });
-const sans = Manrope({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--xp-sans", display: "swap" });
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends Array<infer U> ? U[] : T[K] extends object ? DeepPartial<T[K]> : T[K] };
 
@@ -45,7 +42,7 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
   const c = merge(defaultExploreContent, content);
 
   return (
-    <main className={`xp-root ${serif.variable} ${sans.variable}`}>
+    <main className="xp-root">
       <HeroCarousel brand={c.brand} hero={c.hero} />
 
       {/* À PROPOS */}
