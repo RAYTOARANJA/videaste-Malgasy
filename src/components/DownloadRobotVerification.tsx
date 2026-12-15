@@ -39,7 +39,7 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
   const widgetId = useRef<string | null>(null);
   const startedAt = useRef(0);
   const challengeRef = useRef("");
-  const completedRef = useRef(false);
+  const completedRef = useRef(false);\n  const waitingRef = useRef(false);
   const startedRef = useRef(false);
   const verifiedRef = useRef(false);
 
