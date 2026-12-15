@@ -1,4 +1,18 @@
-import type {Metadata} from "next";import "./globals.css";import {db} from "@/lib/server";import PublicTheme from "@/components/PublicTheme";
+import type {Metadata} from "next";
+import Script from "next/script";
+import "./globals.css";
+import {db} from "@/lib/server";
+import PublicTheme from "@/components/PublicTheme";
 export const dynamic="force-dynamic";
-export const metadata:Metadata={title:"Edit Market Pro",description:"Marketplace premium de produits numériques."};
-export default async function RootLayout({children}:{children:React.ReactNode}){let fonts:any[]=[];try{const {data}=await db().from("emp_design_assets").select("fonts").eq("id",1).maybeSingle();fonts=Array.isArray(data?.fonts)?data.fonts:[]}catch{}return <html lang="fr"><body>{fonts.length>0&&<style>{fonts.map(font=>{const family=String(font.family||font.name||"").replace(/["\\\\]/g,"");const format=font.format==="woff2"?"woff2":font.format==="woff"?"woff":font.format==="otf"?"opentype":"truetype";return '@font-face{font-family:"'+family+'";src:url("'+String(font.url)+'") format("'+format+'");font-display:swap}'}).join(" ")}</style>}<PublicTheme>{children}</PublicTheme></body></html>}
+const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||"https://editmarketpro.com").replace(/\/$/,"");
+export const metadata:Metadata={
+ metadataBase:new URL(siteUrl),
+ title:{default:"Edit Market Pro | Ressources créatives premium",template:"%s | Edit Market Pro"},
+ description:"Découvrez des LUTs, presets, templates vidéo, transitions et ressources créatives premium sur Edit Market Pro.",
+ applicationName:"Edit Market Pro",
+ alternates:{canonical:"/"},
+ openGraph:{type:"website",locale:"fr_FR",url:siteUrl,siteName:"Edit Market Pro",title:"Edit Market Pro | Ressources créatives premium",description:"LUTs, presets, templates vidéo, transitions et ressources créatives pour vos projets.",images:[{url:"/opengraph-image",width:1200,height:630,alt:"Edit Market Pro — Ressources créatives premium"}]},
+ twitter:{card:"summary_large_image",title:"Edit Market Pro | Ressources créatives premium",description:"LUTs, presets, templates vidéo et ressources créatives premium.",images:["/opengraph-image"]},
+ robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}}
+};
+export default async function RootLayout({children}:{children:React.ReactNode}){let fonts:any[]=[];try{const {data}=await db().from("emp_design_assets").select("fonts").eq("id",1).maybeSingle();fonts=Array.isArray(data?.fonts)?data.fonts:[]}catch{}const analyticsDomain=process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;return <html lang="fr"><body>{fonts.length>0&&<style>{fonts.map(font=>{const family=String(font.family||font.name||"").replace(/["\\\\]/g,"");const format=font.format==="woff2"?"woff2":font.format==="woff"?"woff":font.format==="otf"?"opentype":"truetype";return '@font-face{font-family:"'+family+'";src:url("'+String(font.url)+'") format("'+format+'");font-display:swap}'}).join(" ")}</style>}<PublicTheme>{children}</PublicTheme>{analyticsDomain&&<Script defer data-domain={analyticsDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive"/>}</body></html>}
