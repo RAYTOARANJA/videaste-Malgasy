@@ -1,4 +1,5 @@
 import {notFound} from "next/navigation";
+import type {Metadata} from "next";
 import {headers} from "next/headers";
 import {db} from "@/lib/server";
 import RichText,{plainRichText} from "@/components/RichText";
@@ -7,6 +8,20 @@ import VideoPreviewCard from "@/components/VideoPreviewCard";
 export const dynamic="force-dynamic";
 function matchesCategory(name:string,category:Category){const n=name.replace(/<[^>]*>/g,"").toLowerCase();const words=(category.title.replace(/<[^>]*>/g,"")+" "+category.slug).toLowerCase().replace(/[-_]/g," ").split(/\s+/).filter(x=>x.length>2);return words.some(w=>n.includes(w))||(category.slug==="video-templates"&&/template|transition|intro|outro|lower third|slideshow|title|opener/i.test(n))||(category.slug==="motion-graphics"&&/motion|graphic|animation/i.test(n))||(category.slug==="sound-effects"&&/sound|effect|sfx/i.test(n))}
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{q?:string;subcategory?:string;sort?:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const {slug}=await params;
+ try{
+  const {data:row}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();
+  const saved=Array.isArray(row?.settings?.categories)?row.settings.categories:[];
+  const categories=(saved.length?saved:DEFAULT_CATEGORIES) as Category[];
+  const category=categories.find(item=>item.slug===slug&&item.visible!==false);
+  if(!category)return {title:"Catégorie introuvable | Edit Market Pro",robots:{index:false,follow:false}};
+  const title=plainRichText(category.title)+" | Edit Market Pro";
+  const description=plainRichText(category.description||"Découvrez cette collection de ressources créatives sur Edit Market Pro.").slice(0,160);
+  return {title,description,alternates:{canonical:"/category/"+encodeURIComponent(slug)},openGraph:{title,description,type:"website"}};
+ }catch{return {title:"Collection créative | Edit Market Pro",description:"Découvrez nos ressources créatives premium."}}
+}
+
 export default async function CategoryPage({params,searchParams}:Props){
  const [{slug},{q:rawQ,subcategory:rawSub,sort}]=await Promise.all([params,searchParams]);
  const requestHeaders=await headers();
