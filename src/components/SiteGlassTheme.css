@@ -30,7 +30,7 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.30);
 }
 .site-theme :is(.panel,.product-info,.design-hub-card,.design-image-slot,.design-product-option,.design-toggle,.explorer-edit-card,.category-subcategory-section,.product-preview){padding:16px}
-.site-theme :is(img,video,iframe,.media,.video,.emh-media,.category-video-card,.product-preview){border-radius:16px}
+.site-theme :is(img,.media,.video,.emh-media:not(.emh-media--background),.category-video-card,.product-preview){border-radius:16px}
 .site-theme :is(button,.btn,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a){
   transition:transform .2s,filter .2s,background-color .2s,border-color .2s,box-shadow .2s;
 }
@@ -113,3 +113,14 @@
   background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;
 }
 .site-theme .emh-home .emh-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+.site-theme .emh-bg__fallback{
+ background:
+  radial-gradient(700px 500px at 12% 18%,rgba(124,77,255,.30),transparent 70%),
+  radial-gradient(650px 500px at 88% 42%,rgba(255,92,138,.22),transparent 70%),
+  radial-gradient(700px 520px at 40% 92%,rgba(46,196,182,.20),transparent 70%),
+  #171717;
+}
+.site-theme .emh-home :is(.emh-bg__glow--a,.emh-bg__glow--b,.emh-bg__glow--c){background:radial-gradient(circle,rgba(124,77,255,.20),transparent 70%)}
+.site-theme .emh-home .emh-bg__glow--b{background:radial-gradient(circle,rgba(255,92,138,.18),transparent 70%)}
+.site-theme .emh-home .emh-bg__glow--c{background:radial-gradient(circle,rgba(46,196,182,.16),transparent 70%)}
