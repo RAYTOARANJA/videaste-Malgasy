@@ -1,0 +1,284 @@
+================================================================================
+04_HOME_INTEGRATION_GUIDE.txt
+GUIDE D'INTÉGRATION — NOUVELLE PAGE D'ACCUEIL EDIT MARKET PRO
+(à lire par le développeur chargé de l'intégration)
+================================================================================
+
+RÔLE DE CE DESIGN
+-----------------
+Ce lot ne contient QUE le design (React / TypeScript / CSS). Il ne touche ni à Supabase,
+ni aux API, ni aux paiements, ni à l'authentification, ni aux autres pages.
+Aucune route n'est créée. Aucune page d'administration n'est créée.
+Le développeur d'intégration doit : (1) copier les fichiers, (2) brancher les réglages
+`home_*` sur la page d'administration "Personnaliser le design", (3) brancher les médias
+YouTube / Vimeo, (4) raccorder les boutons.
+
+Branche de travail obligatoire : feature/all-changes  (ne jamais toucher à main, ne rien déployer).
+
+
+--------------------------------------------------------------------------------
+1. FICHIERS CONCERNÉS ET EMPLACEMENTS
+--------------------------------------------------------------------------------
+
+Dossier : src/components/homepage/
+
+  Fichier                   Action                                  Contenu
+  ------------------------  --------------------------------------  ----------------------------------------
+  CinemaHome.tsx            REMPLACER le fichier existant           Composant principal (fichier 01)
+  CinemaHome.css            CRÉER (nouveau)                         Tous les styles (fichier 02)
+  homeTypes.ts              CRÉER (nouveau)                         Types, valeurs par défaut, résolveur (03)
+  HomeMediaSlot.tsx         CRÉER (nouveau)                         Emplacement média réutilisable (03)
+  HomeIcons.tsx             CRÉER (nouveau)                         Icônes SVG (03)
+
+Notes :
+  - TravelHome.css n'est PAS modifié ni supprimé. Toutes les classes du nouveau design sont
+    préfixées "emh-" : aucun conflit possible. Une fois le nouveau design validé, TravelHome.css
+    pourra être retiré s'il n'est plus utilisé ailleurs (à vérifier avant).
+  - src/app/page.tsx n'a pas besoin d'être modifié tant que le composant reste appelé ainsi :
+        <CinemaHome settings={...} products={...} brandName={...} />
+    Le composant est exporté par défaut (export default function CinemaHome). Si l'import actuel
+    est un import nommé ( import { CinemaHome } from ... ), ajouter dans CinemaHome.tsx la ligne :
+        export { CinemaHome };
+    ou adapter l'import dans page.tsx.
+  - src/app/admin/homepage/page.tsx et src/app/admin/design/cinema-home/page.tsx : NON modifiés par
+    ce lot. Le branchement des réglages (section 5) s'y fait côté intégration.
+
+
+--------------------------------------------------------------------------------
+2. DÉPENDANCES
+--------------------------------------------------------------------------------
+
+  - Aucune dépendance npm à ajouter. Uniquement react (19) et TypeScript.
+  - Pas de next/link ni de next/image : des balises <a>, <img> et <video> standards sont utilisées
+    pour que le composant soit autonome. L'intégrateur peut remplacer <a> par <Link> s'il le souhaite
+    (la balise doit conserver ses attributs data-home-action).
+  - Polices : le titre utilise la pile "Cormorant Garamond", "Playfair Display", Georgia (serif) et le
+    reste "Inter", system-ui. Aucune police n'est importée. Pour un rendu optimal, charger Cormorant
+    Garamond (graisse 500) et Inter (400/500/600/700) via next/font dans le layout, SANS toucher au
+    layout existant si possible (sinon les polices de secours s'affichent très bien).
+  - Palette (déjà la palette du site) : jaune #FFDB00, noir #0D0D0D, noir profond #080808, panneau #171717,
+    blanc #FFFFFF, gris #A3A3A3 / #BDBDBD. Variables CSS en haut de CinemaHome.css (bloc .emh-home).
+  - Le composant est un "client component" ("use client") car le menu mobile utilise useState.
+  - Le CSS est importé directement par le composant : import "./CinemaHome.css";
+
+
+--------------------------------------------------------------------------------
+3. INTERFACE DU COMPOSANT (compatible avec l'intégration actuelle)
+--------------------------------------------------------------------------------
+
+  export interface CinemaHomeProps {
+    settings?: Record<string, unknown> | null;   // réglages (clés plates "home_*")
+    products?: ReadonlyArray<unknown>;           // reçu pour compatibilité (non affiché par ce design)
+    brandName?: string;                          // nom du site (repli si home_brand_name est vide)
+    renderEmbed?: (url: string, slotId: string) => ReactNode;   // OPTIONNEL : YouTube / Vimeo
+    onSearchClick?: () => void;                  // OPTIONNEL : bouton recherche
+    onLanguageClick?: () => void;                // OPTIONNEL : bouton langue
+    onWatchClick?: () => void;                   // OPTIONNEL : bouton "Voir la vidéo"
+  }
+
+IMPORTANT — `products` : ce design (un écran d'accueil complet) n'affiche pas les produits. La prop est
+acceptée pour ne rien casser. Si la page d'accueil actuelle affiche une grille / liste de produits sous le
+hero, conserver ce bloc existant et le placer SOUS <CinemaHome /> dans page.tsx (ou le réintégrer à la fin
+du composant) : aucune fonctionnalité existante ne doit disparaître.
+
+
+--------------------------------------------------------------------------------
+4. LES 3 CHANGEMENTS DEMANDÉS PAR LE PROPRIÉTAIRE (résumé)
+--------------------------------------------------------------------------------
+
+  a) Le grand fond n'est plus une photo fixe : c'est un emplacement vide personnalisable
+     (image, MP4, YouTube, Vimeo) depuis la page d'administration "Personnaliser le design".
+     Tant qu'aucun lien n'est collé, un fond noir/jaune animé de secours s'affiche.
+  b) Les cadres en bas à gauche défilent en continu vers la gauche (boucle infinie, pause au survol).
+     Chaque cadre a son propre emplacement média (image / MP4 / WebM par URL) + 3 textes modifiables.
+  c) Tous les textes sont modifiables depuis l'administration (liste complète en section 6).
+
+Éléments SUPPRIMÉS par rapport à l'image de référence (à la demande du propriétaire) :
+  - le logo et le nom "Wanderlust" d'origine (remplacés par un emplacement logo + le nom du site) ;
+  - le bouton "Plan Your Trip" ;
+  - le paragraphe de description sous le titre ;
+  - le cadre en verre noir "Where to next?" et tout son contenu ;
+  - la photo de fond avec l'avion en pointillés et l'épingle (décors liés à la photo) ;
+  - les flèches ← → du carrousel (remplacées par le défilement automatique).
+Éléments CONSERVÉS : barre de recherche (bouton), sélecteur de langue, étiquette au-dessus du titre,
+titre, bouton principal, bouton vidéo + 2 petits textes, titre "Destinations populaires" + "Voir tout",
+les cadres, les 4 avantages (textes modifiables), les 4 chiffres + étoiles.
+
+
+--------------------------------------------------------------------------------
+5. RACCORDEMENT DES RÉGLAGES (SUPABASE / ADMINISTRATION) — À FAIRE PAR L'INTÉGRATEUR
+--------------------------------------------------------------------------------
+
+Principe : le composant lit des clés PLATES dans l'objet `settings`, toutes préfixées par `home_`.
+Chaque clé est optionnelle :
+  - clé absente ou texte vide  ->  valeur par défaut du design (voir homeTypes.ts, HOME_DEFAULTS) ;
+  - pour les liens médias (URL), vide = pas de média (le décor de secours s'affiche).
+La fonction `resolveHomeContent(settings, brandName)` (fichier homeTypes.ts) fait toute la lecture :
+c'est le SEUL endroit à adapter si les noms de clés de la base de données sont différents.
+
+Étapes recommandées :
+  1. Dans la page d'administration "Personnaliser le design" (src/app/admin/design/cinema-home/page.tsx),
+     ajouter des champs (texte ou URL) pour les clés listées en sections 6 et 7.
+  2. Enregistrer ces champs dans le même stockage Supabase que les réglages existants de la page
+     d'accueil (mêmes tables / même mécanisme d'enregistrement), sous les clés `home_*`.
+     Ne pas créer de nouvelle table si le stockage actuel accepte des clés libres.
+  3. S'assurer que l'objet `settings` passé à <CinemaHome /> contient ces clés (page.tsx).
+  4. Si les clés existantes ont d'autres noms, soit les renommer, soit faire la correspondance dans
+     resolveHomeContent() (ex. readText(s, "mon_ancienne_cle", ...)).
+  5. Les valeurs sont toujours lues comme du texte. Les booléens peuvent être true / false /
+     "true" / "false" / "oui" / "non" / 1 / 0. `home_stars_count` accepte un nombre ou un texte numérique.
+
+Titre sur plusieurs lignes : dans `home_title`, un retour à la ligne (\n) crée une nouvelle ligne du titre.
+Utiliser un champ "textarea" dans l'administration.
+
+Médias YouTube / Vimeo (À FAIRE PAR L'INTÉGRATEUR — le design ne le gère pas) :
+  - Le design détecte seulement le type de lien (fonction detectMediaKind dans homeTypes.ts) :
+        "image"  -> <img>        (.jpg .png .webp .gif .avif .svg, et tout lien non reconnu)
+        "video"  -> <video>      (.mp4 .webm .mov .m4v .ogv) muette, en boucle, lecture automatique
+        "embed"  -> lien YouTube / Vimeo détecté : le composant appelle la fonction optionnelle
+                    renderEmbed(url, slotId) et affiche ce qu'elle renvoie.
+  - Sans renderEmbed, un lien YouTube / Vimeo n'affiche que le fond de secours (rien ne casse).
+  - Exemple de branchement (à écrire côté intégration, ne PAS le mettre dans le design) :
+        <CinemaHome ... renderEmbed={(url, slotId) => <MonIframe url={url} slot={slotId} />} />
+    L'iframe renvoyée est automatiquement recadrée en "cover" par le CSS (classe .emh-media--background iframe,
+    pointer-events désactivés). Prévoir : lecture automatique, sans son, en boucle, sans contrôles.
+  - Le fond (slotId "background") est derrière tout le contenu et reçoit un voile sombre automatique
+    pour garder les textes lisibles (.emh-bg__shade).
+
+
+--------------------------------------------------------------------------------
+6. LISTE DE TOUS LES TEXTES PERSONNALISABLES (clé -> valeur par défaut)
+--------------------------------------------------------------------------------
+
+EN-TÊTE
+  home_brand_name ............ Nom du site (défaut : prop brandName, sinon "Edit Market Pro")
+  home_nav_1_label ........... "Destinations"        home_nav_1_href ... "#"
+  home_nav_2_label ........... "Expériences"         home_nav_2_href ... "#"
+  home_nav_3_label ........... "Voyages"             home_nav_3_href ... "#"
+  home_nav_4_label ........... "À propos"            home_nav_4_href ... "#"
+  home_nav_5_label ........... "Blog"                home_nav_5_href ... "#"
+  home_language_label ........ "FR"                  (texte du sélecteur de langue)
+  home_search_label .......... "Rechercher"          (texte lu par les lecteurs d'écran)
+
+SECTION PRINCIPALE
+  home_eyebrow ............... "Le monde vous attend" (petit texte au-dessus du titre)
+  home_title ................. "Des aventures\nqui restent\navec vous"  (\n = nouvelle ligne)
+  home_explore_label ......... "Explorer"             (bouton principal)
+  home_explore_href .......... "/explore"
+  home_watch_title ........... "Voir la vidéo"        (texte principal à côté du bouton rond)
+  home_watch_subtitle ........ "Découvrez-nous en action"  (petit texte sous le précédent)
+  home_watch_href ............ (vide)                 (si rempli, le bloc devient un lien)
+
+CARROUSEL DE CADRES (6 cadres : remplacer N par 1 à 6)
+  home_popular_title ......... "Destinations populaires"
+  home_view_all_label ........ "Voir tout"
+  home_view_all_href ......... "/explore"
+  home_card_N_title .......... voir tableau ci-dessous
+  home_card_N_subtitle ....... voir tableau ci-dessous
+  home_card_N_rating ......... voir tableau ci-dessous
+  home_card_N_enabled ........ true  (mettre false pour masquer ce cadre)
+
+     N | titre          | sous-titre    | note
+     1 | Santorin       | Grèce         | 4.8
+     2 | Maldives       | Océan Indien  | 4.9
+     3 | Alpes suisses  | Suisse        | 4.7
+     4 | Bali           | Indonésie     | 4.8
+     5 | Lisbonne       | Portugal      | 4.8
+     6 | Kyoto          | Japon         | 4.9
+
+  (L'étoile devant la note est dessinée par le design : saisir uniquement "4.8".)
+
+BLOC D'AVANTAGES (4 textes, les icônes sont fixes : bouclier, casque, calendrier, cadenas)
+  home_feature_1_label ....... "Meilleur prix garanti"
+  home_feature_2_label ....... "Assistance 24h/24 et 7j/7"
+  home_feature_3_label ....... "Réservations flexibles"
+  home_feature_4_label ....... "Paiements sécurisés"
+
+BARRE DE CHIFFRES
+  home_stat_1_value .......... "500+"      home_stat_1_label ... "Destinations"
+  home_stat_2_value .......... "10K+"      home_stat_2_label ... "Clients satisfaits"
+  home_stat_3_value .......... "150+"      home_stat_3_label ... "Experts"
+  home_stat_4_value .......... "4.9"       home_stat_4_label ... "Note moyenne"
+  home_stars_count ........... 5           (nombre d'étoiles jaunes, de 0 à 5 ; 0 = aucune)
+
+
+--------------------------------------------------------------------------------
+7. LISTE DE TOUS LES EMPLACEMENTS MÉDIAS (attribut data-home-media)
+--------------------------------------------------------------------------------
+
+  Emplacement      Clé de réglage           Formats acceptés                              Où ?
+  ---------------  -----------------------  --------------------------------------------  ---------------------------
+  background       home_bg_url              Image, MP4 (autre site), YouTube, Vimeo       Grand fond, derrière tout
+  logo             home_logo_url            Image (PNG / SVG / WebP conseillé, fond transp.)  En-tête, à gauche, devant le nom
+  card-1           home_card_1_media_url    Image, MP4, WebM                              Cadre n°1 du carrousel
+  card-2           home_card_2_media_url    Image, MP4, WebM                              Cadre n°2
+  card-3           home_card_3_media_url    Image, MP4, WebM                              Cadre n°3
+  card-4           home_card_4_media_url    Image, MP4, WebM                              Cadre n°4
+  card-5           home_card_5_media_url    Image, MP4, WebM                              Cadre n°5
+  card-6           home_card_6_media_url    Image, MP4, WebM                              Cadre n°6
+
+Chaque emplacement est un élément : <div class="emh-media ..." data-home-media="..." data-media-kind="image|video|embed|none"
+data-media-url="...">. Les cadres du carrousel sont dupliqués une fois (copie masquée aux lecteurs d'écran,
+aria-hidden) pour créer la boucle infinie ; la copie porte data-home-media="card-N-copy" : ne pas
+lui associer de réglage.
+Vide = un dégradé de secours coloré s'affiche à la place du média (rien ne casse).
+Le logo est masqué tant que home_logo_url est vide (seul le nom du site s'affiche).
+Conseils : fonds vidéo légers (MP4 H.264, moins de 8 Mo conseillé) ; cadres 312 x 236 px minimum
+(affichés à environ 156 x 118 px, doublé pour les écrans haute définition).
+
+
+--------------------------------------------------------------------------------
+8. LISTE DE TOUS LES BOUTONS ET LIENS (attribut data-home-action)
+--------------------------------------------------------------------------------
+
+  Identifiant              Emplacement                  Texte par défaut        Rôle                        Destination souhaitée
+  -----------------------  ---------------------------  ----------------------  --------------------------  ------------------------
+  brand                    En-tête, tout à gauche       (nom du site)           Lien d'accueil              /
+  nav-1                    En-tête, centre              Destinations            Lien de navigation 1        à définir (home_nav_1_href)
+  nav-2                    En-tête, centre              Expériences             Lien de navigation 2        à définir
+  nav-3                    En-tête, centre              Voyages                 Lien de navigation 3        à définir
+  nav-4                    En-tête, centre              À propos                Lien de navigation 4        à définir
+  nav-5                    En-tête, centre              Blog                    Lien de navigation 5        à définir
+  search                   En-tête, à droite (loupe)    (icône)                 Ouvrir la recherche         à raccorder (onSearchClick)
+  language                 En-tête, à droite            FR                      Choisir la langue           à raccorder (onLanguageClick)
+  menu-toggle              En-tête (mobile/tablette)    (icône burger)          Ouvrir/fermer le menu       déjà géré par le design
+  nav-1-mobile ... nav-5-mobile   Menu mobile déroulant   (mêmes textes)        Mêmes liens que nav-1..5    mêmes destinations
+  explore                  Section principale, jaune    Explorer                BOUTON PRINCIPAL            /explore  (home_explore_href)
+  secondary                Section principale, à droite Voir la vidéo           Lire la vidéo de présentation   à raccorder (onWatchClick ou home_watch_href)
+  view-all                 Au-dessus des cadres         Voir tout               Voir toutes les destinations    /explore (home_view_all_href)
+
+Chaque bouton / lien possède un identifiant stable. Les liens du design n'utilisent que des href
+simples (aucune route créée). Les boutons search, language et secondary sont de vrais <button> sans
+action métier : l'intégrateur les raccorde via les props onSearchClick / onLanguageClick / onWatchClick
+(ou via home_watch_href pour transformer "Voir la vidéo" en lien).
+Aucun identifiant "discover" n'est utilisé dans ce design (le bouton "Explore Destinations" de la
+référence est devenu "Explorer", data-home-action="explore").
+
+
+--------------------------------------------------------------------------------
+9. REPÈRES POUR LES TEXTES ET LES TESTS (attribut data-home-text)
+--------------------------------------------------------------------------------
+
+Chaque texte modifiable porte data-home-text="<nom>" (ex. "eyebrow", "title", "explore-label",
+"watch-title", "watch-subtitle", "popular-title", "view-all-label", "card-1-title", "card-1-subtitle",
+"card-1-rating", "feature-1-label", "stat-1-value", "stat-1-label", "brand-name", "language-label",
+"nav-1-label"...). Ces repères servent à vérifier l'intégration et à d'éventuels tests ; ils n'ont
+aucun effet visuel.
+
+
+--------------------------------------------------------------------------------
+10. LISTE DE CONTRÔLE POUR L'INTÉGRATEUR
+--------------------------------------------------------------------------------
+
+  [ ] Les 5 fichiers sont copiés dans src/components/homepage/ (CinemaHome.tsx remplacé).
+  [ ] npx tsc --noEmit  : aucune erreur.  (Le code a été vérifié en mode strict, noUnusedLocals actif.)
+  [ ] page.tsx appelle toujours <CinemaHome settings products brandName /> ; rien d'autre n'est modifié.
+  [ ] Les champs d'administration "home_*" sont créés dans Personnaliser le design et enregistrés.
+  [ ] Coller une image dans "Fond" -> le fond change ; MP4 -> vidéo en boucle ; YouTube / Vimeo -> via renderEmbed.
+  [ ] Coller une image / MP4 / WebM dans un cadre -> uniquement ce cadre change.
+  [ ] Modifier chaque texte de la section 6 -> la page se met à jour.
+  [ ] Le bouton data-home-action="explore" mène à /explore.
+  [ ] Boutons search, language, secondary raccordés (ou volontairement laissés inactifs).
+  [ ] Tester 390 px (mobile), 820 px (tablette), 1280 et 1440 px (ordinateur).
+  [ ] Les blocs existants hors design (ex. produits sous le hero, si présents) sont conservés.
+  [ ] Ne rien déployer sur Vercel tant que le propriétaire n'a pas validé.
