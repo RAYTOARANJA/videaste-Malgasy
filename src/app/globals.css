@@ -1637,3 +1637,7 @@ body:has(.public-theme):before,body:has(.public-theme):after{display:none!import
 .not-found-primary{background:#f5cf28;color:#111}
 .not-found-secondary{border:1px solid rgba(255,255,255,.24);color:#fff}
 @media(max-width:520px){.legal-back{margin-bottom:34px}.legal-page h1{letter-spacing:-1px}.legal-page footer{flex-direction:column;gap:12px}}
+
+.emp-legal-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:16px 20px;background:#090909;color:#a9a9a9;font-size:11px}
+.emp-legal-links a{color:inherit;text-decoration:none}
+.emp-legal-links a:hover{color:#f5cf28}
