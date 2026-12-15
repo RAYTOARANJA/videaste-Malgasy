@@ -33,7 +33,11 @@ export async function PUT(req:NextRequest){
  let body:unknown;try{body=await req.json()}catch{return json({error:"Données invalides."},400)}
  const parsed=settingsSchema.safeParse(body);
  if(!parsed.success)return json({error:"Vérifie les champs du design."},400);
- const {error}=await db().from("emp_homepage_settings").upsert({id:1,settings:parsed.data,updated_at:new Date().toISOString()},{onConflict:"id"});
+ const client=db();
+ const {data:row,error:readError}=await client.from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
+ if(readError){console.error("[homepage-settings-read]",readError);return json({error:"Impossible de préserver les autres réglages de l’accueil."},500)}
+ const settings={...(row?.settings||{}),...parsed.data};
+ const {error}=await client.from("emp_homepage_settings").upsert({id:1,settings,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error){console.error("[homepage-settings]",error);return json({error:"Enregistrement impossible."},500)}
  return json({ok:true});
 }
