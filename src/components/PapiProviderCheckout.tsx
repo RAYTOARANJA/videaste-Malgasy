@@ -29,11 +29,11 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
      <label htmlFor="papi-email">Email address</label><div className="checkout-email-wrap"><span className="checkout-email-icon">✉</span><input id="papi-email" type="email" name="email" required maxLength={254} autoComplete="email" placeholder="Enter your email address" value={email} onChange={e=>setEmail(e.target.value)}/></div>
      <label htmlFor="papi-phone">Your {brand} phone number</label><div className="checkout-email-wrap"><span className="checkout-email-icon">☎</span><input id="papi-phone" type="tel" name="phoneNumber" required minLength={8} maxLength={24} pattern="[+0-9(). -]{8,24}" autoComplete="tel" placeholder="+261 3X XX XXX XX" value={phone} onChange={e=>setPhone(e.target.value)}/></div>
      {orange&&<div className="orange-code-panel"><div className="orange-code-heading"><span className="orange-code-icon">#</span><div><strong>Temporary payment code</strong><small>Required by Orange Money</small></div></div><p>Dial <b>#144*3*3#</b> on your Orange Money phone to obtain your temporary code, then enter it below.</p><label htmlFor="orange-temporary-code">Temporary code</label><input id="orange-temporary-code" name="temporaryCode" required maxLength={64} placeholder="Enter your temporary code" value={code} onChange={e=>setCode(e.target.value)}/></div>}
-     <button className="checkout-submit mobile-submit" type="submit" disabled={!valid||sending}><span>{sending?"Sending payment request…":"Continue with "+brand}</span><b>↗</b></button>
+     <button className="checkout-submit mobile-submit" type="submit" disabled={!valid||sending}><span>{sending?"Sending payment request…":"Continue with "+brand}</span></button>
      <p className="checkout-redirect-note"><span>⌁</span> Your payment request will be sent to PAPI.MG. Confirm it on your phone. Your download is enabled only after verified payment.</p>
     </form>
     <div className="checkout-secure-footer"><span className="checkout-shield">✓</span><span><b>Protected Mobile Money payment</b><small>Payment status verified by PAPI.MG</small></span><span className="papi-wordmark">PAPI.MG</span></div>
-    <a className="checkout-back-link" href={"/pay/"+productId+"/papi"}>← Change Mobile Money provider</a>
+    <a className="checkout-back-link" href={"/pay/"+productId+"/papi"}>Change Mobile Money provider</a>
    </section>
   </div>
   <footer className="checkout-footer"><span>© {new Date().getFullYear()} Edit Market Pro</span><span>Mobile Money powered by PAPI.MG</span><a href="mailto:editmarketpronew@gmail.com">Need help?</a></footer>
