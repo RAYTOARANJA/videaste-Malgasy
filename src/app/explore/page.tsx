@@ -36,7 +36,8 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  }));
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
- const gallerySource=query?products:(products.length?products:allProducts);\n const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
+ const gallerySource=query?products:(products.length?products:allProducts);
+ const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
  const subItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:string,i:number)=>({
   id:String(c.id||c.slug)+"-"+i,title:String(sub).replace(/<[^>]*>/g,"").trim(),
   mediaUrl:c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",
