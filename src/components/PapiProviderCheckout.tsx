@@ -5,12 +5,13 @@ import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string};
 export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl}:Props){
  const orange=provider==="ORANGE_MONEY",brand=orange?"Orange Money":"Airtel Money";
- const [email,setEmail]=useState(""),[phone,setPhone]=useState(""),[code,setCode]=useState("");
+ const [fullName,setFullName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState(""),[code,setCode]=useState("");
  const [sending,setSending]=useState(false);
  const emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
  const phoneValid=/^[+0-9(). -]{8,24}$/.test(phone.trim());
  const codeValid=!orange||!!code.trim();
- const valid=emailValid&&phoneValid&&codeValid;
+ const nameValid=fullName.trim().length>=2&&fullName.trim().length<=160;
+ const valid=nameValid&&emailValid&&phoneValid&&codeValid;
  return <main className={"checkout-page mobile-checkout "+(orange?"orange-checkout":"airtel-checkout")}>
   <header className="checkout-header"><a className="checkout-brand" href="/"><span className="checkout-brand-symbol">E</span><span>Edit Market <b>Pro</b></span></a><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
   <div className="checkout-content mobile-checkout-content">
@@ -24,6 +25,7 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
     <div className="checkout-order-card"><div><span className="checkout-eyebrow">ORDER SUMMARY</span><strong>{productName}</strong><small>Digital product · Access after payment confirmation</small></div><div className="checkout-price">{price}</div></div>
     <form action="/api/payments/papi" method="post" className="checkout-form" onSubmit={()=>setSending(true)}>
      <input type="hidden" name="productId" value={productId}/><input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px",width:1,height:1}}/><input type="hidden" name="provider" value={provider}/>
+     <label htmlFor="papi-name">Full name</label><div className="checkout-email-wrap"><span className="checkout-email-icon">♙</span><input id="papi-name" type="text" name="fullName" required minLength={2} maxLength={160} autoComplete="name" placeholder="Enter your full name" value={fullName} onChange={e=>setFullName(e.target.value)}/></div>
      <label htmlFor="papi-email">Email address</label><div className="checkout-email-wrap"><span className="checkout-email-icon">✉</span><input id="papi-email" type="email" name="email" required maxLength={254} autoComplete="email" placeholder="Enter your email address" value={email} onChange={e=>setEmail(e.target.value)}/></div>
      <label htmlFor="papi-phone">Your {brand} phone number</label><div className="checkout-email-wrap"><span className="checkout-email-icon">☎</span><input id="papi-phone" type="tel" name="phoneNumber" required minLength={8} maxLength={24} pattern="[+0-9(). -]{8,24}" autoComplete="tel" placeholder="+261 3X XX XXX XX" value={phone} onChange={e=>setPhone(e.target.value)}/></div>
      {orange&&<div className="orange-code-panel"><div className="orange-code-heading"><span className="orange-code-icon">#</span><div><strong>Temporary payment code</strong><small>Required by Orange Money</small></div></div><p>Dial <b>#144*3*3#</b> on your Orange Money phone to obtain your temporary code, then enter it below.</p><label htmlFor="orange-temporary-code">Temporary code</label><input id="orange-temporary-code" name="temporaryCode" required maxLength={64} placeholder="Enter your temporary code" value={code} onChange={e=>setCode(e.target.value)}/></div>}
