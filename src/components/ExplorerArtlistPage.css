@@ -20,3 +20,9 @@
 .ax-contact-details a{font-size:7px;color:#aaa}
 .ax-product-visual img.ax-bg{object-fit:cover}
 @media(max-width:650px){.ax-four .ax-product-card{min-height:140px}.ax-four .ax-card-media{height:105px}}
+
+.ax-track .ax-service-card .ax-icon{font-size:18px;color:#c9a77c;margin-bottom:13px}
+.ax-track .ax-service-card strong{font:500 14px/1 'Cormorant Garamond';max-width:100%;overflow-wrap:anywhere}
+.ax-track .ax-service-card p{font-size:7px;line-height:1.45;color:#aaa;margin:6px 0}
+.ax-track .ax-service-card small{font-size:6px;color:#ddd;margin-top:auto;text-shadow:0 1px 4px #000}
+.ax-track .ax-service-card>i{font-style:normal;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#ffffff18;margin-top:5px;font-size:9px}
