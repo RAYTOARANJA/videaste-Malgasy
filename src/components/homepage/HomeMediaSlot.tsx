@@ -24,6 +24,26 @@ export interface HomeMediaSlotProps {
   children?: ReactNode;
 }
 
+function embedUrl(raw: string): string {
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.replace(/^www\\./, "").toLowerCase();
+    if (host === "youtu.be") {
+      const id = url.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1` : "";
+    }
+    if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
+      const id = url.searchParams.get("v") || url.pathname.split("/").filter(Boolean).pop();
+      return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1` : "";
+    }
+    if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
+      const id = url.pathname.split("/").filter(Boolean).pop();
+      return id && /^\\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0` : "";
+    }
+  } catch { return ""; }
+  return "";
+}
+
 /**
  * Emplacement média réutilisable.
  * - Image par URL            -> <img>
@@ -58,9 +78,9 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
       />
     );
   } else if (kind === "embed") {
-    const embedded = renderEmbed ? renderEmbed(cleanUrl, slotId) : null;
-    if (embedded) {
-      content = embedded;
+    const src = embedUrl(cleanUrl);
+    if (src) {
+      content = <iframe src={src} title={`Média ${slotId}`} allow="autoplay; fullscreen; picture-in-picture" loading={variant === "background" ? "eager" : "lazy"} />;
     } else {
       showFallback = true;
     }
