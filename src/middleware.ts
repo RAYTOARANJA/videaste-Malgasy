@@ -1,6 +1,8 @@
 import {NextRequest,NextResponse} from "next/server";
 import {createServerClient} from "@supabase/ssr";
 export async function middleware(request:NextRequest){
+ const forwarded=request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+ if(forwarded==="http"){const secureUrl=request.nextUrl.clone();secureUrl.protocol="https:";return NextResponse.redirect(secureUrl,308)}
  let response=NextResponse.next({request});
  const url=(process.env.SUPABASE_URL||"").replace(/\/rest\/v1\/?$/i,"").replace(/\/+$/,"");
  const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_PUBLISHABLE_KEY;
@@ -33,6 +35,7 @@ export async function middleware(request:NextRequest){
   response.headers.set("Expires","0");
   response.headers.set("Vary","Cookie");
  }
+ response.headers.set("Strict-Transport-Security","max-age=63072000; includeSubDomains; preload");
  response.headers.set("X-Content-Type-Options","nosniff");
  response.headers.set("X-Frame-Options","SAMEORIGIN");
  response.headers.set("Referrer-Policy","strict-origin-when-cross-origin");
