@@ -105,13 +105,13 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
           {NAV.map((n) => (
             <Link key={n.label} href={n.href} className={`nav${n.on ? " on" : ""}`}>
               <svg viewBox="0 0 24 24"><path d={n.icon} /></svg>
-              {n.label}
+              {tx(n.key, n.label)}
             </Link>
           ))}
           <div className="sp" />
           <Link href="/" className="nav">
             <svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M14 8l5 4-5 4M19 12H9" /></svg>
-            Retour au site
+            {tx("ref_nav_back", "Retour au site")}
           </Link>
         </aside>
 
@@ -195,9 +195,9 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
             <h4>{data.name}</h4>
             <p>{handle}</p>
             <div className="ic">
-              <i title="Favoris"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 10c0 6-8 11-8 11z" /></svg></i>
-              <i title="Partager"><svg viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5" /></svg></i>
-              <i title="Alertes"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" /></svg></i>
+              <i title={tx("ref_icon_favorites", "Favoris")}><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 10c0 6-8 11-8 11z" /></svg></i>
+              <i title={tx("ref_icon_share", "Partager")}><svg viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5" /></svg></i>
+              <i title={tx("ref_icon_alerts", "Alertes")}><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" /></svg></i>
             </div>
           </div>
           <div className="feat"><small>{tx("ref_pack_label", "Pack du moment")}</small><b>{tx("ref_pack_title", "Nouveautés de la semaine")}</b></div>
