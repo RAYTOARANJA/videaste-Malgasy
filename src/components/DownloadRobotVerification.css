@@ -1,40 +1,28 @@
-/* Bot verification visual reset. Turnstile, token handling and verification flow are unchanged. */
-.dl-robot-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif;overflow:auto}
-.dl-robot-card{width:min(100%,480px);padding:24px 20px;text-align:center;border:1px solid #555;background:#0a0a0a;box-shadow:none;border-radius:0}
-.dl-robot-badge{display:inline-block;padding:6px 12px;margin-bottom:12px;border:1px solid #ffdb00;color:#ffdb00;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.dl-robot-card h1{font-size:clamp(21px,5vw,27px);line-height:1.2;margin:0 0 9px;color:#fff}
-.dl-robot-description,.dl-robot-hint{font-size:14px;line-height:1.5;color:#ddd}
-.dl-robot-scene{position:relative;display:grid;place-items:center;width:100%;height:260px;margin:15px 0 12px;border:1px solid #555;border-radius:0;overflow:hidden;cursor:pointer;background:#080808;perspective:800px}
-.dl-robot-scene:disabled{cursor:default}
-.dl-robot-aura{position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#ffdb0025,transparent 70%);filter:none;animation:dl-aura 3s ease-in-out infinite}
-.dl-robot{position:relative;width:112px;height:150px;border-radius:42% 42% 36% 36%;background:linear-gradient(125deg,#fff 0%,#ddd 55%,#888 100%);box-shadow:inset -10px -8px 14px #333,inset 8px 8px 12px #fff,0 12px 25px #000;transform-style:preserve-3d;animation:dl-float 2.8s ease-in-out infinite;transition:transform 1s,filter 1s}
-.dl-robot-visor{position:absolute;top:32px;left:16px;width:80px;height:39px;border-radius:50%;background:#080808;border:1px solid #555}
-.dl-robot-eye{position:absolute;top:13px;width:10px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;transition:all .5s}
-.dl-robot-eye.left{left:22px}.dl-robot-eye.right{right:22px}
-.dl-robot-body-core{position:absolute;left:47px;top:91px;width:18px;height:18px;border:3px solid #111;border-radius:3px;transform:rotate(45deg);background:#ffdb00;box-shadow:0 0 8px #ffdb00}
-.dl-robot-arm{position:absolute;top:71px;width:18px;height:66px;border-radius:20px;background:linear-gradient(90deg,#fff,#888);transform-origin:top center;transition:transform .7s}
-.dl-robot-arm.left{left:-11px;transform:rotate(15deg)}.dl-robot-arm.right{right:-11px;transform:rotate(-15deg)}
-.dl-robot-chest{position:absolute;top:96px;left:47px;color:#111;font-size:13px}
-.dl-robot-floor{position:absolute;bottom:23px;width:150px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 10px #fff;transform:rotateX(65deg)}
-.dl-robot-scene.scanning{background:#17120a;border-color:#ffdb00}
-.dl-robot-scene.scanning .dl-robot{animation:dl-scan-turn 3.8s ease-in-out forwards}
-.dl-robot-scene.scanning .dl-robot-eye{background:#ffdb00;box-shadow:0 0 10px #ffdb00}
-.dl-robot-scene.scanning .dl-robot-arm.left{transform:rotate(55deg)}.dl-robot-scene.scanning .dl-robot-arm.right{transform:rotate(-55deg)}
-.dl-robot-scene.scanning .dl-robot-floor{border-color:#ffdb00;box-shadow:0 0 12px #ffdb00}
-.dl-robot-scene.verified{background:#111;border-color:#ffdb00}
-.dl-robot-scene.verified .dl-robot{filter:drop-shadow(0 0 12px #ffdb00);animation:dl-float 2.8s ease-in-out infinite}
-.dl-robot-scene.verified .dl-robot-eye{background:#ffdb00;box-shadow:0 0 10px #ffdb00}
-.dl-robot-scene.verified .dl-robot-shield{opacity:1;transform:scale(1)}
-.dl-robot-shield{position:absolute;inset:26px 50px 20px;display:grid;place-items:center;clip-path:polygon(50% 0,94% 18%,88% 68%,50% 100%,12% 68%,6% 18%);background:#ffdb0020;color:#ffdb00;font-size:48px;opacity:0;transform:scale(.6);transition:all .65s;box-shadow:inset 0 0 25px #ffdb0044}
-.dl-robot-progress{height:9px;margin:12px 0 6px;border-radius:0;background:#333;overflow:hidden}
-.dl-robot-progress span{display:block;height:100%;background:#ffdb00;transition:width .12s}
-.dl-robot-percent{font-size:12px;color:#ffdb00;margin-bottom:9px}
-.dl-robot-turnstile{display:flex;justify-content:center;min-height:0;margin:10px auto}
-.dl-robot-error{margin-top:10px;color:#fff;font-size:13px}
-.dl-robot-check{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #ffdb00;background:#111;color:#ffdb00;font-size:23px;margin-top:6px}
-.dl-robot-footnote{margin-top:12px;color:#bbb;font-size:11px}
-@keyframes dl-float{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-10px) rotateY(5deg)}}
-@keyframes dl-aura{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.12);opacity:1}}
-@keyframes dl-scan-turn{0%{transform:rotateY(0) rotateX(0)}25%{transform:rotateY(-150deg) rotateX(8deg)}55%{transform:rotateY(-200deg) rotateX(4deg)}100%{transform:rotateY(0) rotateX(0)}}
-@media(prefers-reduced-motion:reduce){.dl-robot,.dl-robot-aura,.dl-robot-scene.scanning .dl-robot{animation:none}.dl-robot-scene.scanning .dl-robot{transform:rotateY(-150deg)}}
-@media(max-height:680px){.dl-robot-card{padding:16px}.dl-robot-scene{height:190px;margin:10px 0}.dl-robot{transform:scale(.82)}}
+/* Vérification robot 3D — scène fidèle à la référence WebGL : robot blanc, scan orange, bouclier vert. */
+.dl-robot-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;overflow:auto;color:#f7fbff;background:radial-gradient(ellipse at 50% 42%,rgba(12,56,83,.44),transparent 42%),radial-gradient(ellipse at 15% 85%,rgba(10,81,110,.22),transparent 35%),linear-gradient(145deg,#030812 0%,#071321 52%,#02060d 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.dl-robot-overlay:before,.dl-robot-overlay:after{content:"";position:fixed;pointer-events:none;border:1px solid rgba(61,211,255,.09);border-radius:50%;width:min(76vw,760px);aspect-ratio:1;animation:dl-robot-orbit 36s linear infinite}
+.dl-robot-overlay:before{top:-42%;right:-24%}
+.dl-robot-overlay:after{bottom:-48%;left:-26%;width:min(65vw,620px);animation-direction:reverse;border-color:rgba(70,255,176,.07)}
+.dl-robot-card{position:relative;z-index:1;width:min(100%,560px);padding:24px 22px 20px;text-align:center;border:1px solid rgba(128,205,236,.16);border-radius:28px;background:linear-gradient(155deg,rgba(10,24,39,.84),rgba(4,12,23,.74));box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.dl-robot-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;margin:0 0 13px;border:1px solid rgba(53,220,255,.28);border-radius:999px;background:rgba(28,177,218,.08);color:#75eaff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.dl-robot-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#45e4ff;box-shadow:0 0 12px #45e4ff}
+.dl-robot-card h1{margin:0 auto 9px;max-width:470px;color:#f5fbff;font-size:clamp(21px,4.4vw,29px);font-weight:750;letter-spacing:-.045em;line-height:1.18}
+.dl-robot-description{min-height:22px;margin:0 auto;color:#9eb7c9;font-size:13px;line-height:1.6}
+.dl-robot-canvas-wrap{position:relative;display:block;width:100%;height:clamp(260px,43vh,370px);margin:8px auto 2px;padding:0;overflow:hidden;border:0;border-radius:20px;background:radial-gradient(ellipse at 50% 68%,rgba(18,125,164,.13),transparent 53%);cursor:pointer;isolation:isolate}
+.dl-robot-canvas-wrap:disabled{cursor:default}
+.dl-robot-canvas{display:block;width:100%;height:100%;outline:none}
+.dl-robot-click-hint{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;color:#a5eaff;font-size:10px;font-weight:800;letter-spacing:.2em;text-shadow:0 0 16px rgba(31,208,255,.8);animation:dl-robot-hint 1.8s ease-in-out infinite;pointer-events:none}
+.dl-robot-canvas-wrap.scanning{background:radial-gradient(ellipse at 50% 65%,rgba(255,127,35,.16),transparent 58%)}
+.dl-robot-canvas-wrap.verified{background:radial-gradient(ellipse at 50% 65%,rgba(30,255,151,.17),transparent 60%)}
+.dl-robot-success-mark{position:absolute;top:15px;right:18px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(73,255,167,.6);border-radius:50%;background:rgba(8,58,39,.7);color:#68ffb0;font-size:24px;box-shadow:0 0 24px rgba(33,255,151,.3);pointer-events:none}
+.dl-robot-progress{height:7px;margin:8px 10px 0;overflow:hidden;border:1px solid rgba(130,194,219,.12);border-radius:999px;background:rgba(255,255,255,.07)}
+.dl-robot-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff7c2e,#ffd36b);box-shadow:0 0 18px rgba(255,143,54,.55);transition:width .12s linear}
+.dl-robot-percent{margin:7px 0 0;color:#ffc17b;font-size:11px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.dl-robot-turnstile{display:flex;justify-content:center;min-height:0;margin:10px auto 4px}
+.dl-robot-error{margin:10px 0 0;color:#ff9b9b;font-size:12px;line-height:1.5}
+.dl-robot-footnote{margin:12px 0 0;color:#648094;font-size:10px;letter-spacing:.08em}
+@keyframes dl-robot-orbit{to{transform:rotate(360deg)}}
+@keyframes dl-robot-hint{0%,100%{opacity:.55;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,-4px)}}
+@media(max-width:560px){.dl-robot-overlay{padding:12px}.dl-robot-card{padding:19px 12px 15px;border-radius:22px}.dl-robot-canvas-wrap{height:clamp(245px,40vh,320px);margin-top:6px}.dl-robot-description{font-size:12px}}
+@media(max-height:650px){.dl-robot-card{padding:14px 18px}.dl-robot-canvas-wrap{height:210px;margin:3px auto}.dl-robot-badge{margin-bottom:7px}.dl-robot-footnote{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){.dl-robot-overlay:before,.dl-robot-overlay:after,.dl-robot-click-hint{animation:none}}
