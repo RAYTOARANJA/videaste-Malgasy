@@ -34,9 +34,9 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   backgroundMediaUrl:c.background_video_url||c.background_image_url||c.hero_image_url||c.image_url||design.heroVideo||design.heroFallback||"",
   href:"/category/"+c.slug
  }));
- const selected=allProducts.find((p:any)=>p.id===design.featuredProductId)||allProducts[0];
+ const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
- const galleryItems=(products.length?products:allProducts).filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
+ const gallerySource=query?products:(products.length?products:allProducts);\n const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
  const subItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:string,i:number)=>({
   id:String(c.id||c.slug)+"-"+i,title:String(sub).replace(/<[^>]*>/g,"").trim(),
   mediaUrl:c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",
@@ -67,7 +67,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   },
   services:{
    title:"Explorez les catégories",
-   items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({title:c.title,text:c.description||"Découvrez les ressources de cette catégorie.",icon:"building",href:"/category/"+c.slug}))).map((x:any)=>({icon:x.icon||"building",title:x.title,text:x.text||"",href:x.href||undefined}))
+   items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({title:c.title,text:c.description||"Découvrez les ressources de cette catégorie.",icon:"building",href:"/category/"+c.slug}))).map((x:any)=>({icon:x.icon||"building",title:x.title,text:x.text||"",href:x.href||("/category/"+(categories.find((cat:any)=>cat.title===x.title)?.slug||""))||"/explore"}))
   },
   gallery:{title:design.galleryTitle||"Des ressources pour vos prochains projets.",speedSeconds:40,items:galleryItems},
   subcategories:{title:design.subcategoriesTitle||"Parcourez les sous-catégories",text:design.subcategoriesText||"Sélectionnez un cadre pour ouvrir sa collection.",exploreAll:{label:"Tout explorer",href:"/explore"},speedSeconds:45,items:subItems},
