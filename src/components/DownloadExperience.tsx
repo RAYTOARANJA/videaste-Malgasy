@@ -45,6 +45,8 @@ export default function DownloadExperience({
       root.style.backgroundSize = "cover";
       canvas.style.mixBlendMode = "screen";
       canvas.style.zIndex = "1";
+      const hit = root.querySelector<HTMLElement>(".dl-hit");
+      if (hit) hit.style.zIndex = "2";
 
       const url = safeHttpUrl(rawUrl);
       if (!url || type === "color") return;
