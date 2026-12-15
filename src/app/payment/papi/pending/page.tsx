@@ -22,7 +22,7 @@ export default async function Pending({searchParams}:{searchParams:Promise<{orde
     if(d&&d.reference===o.order_number&&d.notificationToken===o.provider_payment_id&&Number(d.amount)===Number(o.amount)&&d.currency==="MGA"&&d.paymentMethod===provider&&["SUCCESS","FAILED","PENDING"].includes(d.paymentStatus)){
      if(d.paymentStatus==="SUCCESS"){
       const done=await paid(o.id,d.notificationToken,"papi",d.papiPaymentReference);
-      if(done){downloadAccess=done.t;status="paid";try{await receiptOnce(done.o,p.name,done.t,"Papi.mg — "+label)}catch{/* Receipt retry remains handled by the payment webhook. */}}
+      if(done){const {error:transactionError}=await c.from("emp_orders").update({provider_transaction_id:String(d.papiPaymentReference)}).eq("id",o.id).eq("status","paid");if(transactionError)throw transactionError;downloadAccess=done.t;status="paid";try{await receiptOnce(done.o,p.name,done.t,"Papi.mg — "+label)}catch{/* Receipt retry remains handled by the payment webhook. */}}
      }else if(d.paymentStatus==="FAILED"){
       await c.from("emp_orders").update({status:"failed"}).eq("id",o.id).eq("status","pending");status="failed";
      }
