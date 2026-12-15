@@ -1,2 +1,0 @@
-alter table public.emp_design_assets
-  add column if not exists login_settings jsonb not null default '{"title":"Welcome back","description":"Connecte-toi à ton espace administrateur pour gérer Edit Market Pro.","visual_title":"Where ideas flow","visual_description":"Un espace premium pour découvrir, créer et partager des ressources créatives.","image_url":"","video_url":"","media_mode":"image","accent":"#27b9e8","background":"#07070b"}'::jsonb;
