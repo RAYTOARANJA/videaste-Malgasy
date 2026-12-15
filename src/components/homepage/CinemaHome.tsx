@@ -1,32 +1,344 @@
 "use client";
-import React from "react";
-import "./TravelHome.css";
-type Card={id:string;title:string;description:string;media_url:string;href:string;rating:string};
-type Item={title:string;subtitle:string};
-type Stat={value:string;label:string};
-type Settings=Record<string,any>;
-type Product={id:string;name:string;image_url?:string|null;preview_image_url?:string|null;preview_url?:string|null;description?:string|null;category_slug?:string|null};
-const d:any={
- eyebrow:"VOTRE ESPACE DE CRÉATION",hero_title:"Les ressources\nqui donnent vie\nà vos idées.",hero_description:"Découvrez des LUTs, templates, presets et effets vidéo sélectionnés pour accélérer vos créations.",hero_cta:"Explorer les ressources",hero_cta_href:"/explore",watch_label:"Découvrir la collection",watch_subtitle:"Des outils pour vos projets vidéo",
- nav_items:[{label:"Explorer",href:"/explore"},{label:"Produits",href:"/explore"},{label:"Catégories",href:"/explore"},{label:"Nouveautés",href:"/explore"},{label:"À propos",href:"/"}],
- search_title:"Que recherchez-vous ?",search_subtitle:"Trouvez les ressources parfaites pour votre prochain projet",tab_flights:"Ressources",tab_hotels:"Logiciels",tab_experiences:"Catégories",
- from_label:"Catégorie",from_value:"Toutes les catégories",to_label:"Logiciel",to_value:"Tous les logiciels",dates_label:"Format",dates_value:"Tous les formats",travelers_label:"Type de fichier",travelers_value:"Tous les formats",search_button:"Explorer",
- trust_items:[{title:"Paiement sécurisé",subtitle:"Transactions protégées"},{title:"Assistance",subtitle:"Nous sommes à votre écoute"},{title:"Accès rapide",subtitle:"Téléchargement après achat"},{title:"Ressources fiables",subtitle:"Fichiers vérifiés"}],
- destinations_title:"Collections populaires",destinations_link:"Tout explorer",
- cards:[{id:"c1",title:"LUTs & Color Grading",description:"Des couleurs maîtrisées pour vos vidéos",media_url:"",href:"/explore",rating:"4.9"},{id:"c2",title:"Templates vidéo",description:"Gagnez du temps au montage",media_url:"",href:"/explore",rating:"4.9"},{id:"c3",title:"Motion Design",description:"Donnez du mouvement à vos idées",media_url:"",href:"/explore",rating:"4.8"},{id:"c4",title:"Effets & transitions",description:"Des finitions professionnelles",media_url:"",href:"/explore",rating:"4.9"}],
- stats:[{value:"500+",label:"Ressources"},{value:"10K+",label:"Créateurs"},{value:"50+",label:"Outils créatifs"}],rating_value:"4.9",rating_label:"Note moyenne"
-};
-const video=(u:string)=>/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(u||"");
-function Icon({kind}:{kind:string}){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={kind==="shield"?"M12 2 20 5v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z":kind==="calendar"?"M3 5h18v16H3zM8 3v4M16 3v4":kind==="headset"?"M4 13v-2a8 8 0 0 1 16 0v2M3 13h4v7H3zM17 13h4v7h-4z":"M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>}
-export default function CinemaHome({settings,products,brandName}:{settings:Settings;products:Product[];brandName:string}){
- const s={...d,...settings},cards=(s.cards?.length?s.cards:d.cards) as Card[],trust=(s.trust_items?.length?s.trust_items:d.trust_items) as Item[],stats=(s.stats?.length?s.stats:d.stats) as Stat[];
- return <main className="travel-home"><section className="th-hero">
- {s.hero_background_video_url&&<video className="th-bg-video" src={s.hero_background_video_url} autoPlay muted loop playsInline/>}<div className="th-bg-fallback"/><div className="th-shade th-left"/><div className="th-shade th-bottom"/>
- <header className="th-header"><a className="th-brand" href="/"><svg viewBox="0 0 42 36"><path d="M1 33 15 6l7 13 5-8 14 22ZM13 33l7-13 4 8 4-4 5 9"/></svg>{brandName}</a><nav>{s.nav_items.slice(0,5).map((n:any,i:number)=><a key={i} href={n.href||"/explore"}>{n.label}</a>)}</nav><a className="th-header-btn" href="/explore">Explorer ↗</a></header>
- <div className="th-copy"><small className="th-eyebrow"><i/>{s.eyebrow}</small><h1>{String(s.hero_title).split("\n").map((x:string,i:number)=><React.Fragment key={i}>{i>0&&<br/>}{x}</React.Fragment>)}</h1><div className="th-line"/><p>{s.hero_description}</p><div className="th-actions"><a className="th-primary" href={s.hero_cta_href||"/explore"}>{s.hero_cta}　→</a><a className="th-watch" href="/explore"><i>▶</i><span><b>{s.watch_label}</b><small>{s.watch_subtitle}</small></span></a></div></div>
- <aside className="th-search"><b className="th-search-title">{s.search_title}</b><small>{s.search_subtitle}</small><div className="th-tabs"><a className="active" href="/explore">{s.tab_flights}</a><a href="/explore">{s.tab_hotels}</a><a href="/explore">{s.tab_experiences}</a></div><div className="th-fields">{[[s.from_label,s.from_value],[s.to_label,s.to_value],[s.dates_label,s.dates_value],[s.travelers_label,s.travelers_value]].map((f:any[],i:number)=><a href="/explore" key={i}><small>{f[0]}</small><b>{f[1]}</b></a>)}</div><a className="th-search-btn" href="/explore">{s.search_button}　→</a></aside>
- <div className="th-trust">{trust.slice(0,4).map((x:Item,i:number)=><div key={i}><Icon kind={["shield","headset","calendar","lock"][i]}/><span><b>{x.title}</b><small>{x.subtitle}</small></span></div>)}</div>
- <div className="th-popular"><div className="th-pop-head"><h2>{s.destinations_title}</h2><a href="/explore">{s.destinations_link} ↗</a></div><div className="th-window"><div className="th-track">{[...cards,...cards].map((c:Card,i:number)=><a className="th-card" href={c.href||"/explore"} key={c.id+"-"+i}><div className="th-media">{c.media_url?(video(c.media_url)?<video src={c.media_url} muted autoPlay loop playsInline/>:<img src={c.media_url} alt={c.title}/>):<span>✦</span>}</div><b>{c.title}</b><small>{c.description}</small><em>★ {c.rating||"4.9"}</em></a>)}</div></div></div>
- <div className="th-stats">{stats.slice(0,3).map((x:Stat,i:number)=><div key={i}><b>{x.value}</b><small>{x.label}</small></div>)}<div><b>{s.rating_value} <i>★★★★★</i></b><small>{s.rating_label}</small></div></div>
- </section><section className="th-products"><div><small>EDIT MARKET PRO</small><h2>Les ressources pour créer sans limites.</h2><p>Des outils créatifs prêts à donner vie à vos projets.</p></div><a href="/explore">Explorer les produits ↗</a><div className="th-product-grid">{products.slice(0,6).map(p=><a href={"/product/"+p.id} key={p.id}>{(p.preview_image_url||p.image_url)&&<img src={p.preview_image_url||p.image_url||""} alt={p.name}/>}<b>{p.name}</b></a>)}</div></section></main>
+
+import { useState, type CSSProperties, type ReactNode } from "react";
+import "./CinemaHome.css";
+import { HomeMediaSlot } from "./HomeMediaSlot";
+import {
+  ArrowRightIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  FeatureIcon,
+  GlobeIcon,
+  MenuIcon,
+  PlayIcon,
+  SearchIcon,
+  StarIcon,
+} from "./HomeIcons";
+import { resolveHomeContent, type HomeCard, type HomeSettingsInput } from "./homeTypes";
+
+/**
+ * Propriétés de CinemaHome — identiques à l'intégration actuelle (settings, products, brandName),
+ * plus quelques propriétés OPTIONNELLES pour l'intégrateur.
+ */
+export interface CinemaHomeProps {
+  /** Réglages de la page d'accueil (clés plates `home_*`, voir 04_HOME_INTEGRATION_GUIDE.txt). */
+  settings?: HomeSettingsInput;
+  /** Reçu pour compatibilité. Ce design (écran d'accueil) n'affiche pas les produits. */
+  products?: ReadonlyArray<unknown>;
+  /** Nom du site (utilisé si `home_brand_name` n'est pas renseigné dans les réglages). */
+  brandName?: string;
+  /** Optionnel : affichage des liens YouTube / Vimeo (renvoyer une <iframe>). */
+  renderEmbed?: (url: string, slotId: string) => ReactNode;
+  /** Optionnel : actions des boutons qui n'ont pas de lien (recherche, langue, vidéo). */
+  onSearchClick?: () => void;
+  onLanguageClick?: () => void;
+  onWatchClick?: () => void;
+}
+
+/** Fond de secours animé (affiché tant qu'aucun fond n'est collé dans l'administration). */
+function BackgroundFallback() {
+  return (
+    <div className="emh-bg__fallback" aria-hidden="true">
+      <span className="emh-bg__glow emh-bg__glow--a" />
+      <span className="emh-bg__glow emh-bg__glow--b" />
+      <span className="emh-bg__glow emh-bg__glow--c" />
+      <span className="emh-bg__grain" />
+    </div>
+  );
+}
+
+/** Carte du carrousel. `hidden` = copie dupliquée pour la boucle infinie. */
+function DestinationCard({
+  card,
+  index,
+  duplicate,
+  renderEmbed,
+}: {
+  card: HomeCard;
+  index: number;
+  duplicate: boolean;
+  renderEmbed?: CinemaHomeProps["renderEmbed"];
+}) {
+  const style = { "--emh-hue": 168 + index * 34 } as CSSProperties;
+  return (
+    <article
+      className="emh-card"
+      style={style}
+      data-home-card={card.id}
+      aria-hidden={duplicate ? true : undefined}
+    >
+      {/* Emplacement média propre à ce cadre : image / MP4 / WebM par URL */}
+      <HomeMediaSlot
+        slotId={card.id}
+        variant="card"
+        url={card.mediaUrl}
+        renderEmbed={renderEmbed}
+      >
+        <span className="emh-card__placeholder" />
+      </HomeMediaSlot>
+      <span className="emh-card__shade" aria-hidden="true" />
+      <div className="emh-card__body">
+        <div className="emh-card__texts">
+          <h3 className="emh-card__title" data-home-text={`${card.id}-title`}>
+            {card.title}
+          </h3>
+          <p className="emh-card__subtitle" data-home-text={`${card.id}-subtitle`}>
+            {card.subtitle}
+          </p>
+        </div>
+        <span className="emh-card__rating" data-home-text={`${card.id}-rating`}>
+          <StarIcon className="emh-card__star" />
+          {card.rating}
+        </span>
+      </div>
+    </article>
+  );
+}
+
+export default function CinemaHome({
+  settings,
+  brandName,
+  renderEmbed,
+  onSearchClick,
+  onLanguageClick,
+  onWatchClick,
+}: CinemaHomeProps) {
+  const content = resolveHomeContent(settings, brandName);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const titleLines = content.title.split(/\r?\n/).filter((line) => line.trim().length > 0);
+
+  const watchInner = (
+    <>
+      <span className="emh-watch__icon" aria-hidden="true">
+        <PlayIcon className="emh-watch__play" />
+      </span>
+      <span className="emh-watch__texts">
+        <span className="emh-watch__title" data-home-text="watch-title">
+          {content.watchTitle}
+        </span>
+        <span className="emh-watch__subtitle" data-home-text="watch-subtitle">
+          {content.watchSubtitle}
+        </span>
+      </span>
+    </>
+  );
+
+  return (
+    <section className="emh-home" data-home-root="cinema-home" aria-label={content.brandName}>
+      {/* ───────── 1. GRAND ARRIÈRE-PLAN (emplacement indépendant) ───────── */}
+      <div className="emh-bg" aria-hidden="true">
+        <HomeMediaSlot
+          slotId="background"
+          variant="background"
+          url={content.backgroundUrl}
+          renderEmbed={renderEmbed}
+        >
+          <BackgroundFallback />
+        </HomeMediaSlot>
+      </div>
+      <div className="emh-bg__shade" aria-hidden="true" />
+
+      {/* ───────── 2. EN-TÊTE ───────── */}
+      <header className="emh-header">
+        <a className="emh-brand" href="/" data-home-action="brand" aria-label={content.brandName}>
+          {/* Emplacement du logo : image par URL (masqué si vide) */}
+          {content.logoUrl ? (
+            <HomeMediaSlot slotId="logo" variant="logo" url={content.logoUrl} alt="" />
+          ) : null}
+          <span className="emh-brand__name" data-home-text="brand-name">
+            {content.brandName}
+          </span>
+        </a>
+
+        <nav className="emh-nav" aria-label="Navigation principale">
+          {content.nav.map((item) => (
+            <a
+              key={item.id}
+              className="emh-nav__link"
+              href={item.href}
+              data-home-action={item.id}
+              data-home-text={`${item.id}-label`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="emh-tools">
+          <button
+            type="button"
+            className="emh-iconbtn"
+            data-home-action="search"
+            aria-label={content.searchLabel}
+            onClick={onSearchClick}
+          >
+            <SearchIcon />
+          </button>
+          <button
+            type="button"
+            className="emh-lang"
+            data-home-action="language"
+            aria-label="Langue"
+            onClick={onLanguageClick}
+          >
+            <GlobeIcon className="emh-lang__globe" />
+            <span data-home-text="language-label">{content.languageLabel}</span>
+            <ChevronDownIcon className="emh-lang__chevron" />
+          </button>
+          <button
+            type="button"
+            className="emh-iconbtn emh-burger"
+            data-home-action="menu-toggle"
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="emh-mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+
+        <nav
+          id="emh-mobile-nav"
+          className={`emh-mobile-nav${menuOpen ? " is-open" : ""}`}
+          aria-label="Menu mobile"
+        >
+          {content.nav.map((item) => (
+            <a
+              key={item.id}
+              className="emh-mobile-nav__link"
+              href={item.href}
+              data-home-action={`${item.id}-mobile`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      {/* ───────── 3. CONTENU PRINCIPAL ───────── */}
+      <main className="emh-main">
+        {/* Hero */}
+        <div className="emh-hero">
+          <p className="emh-eyebrow emh-reveal" style={{ "--emh-d": 150 } as CSSProperties}>
+            <span className="emh-eyebrow__line" aria-hidden="true" />
+            <span data-home-text="eyebrow">{content.eyebrow}</span>
+          </p>
+
+          <h1 className="emh-title" data-home-text="title">
+            {titleLines.map((line, index) => (
+              <span
+                key={`${index}-${line}`}
+                className="emh-title__line emh-reveal"
+                style={{ "--emh-d": 260 + index * 130 } as CSSProperties}
+              >
+                {line}
+              </span>
+            ))}
+          </h1>
+
+          <span className="emh-rule emh-reveal" aria-hidden="true" style={{ "--emh-d": 700 } as CSSProperties} />
+
+          <div className="emh-actions emh-reveal" style={{ "--emh-d": 820 } as CSSProperties}>
+            <a className="emh-btn emh-btn--primary" href={content.exploreHref} data-home-action="explore">
+              <span data-home-text="explore-label">{content.exploreLabel}</span>
+              <ArrowRightIcon className="emh-btn__arrow" />
+            </a>
+
+            {content.watchHref ? (
+              <a
+                className="emh-watch"
+                href={content.watchHref}
+                data-home-action="secondary"
+                onClick={onWatchClick}
+              >
+                {watchInner}
+              </a>
+            ) : (
+              <button type="button" className="emh-watch" data-home-action="secondary" onClick={onWatchClick}>
+                {watchInner}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Rangée basse : carrousel à gauche + avantages à droite */}
+        <div className="emh-lower">
+          <section className="emh-popular emh-reveal" style={{ "--emh-d": 980 } as CSSProperties} aria-label={content.popularTitle}>
+            <div className="emh-popular__head">
+              <h2 className="emh-popular__title" data-home-text="popular-title">
+                {content.popularTitle}
+              </h2>
+              <a className="emh-popular__all" href={content.viewAllHref} data-home-action="view-all">
+                <span data-home-text="view-all-label">{content.viewAllLabel}</span>
+              </a>
+            </div>
+
+            {content.cards.length > 0 ? (
+              <div className="emh-marquee" data-home-marquee="cards">
+                <div className="emh-marquee__track">
+                  <div className="emh-marquee__group">
+                    {content.cards.map((card, index) => (
+                      <DestinationCard key={card.id} card={card} index={index} duplicate={false} renderEmbed={renderEmbed} />
+                    ))}
+                  </div>
+                  <div className="emh-marquee__group" aria-hidden="true">
+                    {content.cards.map((card, index) => (
+                      <DestinationCard
+                        key={`${card.id}-copy`}
+                        card={{ ...card, id: `${card.id}-copy` }}
+                        index={index}
+                        duplicate
+                        renderEmbed={renderEmbed}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </section>
+
+          <ul className="emh-features emh-reveal" style={{ "--emh-d": 1080 } as CSSProperties} aria-label="Nos avantages">
+            {content.features.map((feature) => (
+              <li key={feature.id} className="emh-feature" data-home-feature={feature.id}>
+                <FeatureIcon name={feature.icon} className="emh-feature__icon" />
+                <span className="emh-feature__label" data-home-text={`${feature.id}-label`}>
+                  {feature.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+
+      {/* ───────── 4. BARRE DE CHIFFRES ───────── */}
+      <footer className="emh-stats emh-reveal" style={{ "--emh-d": 1180 } as CSSProperties}>
+        <ul className="emh-stats__list">
+          {content.stats.map((stat, index) => (
+            <li
+              key={stat.id}
+              className={`emh-stat${index === content.stats.length - 1 ? " emh-stat--last" : ""}`}
+              data-home-stat={stat.id}
+            >
+              <span className="emh-stat__value" data-home-text={`${stat.id}-value`}>
+                {stat.value}
+              </span>
+              <span className="emh-stat__label" data-home-text={`${stat.id}-label`}>
+                {stat.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {content.starsCount > 0 ? (
+          <div className="emh-stars" role="img" aria-label={`${content.starsCount} étoiles sur 5`}>
+            {Array.from({ length: content.starsCount }).map((_, index) => (
+              <StarIcon key={index} className="emh-stars__star" />
+            ))}
+          </div>
+        ) : null}
+      </footer>
+    </section>
+  );
 }
