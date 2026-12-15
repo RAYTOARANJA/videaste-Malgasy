@@ -67,7 +67,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   },
   services:{
    title:"Explorez les catégories",
-   items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({title:c.title,text:c.description||"Découvrez les ressources de cette catégorie.",icon:"building",href:"/category/"+c.slug}))).map((x:any)=>({icon:x.icon||"building",title:x.title,text:x.text||"",href:x.href||("/category/"+(categories.find((cat:any)=>cat.title===x.title)?.slug||""))||"/explore"}))
+   items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({title:c.title,text:c.description||"Découvrez les ressources de cette catégorie.",icon:"building",href:"/category/"+c.slug}))).map((x:any)=>({icon:x.icon||"building",title:x.title,text:x.text||"",href:x.href||(categories.find((cat:any)=>cat.title===x.title)?"/category/"+categories.find((cat:any)=>cat.title===x.title).slug:"/explore")}))
   },
   gallery:{title:design.galleryTitle||"Des ressources pour vos prochains projets.",speedSeconds:40,items:galleryItems},
   subcategories:{title:design.subcategoriesTitle||"Parcourez les sous-catégories",text:design.subcategoriesText||"Sélectionnez un cadre pour ouvrir sa collection.",exploreAll:{label:"Tout explorer",href:"/explore"},speedSeconds:45,items:subItems},
