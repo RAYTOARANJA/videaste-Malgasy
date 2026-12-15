@@ -108,21 +108,7 @@ export default function CinemaHome({
 
   const titleLines = content.title.split(/\r?\n/).filter((line) => line.trim().length > 0);
 
-  const watchInner = (
-    <>
-      <span className="emh-watch__icon" aria-hidden="true">
-        <PlayIcon className="emh-watch__play" />
-      </span>
-      <span className="emh-watch__texts">
-        <span className="emh-watch__title" data-home-text="watch-title">
-          {content.watchTitle}
-        </span>
-        <span className="emh-watch__subtitle" data-home-text="watch-subtitle">
-          {content.watchSubtitle}
-        </span>
-      </span>
-    </>
-  );
+
 
   return (
     <section className="emh-home" data-home-root="cinema-home" aria-label={content.brandName}>
@@ -246,21 +232,6 @@ export default function CinemaHome({
               <span data-home-text="explore-label">{content.exploreLabel}</span>
               <ArrowRightIcon className="emh-btn__arrow" />
             </a>
-
-            {content.watchHref ? (
-              <a
-                className="emh-watch"
-                href={content.watchHref}
-                data-home-action="secondary"
-                onClick={onWatchClick}
-              >
-                {watchInner}
-              </a>
-            ) : (
-              <button type="button" className="emh-watch" data-home-action="secondary" onClick={onWatchClick}>
-                {watchInner}
-              </button>
-            )}
           </div>
         </div>
 
