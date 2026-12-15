@@ -171,7 +171,7 @@ export default function CinemaHome({
             className="emh-iconbtn"
             data-home-action="search"
             aria-label={content.searchLabel}
-            onClick={onSearchClick}
+            onClick={onSearchClick ?? (() => { window.location.href = "/explore"; })}
           >
             <SearchIcon />
           </button>
