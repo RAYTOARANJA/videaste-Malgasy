@@ -111,19 +111,18 @@ export default function DownloadExperience({
         });
     }
 
-    // Si WebGL n'est pas disponible, le lien de secours reste raccordé à la vérification.
-    const root = document.querySelector<HTMLElement>(".dl-root");
+    // Délégation au document : le lien de secours reste fonctionnel si WebGL échoue.
     const onFallbackClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element) || !target.closest(".dl-fallback")) return;
       event.preventDefault();
       if (!preview) window.dispatchEvent(new Event("download:verification-start"));
     };
-    root?.addEventListener("click", onFallbackClick, true);
+    document.addEventListener("click", onFallbackClick, true);
 
     return () => {
       cancelled = true;
-      root?.removeEventListener("click", onFallbackClick, true);
+      document.removeEventListener("click", onFallbackClick, true);
       backgroundElement?.remove();
     };
   }, [preview, previewBackgroundType, previewBackgroundUrl]);
