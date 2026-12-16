@@ -285,18 +285,18 @@ pt:{
 
 function translateDynamicText(input:string,locale:Locale):string{
  if(locale==="fr")return input;
- const labels:Record<Locale,{intl:string;local:string;card:string;money:string;choose:string}>={
- fr:{intl:"Clients internationaux",local:"Clients de Madagascar",card:"Payer par carte bancaire",money:"MVola, Orange Money et Airtel Money",choose:"Choisis ton service Mobile Money"},
- en:{intl:"International customers",local:"Customers in Madagascar",card:"Pay by bank card",money:"MVola, Orange Money and Airtel Money",choose:"Choose your Mobile Money provider"},
- mg:{intl:"Mpanjifa iraisam-pirenena",local:"Mpanjifa eto Madagasikara",card:"Mandoa amin'ny karatra banky",money:"MVola, Orange Money ary Airtel Money",choose:"Fidio ny Mobile Money-nao"},
- es:{intl:"Clientes internacionales",local:"Clientes de Madagascar",card:"Pagar con tarjeta bancaria",money:"MVola, Orange Money y Airtel Money",choose:"Elige tu proveedor de dinero móvil"},
- de:{intl:"Internationale Kunden",local:"Kunden in Madagaskar",card:"Mit Bankkarte bezahlen",money:"MVola, Orange Money und Airtel Money",choose:"Wähle deinen Mobile-Money-Anbieter"},
- pt:{intl:"Clientes internacionais",local:"Clientes de Madagáscar",card:"Pagar com cartão bancário",money:"MVola, Orange Money e Airtel Money",choose:"Escolha o seu serviço de dinheiro móvel"}
+ const labels:Record<Locale,{intl:string;local:string;card:string;money:string;choose:string;secure:string}>={
+ fr:{intl:"Clients internationaux",local:"Clients de Madagascar",card:"Payer par carte bancaire",money:"MVola, Orange Money et Airtel Money",choose:"Choisis ton service Mobile Money",secure:"Paiement 100 % sécurisé"},
+ en:{intl:"International customers",local:"Customers in Madagascar",card:"Pay by bank card",money:"MVola, Orange Money and Airtel Money",choose:"Choose your Mobile Money provider",secure:"100% secure payment"},
+ mg:{intl:"Mpanjifa iraisam-pirenena",local:"Mpanjifa eto Madagasikara",card:"Mandoa amin'ny karatra banky",money:"MVola, Orange Money ary Airtel Money",choose:"Fidio ny Mobile Money-nao",secure:"Fandoavana azo antoka 100%"},
+ es:{intl:"Clientes internacionales",local:"Clientes de Madagascar",card:"Pagar con tarjeta bancaria",money:"MVola, Orange Money y Airtel Money",choose:"Elige tu proveedor de dinero móvil",secure:"Pago 100 % seguro"},
+ de:{intl:"Internationale Kunden",local:"Kunden in Madagaskar",card:"Mit Bankkarte bezahlen",money:"MVola, Orange Money und Airtel Money",choose:"Wähle deinen Mobile-Money-Anbieter",secure:"100 % sichere Zahlung"},
+ pt:{intl:"Clientes internacionais",local:"Clientes de Madagáscar",card:"Pagar com cartão bancário",money:"MVola, Orange Money e Airtel Money",choose:"Escolha o seu serviço de dinheiro móvel",secure:"Pagamento 100% seguro"}
  };
  const l=labels[locale];
  return input
-  .replace(/^Clients de Madagascar · Paiement 100 % sécurisé$/, l.local+" · 100% secure payment")
-  .replace(/^Clients internationaux · (.+?) € · Payer par carte bancaire$/ · (.+?) € · Payer par carte bancaire$/,l.intl+" · $1 € · "+l.card)
+  .replace(/^Clients de Madagascar · Paiement 100 % sécurisé$/,l.local+" · "+l.secure)
+  .replace(/^Clients internationaux · (.+?) € · Payer par carte bancaire$/,l.intl+" · $1 € · "+l.card)
   .replace(/^Clients de Madagascar · (.+?) Ar · MVola, Orange Money et Airtel Money$/,l.local+" · $1 Ar · "+l.money)
   .replace(/^Choisis ton service Mobile Money · (.+?) Ar$/,l.choose+" · $1 Ar");
 }
