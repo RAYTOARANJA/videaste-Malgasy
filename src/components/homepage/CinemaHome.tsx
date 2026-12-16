@@ -244,7 +244,7 @@ export default function CinemaHome({
             <span data-home-text="eyebrow">{content.eyebrow}</span>
           </p>
 
-          <h1 className="emh-title" data-home-text="title">
+          <h1 className="emh-title" data-home-text="title" style={{ "--emh-title-size": Number(settings?.home_title_size) > 0 ? `${Number(settings?.home_title_size)}px` : undefined, "--emh-title-width": Number(settings?.home_title_width) > 0 ? `${Number(settings?.home_title_width)}px` : undefined } as CSSProperties}>
             {titleLines.map((line, index) => (
               <span
                 key={`${index}-${line}`}
