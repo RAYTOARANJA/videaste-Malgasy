@@ -32,7 +32,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const categoryItems=heroSlides.filter((slide:any)=>slide.visible!==false).map((slide:any)=>{
   const category=categories.find((c:any)=>c.slug===slide.category_slug);
   return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||"Catégorie",subtitle:category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
- });
+ }).filter((item:any)=>!query||String(item.title+" "+item.href).toLocaleLowerCase().includes(query));
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
  const gallerySource=query?products:(products.length?products:allProducts);
