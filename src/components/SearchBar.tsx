@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import "./SearchBar.css";
 
 export type SearchCategory = { value: string; label: string };
@@ -34,17 +34,19 @@ export default function SearchBar({
   className = "",
 }: SearchBarProps) {
   const hasCategories = categories.length > 0;
+  const [internalValue, setInternalValue] = useState("");
+  const currentValue = value ?? internalValue;
   const label = submitLabel || placeholder || "Rechercher";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    if (value !== undefined && !value.trim()) event.preventDefault();
+    if (!currentValue.trim()) event.preventDefault();
   }
 
   return (
     <form className={`emh-search ${className}`.trim()} action="/explore" method="get" role="search" onSubmit={handleSubmit}>
       {hasCategories ? (
         <div className="emh-search__select">
-          <select aria-label={categoryLabel} defaultValue="">
+          <select aria-label={categoryLabel} defaultValue="" onChange={(event) => { const selected = categories.find((category) => category.value === event.target.value); const next = selected?.label || ""; if (onQueryChange) onQueryChange(next); else setInternalValue(next); }}>
             <option value="">{categoryLabel}</option>
             {categories.map((category) => (
               <option key={category.value} value={category.value}>{category.label}</option>
@@ -63,8 +65,8 @@ export default function SearchBar({
         placeholder={placeholder}
         aria-label={placeholder}
         autoComplete="off"
-        value={value}
-        onChange={onQueryChange ? (event) => onQueryChange(event.target.value) : undefined}
+        value={currentValue}
+        onChange={(event) => { if (onQueryChange) onQueryChange(event.target.value); else setInternalValue(event.target.value); }}
       />
       <button type="submit" className="emh-search__submit" aria-label={label}>
         <Magnifier />
