@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CategoryData } from "@/lib/category-data";
 import { mediaFromUrl } from "@/lib/media";
 import "./CategoryPage.css";
+import SearchBar from "@/components/SearchBar";
 
 const PAGE_SIZE = 6;
 
@@ -118,14 +119,12 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
             <h1>{data.name}</h1>
           </div>
 
-          <div className="search">
-            <input
-              placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
-              value={term}
-              onChange={(e) => { setTerm(e.target.value); setPage(0); }}
-            />
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-          </div>
+          <SearchBar
+            placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
+            submitLabel={tx("ref_search_submit", "Rechercher")}
+            value={term}
+            onQueryChange={(value) => { setTerm(value); setPage(0); }}
+          />
 
           <h2 className="t">
             {activeSub ? activeSub.name : tx("ref_recent_title", "Produits récents")}
