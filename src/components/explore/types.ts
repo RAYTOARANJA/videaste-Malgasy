@@ -44,6 +44,7 @@ export type ExploreProduct = {
   title: string;
   description: string;
   details: string[];         // lignes d'infos produit
+  price?: string;            // prix réel du produit sélectionné, affiché dans le cadre vitré
   mediaUrl: string;          // image ou vidéo (lien)
   buttonLabel: string;       // ex. « Voir le produit »
   href: string;              // fiche produit
