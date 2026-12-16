@@ -3,7 +3,7 @@ import {admin,db,json} from "@/lib/server";
 import {z} from "zod";
 export const dynamic="force-dynamic";
 const settingsSchema=z.object({
- nav_explore:z.string().trim().max(10000),nav_products:z.string().trim().max(10000),
+ nav_explore:z.string().trim().max(10000),nav_products:z.string().trim().max(10000),nav_label_explore:z.string().trim().max(100).default("Découvrir"),nav_label_products:z.string().trim().max(100).default("Studio"),nav_label_categories:z.string().trim().max(100).default("Collections"),nav_label_new:z.string().trim().max(100).default("Nouveau"),
  search_placeholder:z.string().trim().max(10000),search_button:z.string().trim().max(10000),category_label:z.string().trim().max(10000),
  eyebrow:z.string().trim().max(10000),hero_title:z.string().trim().min(1).max(10000),hero_highlight:z.string().trim().max(10000),
  hero_description:z.string().trim().max(20000),hero_cta:z.string().trim().max(10000),
