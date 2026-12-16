@@ -38,6 +38,17 @@ export default function RichTextEditor({label,value,onChange,fonts=[],placeholde
  function applyStyle(style:Partial<CSSStyleDeclaration>){
   const el=editor.current;
   if(!el)return;
+  if(style.textAlign){
+   const wrapper=document.createElement("span");
+   wrapper.style.display="block";
+   wrapper.style.textAlign=String(style.textAlign);
+   wrapper.innerHTML=el.innerHTML;
+   el.replaceChildren(wrapper);
+   savedRange.current=null;
+   onChange(serialize(el));
+   el.focus();
+   return;
+  }
   el.focus();
   if(!restore())remember();
   const selection=window.getSelection();
@@ -79,21 +90,31 @@ export default function RichTextEditor({label,value,onChange,fonts=[],placeholde
  }
 
  return <div className="emp-rich-editor">
-  <div className="emp-rich-toolbar" onMouseDown={remember}>
-   <button type="button" title="Gras" onClick={()=>command("bold")}><b>G</b></button>
-   <button type="button" title="Italique" onClick={()=>command("italic")}><i>I</i></button>
-   <button type="button" title="Souligné" onClick={()=>command("underline")}><u>U</u></button>
-   <label className="emp-rich-color" title="Couleur du texte">A<input aria-label="Couleur du texte sélectionné" type="color" defaultValue="#ffffff" onMouseDown={remember} onChange={e=>applyStyle({color:e.target.value})}/></label>
-   <select aria-label="Police du texte sélectionné" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value)applyStyle({fontFamily:e.target.value});e.target.value="";}}>
-    <option value="">Police</option>{fonts.map((font,i)=><option key={font.id||font.family+i} value={font.family}>{font.name||font.family}</option>)}
-   </select>
-   <select aria-label="Taille du texte sélectionné" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value)applyStyle({fontSize:e.target.value});e.target.value="";}}>
-    <option value="">Taille</option>{["12px","14px","16px","18px","20px","24px","28px","32px","40px","48px"].map(size=><option key={size} value={size}>{size}</option>)}
-   </select>
-   <select aria-label="Espacement des lettres" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value!=="")applyStyle({letterSpacing:e.target.value});e.target.value="";}}><option value="">Espacement</option>{["0px","0.5px","1px","1.5px","2px","3px"].map(size=><option key={size} value={size}>{size}</option>)}</select>
-   <button type="button" title="Retirer la mise en forme" onClick={()=>command("removeFormat")}>↺</button>
+  <div className="emp-rich-layout">
+   <div ref={editor} className="emp-rich-content" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true" data-placeholder={placeholder} style={{minHeight}} onInput={changed} onKeyUp={remember} onMouseUp={remember} onPaste={paste} onBlur={changed}/>
+   <aside className="emp-rich-toolbar" aria-label="Réglages du texte" onMouseDown={remember}>
+    <span className="emp-rich-toolbar-title">Mise en forme</span>
+    <div className="emp-rich-tool-row">
+     <button type="button" title="Gras" aria-label="Gras" onClick={()=>command("bold")}><b>G</b></button>
+     <button type="button" title="Italique" aria-label="Italique" onClick={()=>command("italic")}><i>I</i></button>
+     <button type="button" title="Souligné" aria-label="Souligné" onClick={()=>command("underline")}><u>U</u></button>
+    </div>
+    <label className="emp-rich-tool-label">Police<select aria-label="Police du texte sélectionné" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value)applyStyle({fontFamily:e.target.value});e.target.value="";}}>
+     <option value="">Choisir</option>{fonts.map((font,i)=><option key={font.id||font.family+i} value={font.family}>{font.name||font.family}</option>)}
+    </select></label>
+    <label className="emp-rich-tool-label">Taille<select aria-label="Taille du texte sélectionné" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value)applyStyle({fontSize:e.target.value});e.target.value="";}}>
+     <option value="">Choisir</option>{["12px","14px","16px","18px","20px","24px","28px","32px","40px","48px"].map(size=><option key={size} value={size}>{size}</option>)}
+    </select></label>
+    <label className="emp-rich-tool-label">Position<select aria-label="Position du texte" defaultValue="left" onChange={e=>applyStyle({textAlign:e.target.value as CSSStyleDeclaration["textAlign"]})}>
+     <option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option><option value="justify">Justifié</option>
+    </select></label>
+    <label className="emp-rich-tool-label">Couleur<label className="emp-rich-color"><span>Aa</span><input aria-label="Couleur du texte sélectionné" type="color" defaultValue="#ffffff" onMouseDown={remember} onChange={e=>applyStyle({color:e.target.value})}/></label></label>
+    <label className="emp-rich-tool-label">Espacement<select aria-label="Espacement des lettres" defaultValue="" onMouseDown={remember} onChange={e=>{if(e.target.value!=="")applyStyle({letterSpacing:e.target.value});e.target.value="";}}>
+     <option value="">Choisir</option>{["0px","0.5px","1px","1.5px","2px","3px"].map(size=><option key={size} value={size}>{size}</option>)}
+    </select></label>
+    <button type="button" className="emp-rich-reset" title="Retirer la mise en forme" onClick={()=>command("removeFormat")}>↺ Réinitialiser</button>
+   </aside>
   </div>
-  <div ref={editor} className="emp-rich-content" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true" data-placeholder={placeholder} style={{minHeight}} onInput={changed} onKeyUp={remember} onMouseUp={remember} onPaste={paste} onBlur={changed}/>
-  {label&&<small className="emp-rich-help">Sélectionne un mot ou une phrase avant d’appliquer une mise en forme.</small>}
+  {label&&<small className="emp-rich-help">Sélectionne un mot ou une phrase pour modifier sa police, sa taille ou sa couleur. La position s’applique au texte du champ.</small>}
  </div>;
 }
