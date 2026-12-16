@@ -74,20 +74,11 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
       <section className="xp-panel xp-services" data-section="services">
         <h2 className="xp-h2 xp-services__title">{c.services.title}</h2>
         <div className="xp-services__grid">
-          {c.services.items.map((s, i) => {
-            const inner = (
-              <>
-                <span className="xp-services__icon"><Icon name={s.icon} size={26} /></span>
-                <b>{s.title}</b>
-                <span className="xp-muted">{s.text}</span>
-              </>
-            );
-            return s.href ? (
-              <Link href={s.href} className="xp-service" key={i}>{inner}</Link>
-            ) : (
-              <div className="xp-service" key={i}>{inner}</div>
-            );
-          })}
+          {c.services.items.map((s, i) => (
+            <div className="xp-service" key={s.id || i}>
+              <Media url={s.videoUrl || s.imageUrl} alt="" className="xp-service__media" />
+            </div>
+          ))}
         </div>
       </section>
 
