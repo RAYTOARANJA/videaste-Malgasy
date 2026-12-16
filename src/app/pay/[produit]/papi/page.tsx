@@ -87,8 +87,9 @@ const pageStyles = String.raw`
 
 export default async function PapiPay({params,searchParams}:{params:Promise<{produit:string}>;searchParams:Promise<{provider?:string}>}){
  const {produit}=await params,{provider=""}=await searchParams;
- const {data:p}=await db().from("emp_products").select("id,name,price_ariary,image_url,preview_image_url").eq("id",produit).eq("published",true).maybeSingle();
+ const {data:p}=await db().from("emp_products").select("id,name,price_ariary,image_url,preview_image_url,is_free").eq("id",produit).eq("published",true).maybeSingle();
  if(!p)notFound();
+ if(p.is_free===true)redirect("/product/"+p.id);
  const price=new Intl.NumberFormat("fr-FR").format(p.price_ariary);
  const {data:designRow}=await db().from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();
  const paymentDesign=designRow?.settings?.payment||{};
