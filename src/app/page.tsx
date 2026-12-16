@@ -1,5 +1,5 @@
 import { db } from "@/lib/server";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import CinemaHome from "@/components/homepage/CinemaHome";
 import LegalLinks from "@/components/LegalLinks";
 
@@ -10,6 +10,10 @@ type Obj = Record<string, any>;
 export default async function Home() {
   const h = await headers();
   const country = (h.get("x-vercel-ip-country") || h.get("cf-ipcountry") || "").toUpperCase();
+  const cookieStore = await cookies();
+  const savedLocale = cookieStore.get("emp_locale")?.value;
+  const countryLocales: Record<string,string> = { MG:"mg", FR:"fr", BE:"fr", CH:"fr", CA:"fr", ES:"es", MX:"es", AR:"es", DE:"de", AT:"de", PT:"pt", BR:"pt", AO:"pt", MZ:"pt", GB:"en", US:"en", AU:"en", NZ:"en", PH:"en", IN:"en", SG:"en", ZA:"en" };
+  const initialLocale = ["fr","en","mg","es","de","pt"].includes(savedLocale || "") ? savedLocale! : (countryLocales[country] || "en");
   const defaultBrand = country === "MG" ? "Vidéaste Malgache" : "Edit Market Pro";
   const client = db();
   const [{ data: row }, { data: products }] = await Promise.all([
@@ -27,7 +31,8 @@ export default async function Home() {
     home_brand_name: legacy.brand_name || defaultBrand,
     home_logo_url: legacy.logo_url || "",
     home_bg_url: legacy.background_url || legacy.hero_background_video_url || root.hero_background_video_url || "",
-    home_language_label: legacy.language_label || "FR",
+    home_language_label: legacy.language_label || initialLocale.toUpperCase(),
+    home_locale: initialLocale,
     home_search_label: legacy.search_label || "Rechercher",
     home_eyebrow: legacy.eyebrow,
     home_title: legacy.hero_title,
