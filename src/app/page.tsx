@@ -83,7 +83,7 @@ export default async function Home() {
   const selectedProductIds: string[] = Array.isArray(legacy.featured_product_ids) ? legacy.featured_product_ids : [];
   const availableProducts = (products || []).filter((p: Obj) => Boolean(p.image_url || p.preview_image_url || p.preview_url));
   const visibleProducts = Array.isArray(legacy.featured_product_ids)
-    ? selectedProductIds.map((id) => availableProducts.find((p: Obj) => p.id === id)).filter((p): p is Obj => Boolean(p))
+    ? selectedProductIds.map((id) => availableProducts.find((p: Obj) => p.id === id)).filter((p) => p !== undefined)
     : availableProducts.slice(0, 6);
   return (
     <>
@@ -94,7 +94,7 @@ export default async function Home() {
             <div><span>{legacy.products_eyebrow || "EDIT MARKET PRO"}</span><h2>{legacy.products_title || "Les ressources pour créer sans limites."}</h2><p>{legacy.products_description || "Des outils créatifs prêts à donner vie à vos projets."}</p></div>
           </div>
           <div className="emh-products__grid">
-            {visibleProducts.map((p: Obj) => (
+            {visibleProducts.map((p) => (
               <article className="emh-product-card" key={p.id}>
                 <HomepageProductMedia
                   name={p.name}
