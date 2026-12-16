@@ -9,6 +9,11 @@ export type CategoryProduct = {
   subId: string;
   author: string;
   price: string;
+  isFree: boolean;
+  freeLabel: string;
+  freeColor: string;
+  freeFont: string;
+  freeSize: number;
   duration: string;
   thumbUrl: string | null;
   href: string;
@@ -45,6 +50,7 @@ function formatDuration(value: unknown): string {
 }
 
 function formatPrice(product: any, isMadagascar: boolean): string {
+  if(product.is_free===true)return String(product.free_label||"GRATUIT");
   const ariary = Number(product.price_ariary ?? 0);
   const euroCents = Number(product.price_eur_cents ?? 0);
   if (ariary <= 0 && euroCents <= 0) return "Gratuit";
@@ -85,8 +91,9 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
       && Boolean(p.preview_url || p.preview_image_url || p.image_url))
     .map((p: any) => {
       const price = formatPrice(p, isMadagascar);
+      const isFree=p.is_free===true;
       const rawType = p.type ?? p.product_type ?? p.asset_type ?? "";
-      const type = plain(rawType) || (price === "Gratuit" ? "Gratuit" : "");
+      const type = plain(rawType) || (isFree ? "Gratuit" : "");
       return {
         id: String(p.id),
         name: plain(p.name) || "Produit",
@@ -94,6 +101,11 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
         subId: plain(p.subcategory),
         author: plain(p.author) || "Edit Market Pro",
         price,
+        isFree,
+        freeLabel:String(p.free_label||"GRATUIT"),
+        freeColor:String(p.free_label_color||"#ffdb00"),
+        freeFont:String(p.free_label_font_family||"Arial, sans-serif"),
+        freeSize:Number(p.free_label_font_size)||13,
         duration: formatDuration(p.duration_seconds ?? p.duration),
         thumbUrl: p.preview_image_url || p.image_url || null,
         href: "/product/" + encodeURIComponent(String(p.id)),
