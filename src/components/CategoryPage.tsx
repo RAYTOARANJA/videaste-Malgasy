@@ -116,15 +116,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
         </aside>
 
         <section className="main">
-          <div className="search">
-            <input
-              placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
-              value={term}
-              onChange={(e) => { setTerm(e.target.value); setPage(0); }}
-            />
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-          </div>
-
           <div className="hero">
             <div className="stars" />
             {media.type === "image" && <img className="bg" src={media.src} alt="" />}
@@ -134,6 +125,15 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
             <button className="btn" onClick={() => gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
               {tx("ref_discover_button", "Découvrir")}
             </button>
+          </div>
+
+          <div className="search">
+            <input
+              placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
+              value={term}
+              onChange={(e) => { setTerm(e.target.value); setPage(0); }}
+            />
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           </div>
 
           <h2 className="t">
