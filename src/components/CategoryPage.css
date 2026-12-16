@@ -7,6 +7,8 @@
 .cat-page .side{padding:24px 14px;display:flex;flex-direction:column;background:#fff}
 .cat-page .logo{font-weight:700;font-size:15px;text-align:center;line-height:1;margin-bottom:26px}
 .cat-page .logo i{display:block;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid #111;margin:0 auto 4px}
+.cat-page .logo-image{display:block;max-width:100%;width:auto;height:auto;max-height:54px;object-fit:contain;margin:0 auto 5px}
+.cat-page .logo span{display:block;overflow-wrap:anywhere}
 .cat-page .nav{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:9px;font-size:11.5px;font-weight:500;color:#111;cursor:pointer;margin-bottom:12px;transition:background .25s,color .25s}
 .cat-page .nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cat-page .nav.on{background:#1b1b2b;color:#fff}
