@@ -1,20 +1,11 @@
 "use client";
-import HomepageArtlistSections from "@/components/HomepageArtlistSections";
-import RichText from "@/components/RichText";
 
-export function AdminMediaPreview({url,title="Aperçu du média"}:{url:string;title?:string}){
- if(!url)return null;
- if(/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(url))return <video src={url} controls muted playsInline style={{width:"100%",maxHeight:300,objectFit:"contain"}}/>;
- const vimeo=/vimeo\.com\//i.test(url),youtube=/(youtube\.com|youtu\.be)\//i.test(url);
- if(vimeo||youtube){const id=vimeo?url.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1]:url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]+)/)?.[1];const src=vimeo?"https://player.vimeo.com/video/"+id:"https://www.youtube-nocookie.com/embed/"+id;return id?<iframe title={title} src={src} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen style={{width:"100%",aspectRatio:"16/9",border:0}}/>:<p>URL vidéo non reconnue.</p>}
- return <img src={url} alt={title} style={{width:"100%",maxHeight:300,objectFit:"contain"}}/>;
+// Les aperçus visuels ont été retirés de l’administration.
+// Les réglages et les médias configurables restent disponibles.
+export function AdminMediaPreview(_props: {url:string;title?:string}) {
+  return null;
 }
 
-export default function AdminDesignPreview({mode,settings={},categories=[],featuredCards=[],products=[],fonts=[],logoUrl=""}:any){
- return <aside className="admin-live-preview"><div className="admin-live-preview-head"><b>APERÇU EN DIRECT — {mode==="homepage"?"Page d’accueil":mode==="explorer"?"Explorer":mode==="login"?"Connexion":"Typographies"}</b><span>En direct</span></div>
- {mode==="homepage"&&<div className="adp-home"><header><b>{logoUrl?<img src={logoUrl} alt="Logo"/>:"E"} Edit Market Pro</b><span>{settings.nav_explore||"Explorer"}　{settings.nav_products||"Produits"}</span></header><section className="adp-hero">{settings.hero_background_video_url&&<video src={settings.hero_background_video_url} muted autoPlay loop playsInline/>}<small><RichText value={settings.eyebrow}/></small><h1><RichText value={settings.hero_title}/> <em><RichText value={settings.hero_highlight}/></em></h1><p><RichText value={settings.hero_description}/></p><b><RichText value={settings.hero_cta}/></b></section><HomepageArtlistSections settings={settings}/><section className="adp-product-preview"><h2><RichText value={settings.section_title}/></h2><p><RichText value={settings.section_description}/></p><div className="adp-product-grid">{products.filter((product:any)=>settings.featured_product_ids?.includes(product.id)).slice(0,6).map((product:any)=><article key={product.id}>{product.image_url&&<img src={product.image_url} alt={product.name}/>}<b><RichText value={product.name}/></b></article>)}</div></section><footer><RichText value={settings.footer_note}/></footer></div>}
- {mode==="explorer"&&<div className="adp-explorer"><h2>Explorer les ressources créatives</h2><div className="adp-category-grid">{categories.filter((c:any)=>c.visible!==false).map((c:any)=><article key={c.id}>{c.image_url&&<img src={c.image_url} alt={c.title}/>}<h3><RichText value={c.title}/></h3><p><RichText value={c.description}/></p><small>{(c.subcategories||[]).map((sub:string,i:number)=><span key={i}>{i>0?" · ":null}<RichText value={sub}/></span>)}</small>{c.background_video_url&&<div className="adp-category-video"><small>Vidéo de fond de la catégorie</small><AdminMediaPreview url={c.background_video_url} title={c.title}/></div>}</article>)}</div>{featuredCards.filter((c:any)=>c.visible).map((c:any)=><article key={c.id}><b><RichText value={c.title}/></b><p><RichText value={c.subtitle}/></p></article>)}</div>}
- {mode==="fonts"&&<div className="adp-fonts">{logoUrl&&<img src={logoUrl} alt="Logo"/>}<h3>Edit Market Pro — Aa Bb Cc 123</h3>{fonts.map((font:any)=><article key={font.id}><b>{font.name}</b><p style={{fontFamily:font.family}}>The quick brown fox — Aa Bb Cc 123</p></article>)}</div>}
- {mode==="login"&&<div className="adp-login" style={{background:settings.background||"#07070b"}}><div className="adp-login-visual">{settings.media_mode==="video"?<AdminMediaPreview url={settings.video_url||""} title="Vidéo de connexion"/>:<AdminMediaPreview url={settings.image_url||""} title="Image de connexion"/>}<div><h2><RichText value={settings.visual_title}/></h2><p><RichText value={settings.visual_description}/></p></div></div><div className="adp-login-form"><h2><RichText value={settings.title}/></h2><p><RichText value={settings.description}/></p><div>Adresse e-mail</div><div>Mot de passe</div><button type="button" style={{background:settings.accent}}>Se connecter</button></div></div>}
- <p className="admin-preview-hint">Aperçu mis à jour automatiquement pendant tes modifications. Enregistre pour publier les changements.</p></aside>;
+export default function AdminDesignPreview(_props: any) {
+  return null;
 }
