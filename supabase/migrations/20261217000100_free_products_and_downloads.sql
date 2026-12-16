@@ -9,19 +9,19 @@ alter table public.emp_products
 alter table public.emp_products
   drop constraint if exists emp_products_price_ariary_check,
   drop constraint if exists emp_products_price_eur_cents_check;
-do $ begin
+DO $ BEGIN
   alter table public.emp_products add constraint emp_products_price_ariary_free_check
     check ((is_free = true and price_ariary = 0) or (is_free = false and price_ariary > 0));
-exception when duplicate_object then null; end $;
-do $ begin
+exception when duplicate_object then null; END $;
+DO $ BEGIN
   alter table public.emp_products add constraint emp_products_price_eur_free_check
     check ((is_free = true and price_eur_cents = 0) or (is_free = false and price_eur_cents > 0));
-exception when duplicate_object then null; end $;
+exception when duplicate_object then null; END $;
 
-do $ begin
+DO $ BEGIN
   alter table public.emp_products add constraint emp_products_free_label_size_check
     check (free_label_font_size between 8 and 48);
-exception when duplicate_object then null; end $$;
+exception when duplicate_object then null; END $;
 
 create table if not exists public.emp_free_download_tokens (
   id uuid primary key default gen_random_uuid(),
