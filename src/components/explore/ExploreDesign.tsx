@@ -101,7 +101,7 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
             <h2 className="xp-h2">{c.subcategories.title}</h2>
             {c.subcategories.text && <p className="xp-muted">{c.subcategories.text}</p>}
           </div>
-          <Pill href={c.subcategories.exploreAll.href} label={c.subcategories.exploreAll.label} />
+
         </div>
         <Marquee direction="right" seconds={c.subcategories.speedSeconds} label={c.subcategories.title}>
           {c.subcategories.items.map((s) => (
