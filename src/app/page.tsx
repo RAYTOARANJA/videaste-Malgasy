@@ -48,7 +48,7 @@ export default async function Home() {
 
   for (let i = 1; i <= 5; i++) {
     const item = nav[i - 1];
-    home[`home_nav_${i}_label`] = item?.label || ["Explorer", "Produits", "Catégories", "Nouveautés", "À propos"][i - 1];
+    home[`home_nav_${i}_label`] = i === 1 ? root.nav_label_explore || "Découvrir" : i === 2 ? root.nav_label_products || "Studio" : i === 3 ? root.nav_label_categories || "Collections" : i === 4 ? root.nav_label_new || "Nouveau" : item?.label || "À propos";
     home[`home_nav_${i}_href`] = i === 5 ? "/about" : item?.href || "/explore";
   }
   const cardDefaults = [
