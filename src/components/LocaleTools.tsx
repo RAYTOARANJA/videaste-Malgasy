@@ -303,6 +303,16 @@ pt:{
 }
 };
 
+
+const LEGAL_INLINE_EXTRA:Record<Locale,Record<string,string>>={
+fr:{},
+en:{"Le vendeur est":"The seller is",", entrepreneur individuel exerçant sous le nom commercial":"a sole proprietor operating under the trade name",", entrepreneur individuel exerçant sous le nom commercial ":"a sole proprietor operating under the trade name ",". Nous pourrons demander des informations raisonnables pour vérifier votre identité. Vous pouvez également saisir l'autorité compétente en matière de protection des données personnelles, lorsque cela est applicable.":". We may request reasonable information to verify your identity. Where applicable, you may also contact the competent personal data protection authority."},
+mg:{"Le vendeur est":"Ny mpivarotra dia",", entrepreneur individuel exerçant sous le nom commercial":"mpandraharaha tsirairay miasa amin'ny anarana ara-barotra",", entrepreneur individuel exerçant sous le nom commercial ":"mpandraharaha tsirairay miasa amin'ny anarana ara-barotra ",". Nous pourrons demander des informations raisonnables pour vérifier votre identité. Vous pouvez également saisir l'autorité compétente en matière de protection des données personnelles, lorsque cela est applicable.":". Mety hangataka fampahalalana ara-drariny izahay hanamarinana ny maha-ianao anao. Rehefa azo ampiharina dia azonao atao koa ny manatona ny manampahefana miandraikitra ny fiarovana ny angona manokana."},
+es:{"Le vendeur est":"El vendedor es",", entrepreneur individuel exerçant sous le nom commercial":"empresario individual que opera con el nombre comercial",", entrepreneur individuel exerçant sous le nom commercial ":"empresario individual que opera con el nombre comercial ",". Nous pourrons demander des informations raisonnables pour vérifier votre identité. Vous pouvez également saisir l'autorité compétente en matière de protection des données personnelles, lorsque cela est applicable.":". Podemos solicitar información razonable para verificar tu identidad. Cuando corresponda, también puedes dirigirte a la autoridad competente en materia de protección de datos personales."},
+de:{"Le vendeur est":"Der Verkäufer ist",", entrepreneur individuel exerçant sous le nom commercial":"Einzelunternehmer, der unter dem Handelsnamen",", entrepreneur individuel exerçant sous le nom commercial ":"Einzelunternehmer, der unter dem Handelsnamen ",". Nous pourrons demander des informations raisonnables pour vérifier votre identité. Vous pouvez également saisir l'autorité compétente en matière de protection des données personnelles, lorsque cela est applicable.":". Wir können angemessene Angaben zur Überprüfung Ihrer Identität verlangen. Soweit anwendbar, können Sie sich auch an die zuständige Datenschutzbehörde wenden."},
+pt:{"Le vendeur est":"O vendedor é",", entrepreneur individuel exerçant sous le nom commercial":"empresário em nome individual que exerce atividade sob o nome comercial",", entrepreneur individuel exerçant sous le nom commercial ":"empresário em nome individual que exerce atividade sob o nome comercial ",". Nous pourrons demander des informations raisonnables pour verificar sua identidade.":". Poderemos solicitar informações razoáveis para verificar a sua identidade."}
+};
+
 function translateDynamicText(input:string,locale:Locale):string{
  if(locale==="fr")return input;
  const labels:Record<Locale,{intl:string;local:string;card:string;money:string;choose:string;secure:string}>={
@@ -322,7 +332,7 @@ function translateDynamicText(input:string,locale:Locale):string{
 }
 
 function translate(locale:Locale){
- const dictionary={...(SITE_TRANSLATIONS[locale]||{}),...(LONG_PUBLIC_TEXT[locale]||{}),...(CHECKOUT_TEXT[locale]||{}),...(PUBLIC_UI_EXTRA[locale]||{}),...(LEGAL_FRAGMENT_PATCH[locale]||{}),...(EXPLORE_DEFAULTS[locale]||{}),...(DOWNLOAD_SECURITY_TEXT[locale]||{}),...(ENGLISH_UI[locale]||{}),...(ENGLISH_WORDS[locale]||{}),...(FRENCH_DOWNLOAD[locale]||{}),...(FRENCH_UI[locale]||{}),...(WORDS[locale]||{})};
+ const dictionary={...(SITE_TRANSLATIONS[locale]||{}),...(LONG_PUBLIC_TEXT[locale]||{}),...(CHECKOUT_TEXT[locale]||{}),...(PUBLIC_UI_EXTRA[locale]||{}),...(LEGAL_FRAGMENT_PATCH[locale]||{}),...(EXPLORE_DEFAULTS[locale]||{}),...(DOWNLOAD_SECURITY_TEXT[locale]||{}),...(LEGAL_INLINE_EXTRA[locale]||{}),...(ENGLISH_UI[locale]||{}),...(ENGLISH_WORDS[locale]||{}),...(FRENCH_DOWNLOAD[locale]||{}),...(FRENCH_UI[locale]||{}),...(WORDS[locale]||{})};
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node:Node|null;
  while((node=walker.nextNode())){const parent=node.parentElement;if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(parent.tagName)||parent.closest("[data-no-translate]"))continue;const raw=node.nodeValue||"",trimmed=raw.trim(),value=dictionary[trimmed]||translateDynamicText(trimmed,locale);if(value!==trimmed)node.nodeValue=raw.replace(trimmed,value);}
