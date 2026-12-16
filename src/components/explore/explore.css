@@ -116,14 +116,7 @@
 .xp-hero__intro p { font-size: 11px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); margin: 0; }
 .xp-hero__since { position: absolute; left: 0; bottom: -30px; font-size: 9px; letter-spacing: 0.25em; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; gap: 10px; }
 .xp-hero__since::after { content: ""; width: 70px; height: 1px; background: rgba(255, 255, 255, 0.35); }
-/* barre de recherche */
-.xp-search { position: absolute; z-index: 6; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(480px, calc(100% - 60px)); display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 20px; border-radius: 999px; background: rgba(23, 23, 23, 0.55); border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3); color: rgba(255, 255, 255, 0.7); transition: border-color 0.25s, background 0.25s; }
-.xp-search:focus-within { border-color: var(--xp-accent); background: rgba(23, 23, 23, 0.75); }
-.xp-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; font-size: 14px; padding: 10px 0; }
-.xp-search input::placeholder { color: rgba(255, 255, 255, 0.6); }
-.xp-search input::-webkit-search-cancel-button { display: none; }
-.xp-search button { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--xp-accent); color: var(--xp-on-accent); cursor: pointer; transition: transform 0.25s, background 0.25s; }
-.xp-search button:hover { background: #ffe466; transform: scale(1.05); }
+.xp-search-wrap { position:absolute; z-index:6; left:50%; bottom:14px; transform:translateX(-50%); width:min(640px,calc(100% - 60px)); display:flex; justify-content:center; }
 
 /* cadres en verre à droite */
 .xp-stats { position: absolute; z-index: 6; right: 26px; bottom: 30px; width: 188px; display: flex; flex-direction: column; gap: 10px; }
@@ -245,7 +238,7 @@
   .xp-brand { left: 18px; top: 18px; }
   .xp-hero__intro { left: 20px; bottom: 150px; max-width: 220px; }
   .xp-hero__since { display: none; }
-  .xp-search { left: 20px; right: 20px; bottom: 12px; transform: none; width: auto; }
+  .xp-search-wrap { left: 20px; right: 20px; bottom: 12px; transform: none; width: auto; }
   .xp-stats { flex-direction: row; right: 20px; left: 20px; bottom: 96px; width: auto; display: none; }
   .xp-about, .xp-featured, .xp-quote, .xp-contact { grid-template-columns: 1fr; gap: 26px; }
   .xp-about__media { height: 260px; }
