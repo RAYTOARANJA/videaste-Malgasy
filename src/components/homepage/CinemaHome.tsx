@@ -272,9 +272,6 @@ export default function CinemaHome({
               <h2 className="emh-popular__title" data-home-text="popular-title">
                 {content.popularTitle}
               </h2>
-              <a className="emh-popular__all" href={content.viewAllHref} data-home-action="view-all">
-                <span data-home-text="view-all-label">{content.viewAllLabel}</span>
-              </a>
             </div>
 
             {content.cards.length > 0 ? (
