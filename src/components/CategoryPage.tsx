@@ -88,13 +88,13 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   }, [fx, data.subs, sub]);
 
   const media = mediaFromUrl(data.heroUrl);
-  const packMedia = mediaFromUrl(tx("ref_pack_media", ""));
   const handle = "@" + data.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
   const tx = (key: string, fallback: string) => {
     const value = data.texts?.[key];
     if (typeof value !== "string" || !value.trim()) return fallback;
     return value.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
   };
+  const packMedia = mediaFromUrl(tx("ref_pack_media", ""));
 
   return (
     <div className="cat-page">
