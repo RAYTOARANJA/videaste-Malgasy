@@ -1232,3 +1232,18 @@
 .emh-search-panel button:disabled{opacity:.45;cursor:not-allowed}
 .emh-search-panel .emh-search-close{padding:0 11px;background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem}
 @media(max-width:600px){.emh-search-panel{top:78px;right:var(--emh-pad)}.emh-search-panel>div{flex-wrap:wrap}.emh-search-panel input{flex-basis:100%}.emh-search-panel button{min-height:40px}}
+
+
+/* Product cards below the homepage hero */
+.emh-products__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.emh-product-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(20,20,20,.78);overflow:hidden}
+.emh-product-card__name{color:#fff;font-size:15px;line-height:1.4}
+.emh-product-card__link{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;padding:8px 13px;border-radius:9px;background:#ffdb00;color:#0d0d0d!important;font-size:12px;font-weight:800;transition:transform .2s ease,box-shadow .2s ease}
+.emh-product-card__link:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,219,0,.2)}
+.emh-product-media{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:11px;background:#080808}
+.emh-product-media img,.emh-product-media video,.emh-product-media iframe{width:100%;height:100%;object-fit:cover;border:0}
+.emh-product-media__poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#080808;cursor:pointer}
+.emh-product-media__poster img{display:block;width:100%;height:100%;object-fit:cover}
+.emh-product-media__play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:54px;height:54px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(0,0,0,.62);color:#ffdb00;font-size:23px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.emh-product-media__fallback{display:grid;place-items:center;width:100%;height:100%;color:#aaa;font-size:13px}
+@media(max-width:560px){.emh-products__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.emh-product-card{padding:8px}.emh-product-card__name{font-size:13px}.emh-product-media__play{width:44px;height:44px}}
