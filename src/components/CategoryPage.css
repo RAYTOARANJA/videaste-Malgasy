@@ -12,9 +12,9 @@
 .cat-page .nav.on{background:#1b1b2b;color:#fff}
 .cat-page .nav:not(.on):hover{background:#efeff6}
 .cat-page .sp{flex:1}
-.cat-page .main{background:var(--main);padding:24px 18px 0;overflow-y:auto;scrollbar-width:none}
+.cat-page .main{background:var(--main);padding:12px 18px 0;overflow-y:auto;scrollbar-width:none}
 .cat-page .main::-webkit-scrollbar{display:none}
-.cat-page .search{background:#fff;border-radius:7px;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:9px;color:#888;max-width:430px;margin:16px 0 22px}
+.cat-page .search{background:#fff;border-radius:7px;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:9px;color:#888;max-width:430px;margin:12px 0 16px}
 .cat-page .search input{border:0;outline:0;background:none;font:inherit;width:100%}
 .cat-page .hero{position:relative;height:178px;border-radius:12px;overflow:hidden;background:#0a0618;display:flex;flex-direction:column;justify-content:center;padding:0 36px}
 .cat-page .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .6s}
@@ -24,8 +24,8 @@
 .cat-page .hero h1{color:#fff;font-size:17px;font-weight:600;line-height:1.35;max-width:300px;margin-bottom:14px}
 .cat-page .btn{background:#ececf2;color:#111;border:0;border-radius:5px;font:600 9.5px Montserrat;padding:9px 0;width:92px;cursor:pointer;transition:transform .2s}
 .cat-page .btn:hover{transform:translateY(-2px)}
-.cat-page h2.t{font-size:15.5px;font-weight:600;margin:20px 0 12px}
-.cat-page .chips{display:flex;gap:9px;align-items:center;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cat-page h2.t{font-size:15.5px;font-weight:600;margin:16px 0 10px}
+.cat-page .chips{display:flex;gap:9px;align-items:center;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .cat-page .chip{background:var(--pill);color:#fff;border:0;border-radius:20px;font:600 9.5px Montserrat;padding:5px 17px;cursor:pointer;white-space:nowrap;transition:background .25s,transform .25s}
 .cat-page .chip.on{background:#111}
 .cat-page .chip:hover{transform:translateY(-1px)}
