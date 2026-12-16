@@ -36,6 +36,8 @@ export default async function Home() {
     home_search_label: legacy.search_label || "Rechercher",
     home_eyebrow: legacy.eyebrow,
     home_title: legacy.hero_title,
+    home_title_size: legacy.hero_title_size ?? 0,
+    home_title_width: legacy.hero_title_width ?? 0,
     home_explore_label: legacy.hero_cta || "Explorer",
     home_explore_href: legacy.hero_cta_href || "/explore",
     home_watch_title: legacy.watch_label,
