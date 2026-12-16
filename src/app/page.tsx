@@ -2,6 +2,7 @@ import { db } from "@/lib/server";
 import { headers, cookies } from "next/headers";
 import CinemaHome from "@/components/homepage/CinemaHome";
 import LegalLinks from "@/components/LegalLinks";
+import HomepageProductMedia from "@/components/homepage/HomepageProductMedia";
 
 export const dynamic = "force-dynamic";
 
@@ -79,7 +80,11 @@ export default async function Home() {
   }
   home.home_stars_count = legacy.stars_count ?? 5;
 
-  const visibleProducts = (products || []).filter((p: Obj) => Boolean(p.image_url || p.preview_image_url || p.preview_url)).slice(0, 6);
+  const selectedProductIds: string[] = Array.isArray(legacy.featured_product_ids) ? legacy.featured_product_ids : [];
+  const availableProducts = (products || []).filter((p: Obj) => Boolean(p.image_url || p.preview_image_url || p.preview_url));
+  const visibleProducts = selectedProductIds.length
+    ? selectedProductIds.map((id) => availableProducts.find((p: Obj) => p.id === id)).filter(Boolean)
+    : availableProducts.slice(0, 6);
   return (
     <>
       <CinemaHome settings={home} brandName={defaultBrand} />
@@ -91,10 +96,15 @@ export default async function Home() {
           </div>
           <div className="emh-products__grid">
             {visibleProducts.map((p: Obj) => (
-              <a href={`/product/${p.id}`} key={p.id}>
-                {(p.preview_image_url || p.image_url) && <img src={p.preview_image_url || p.image_url} alt={p.name} loading="lazy" />}
-                <b>{p.name}</b>
-              </a>
+              <article className="emh-product-card" key={p.id}>
+                <HomepageProductMedia
+                  name={p.name}
+                  imageUrl={p.preview_image_url || p.image_url || ""}
+                  videoUrl={p.preview_url || ""}
+                />
+                <b className="emh-product-card__name">{p.name}</b>
+                <a className="emh-product-card__link" href={`/product/${p.id}`}>Découvrir le produit <span aria-hidden="true">↗</span></a>
+              </article>
             ))}
           </div>
         </section>
