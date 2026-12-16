@@ -214,7 +214,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
                   onClick={() => swap(() => { setSub(s.id === sub ? null : s.id); setType("Tous"); setPage(0); })}
                 >
                   <div className="im" style={{ backgroundImage: bg }} />
-                  <i className="av" style={{ backgroundImage: bg }} />
+                  <i className="av" style={{ backgroundImage: s.avatarUrl ? cssUrl(s.avatarUrl) : bg }} />
                   <span>{s.name}</span>
                   <em className="go">{tx("ref_view_button", "Voir")}</em>
                 </button>
