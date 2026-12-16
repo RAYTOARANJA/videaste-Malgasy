@@ -1,4 +1,4 @@
-import {notFound} from "next/navigation";
+import {notFound,redirect} from "next/navigation";
 import {db} from "@/lib/server";
 
 export const dynamic="force-dynamic";
@@ -54,10 +54,11 @@ const cardStyles=String.raw`
 export default async function Pay({params}:{params:Promise<{produit:string}>}){
  const {produit}=await params, database=db();
  const [{data:p},{data:design}]=await Promise.all([
-  database.from("emp_products").select("id,name,price_ariary,price_eur_cents,image_url").eq("id",produit).eq("published",true).maybeSingle(),
+  database.from("emp_products").select("id,name,price_ariary,price_eur_cents,image_url,is_free").eq("id",produit).eq("published",true).maybeSingle(),
   database.from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle()
  ]);
  if(!p)notFound();
+ if(p.is_free===true)redirect("/product/"+p.id);
  const cardSettings=(design?.settings as {cardSettings?:CardSettings}|null)?.cardSettings||{};
  const stripeSubtitle="Clients internationaux · "+(p.price_eur_cents/100).toFixed(2)+" € · Payer par carte bancaire";
  const papiSubtitle="Clients de Madagascar · "+new Intl.NumberFormat("fr-FR").format(p.price_ariary)+" Ar · MVola, Orange Money et Airtel Money";
