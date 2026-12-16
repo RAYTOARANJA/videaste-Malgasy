@@ -49,7 +49,7 @@ export default async function Home() {
   for (let i = 1; i <= 5; i++) {
     const item = nav[i - 1];
     home[`home_nav_${i}_label`] = item?.label || ["Explorer", "Produits", "Catégories", "Nouveautés", "À propos"][i - 1];
-    home[`home_nav_${i}_href`] = item?.href || "/explore";
+    home[`home_nav_${i}_href`] = i === 5 ? "/about" : item?.href || "/explore";
   }
   const cardDefaults = [
     ["LUTs & Color Grading", "Des couleurs maîtrisées pour vos vidéos", "4.9"],
