@@ -138,8 +138,8 @@ export default function HeroCarousel({ brand, hero }: Props) {
       </header>
 
       {/* GRAND TITRE */}
-      <h1 className="xp-hero__title" aria-label={brand.siteName}>
-        <span key={`t-${brand.siteName}`}>{brand.siteName}</span>
+      <h1 className="xp-hero__title" aria-label={brand.heroTitle || brand.siteName} style={brand.heroTitleSize ? ({"--xp-title-size": `${brand.heroTitleSize}px`} as React.CSSProperties) : undefined}>
+        <span key={`t-${brand.heroTitle || brand.siteName}`}>{brand.heroTitle || brand.siteName}</span>
       </h1>
 
       {/* CARROUSEL AU MILIEU DU GRAND CADRE */}
