@@ -87,7 +87,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    buttonLabel:"Voir le produit",href:selected?"/product/"+selected.id:"/explore"
   },
   quote:{title:"Les bons outils pour donner vie à vos idées.",text:"Edit Market Pro rassemble des ressources numériques pensées pour accompagner les créateurs à chaque étape de leurs projets.",author:"Edit Market Pro",place:"Pour les créateurs",avatarUrl:media(selected)||"",rating:"Marketplace de ressources créatives"},
-  contact:{title:design.contactTitle||"Créons quelque chose d’extraordinaire ensemble.",text:design.contactText||"Une question ? Contactez notre équipe.",phone:design.contactPhone||"",email:design.contactEmail||"editmarketpronew@gmail.com",address:design.contactAddress||"Edit Market Pro",button:{label:"Nous contacter",href:"mailto:"+(design.contactEmail||"editmarketpronew@gmail.com")},videoUrl:design.contactVideo||design.heroVideo||design.heroFallback||""},
+  contact:{title:design.contactTitle||"Créons quelque chose d’extraordinaire ensemble.",text:design.contactText||"Une question ? Contactez notre équipe.",phone:design.contactPhone||"",email:design.contactEmail||"editmarketpronew@gmail.com",address:design.contactAddress||"Edit Market Pro",button:{label:design.contactButtonLabel||"Nous contacter",href:design.contactButtonHref||("mailto:"+(design.contactEmail||"editmarketpronew@gmail.com"))},videoUrl:design.contactMediaConfigured?(design.contactVideo||design.contactImage||""):(design.contactVideo||design.heroVideo||design.heroFallback||"")},
   footer:{copyright:"© Edit Market Pro. Tous droits réservés.",links:[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}]}
  };
  return <><ExploreDesign content={content}/><LegalLinks/></>;
