@@ -13,9 +13,9 @@ declare global {
   }
 }
 
-type Props = {token: string; linkId: string; preview?: boolean};
+type Props = {token: string; linkId: string; preview?: boolean; free?: boolean};
 
-export default function DownloadRobotVerification({token, linkId, preview = false}: Props) {
+export default function DownloadRobotVerification({token, linkId, preview = false, free = false}: Props) {
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("Confirmez que vous êtes humain pour accéder à votre téléchargement.");
@@ -47,7 +47,7 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
       const response = await fetch("/api/downloads/consume", {
         method: "POST",
         headers: {"Content-Type": "application/json", Accept: "application/json"},
-        body: JSON.stringify({token, linkId, turnstileToken: proof}),
+        body: JSON.stringify({token, linkId, turnstileToken: proof, mode: free ? "free" : "paid"}),
         cache: "no-store"
       });
       const result = await response.json();
