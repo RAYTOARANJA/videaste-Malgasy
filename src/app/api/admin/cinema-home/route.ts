@@ -4,7 +4,7 @@ import {z} from "zod";
 export const dynamic="force-dynamic";
 const nav=z.object({label:z.string().trim().max(100),href:z.string().trim().max(2048)});
 const copy=z.object({title:z.string().trim().max(160),subtitle:z.string().trim().max(200)});
-const card=z.object({id:z.string().max(100),title:z.string().trim().max(160),description:z.string().trim().max(240),media_url:z.string().trim().max(2048),href:z.string().trim().max(2048),rating:z.string().trim().max(20)});
+const card=z.object({id:z.string().max(100),title:z.string().trim().max(160),description:z.string().trim().max(240),media_url:z.string().trim().max(2048),rating:z.string().trim().max(20)});
 const stat=z.object({value:z.string().trim().max(30),label:z.string().trim().max(100)});
 const schema=z.object({
  products_eyebrow:z.string().trim().max(120).default("EDIT MARKET PRO"),products_title:z.string().trim().max(200).default("Les ressources pour créer sans limites."),products_description:z.string().trim().max(300).default("Des outils créatifs prêts à donner vie à vos projets."),products_link_label:z.string().trim().max(120).default("Explorer les produits"),brand_name:z.string().trim().max(120).default(""),logo_url:z.string().trim().max(2048).default(""),background_url:z.string().trim().max(2048).default(""),language_label:z.string().trim().max(30).default("FR"),search_label:z.string().trim().max(100).default("Rechercher"),watch_href:z.string().trim().max(2048).default(""),destinations_href:z.string().trim().max(2048).default("/explore"),stars_count:z.number().int().min(0).max(5).default(5),
