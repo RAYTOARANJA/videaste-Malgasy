@@ -159,24 +159,6 @@ if(p==="downloads/free/start"&&method==="POST"){
  if(error){console.error("[free-download-start]",error);return json({error:"Impossible de préparer le téléchargement. Réessaie."},503)}
  return json({url:"/telecharger?freeToken="+encodeURIComponent(token)},201);
 }
-if(p==="downloads/consume"&&method==="POST"){
- const origin=req.headers.get("origin");
- if(!origin||(()=>{try{return new URL(origin).origin!==req.nextUrl.origin}catch{return true}})())return json({error:"Requête non autorisée"},403);
- let b:any;try{b=await req.json()}catch{return json({error:"Requête invalide"},400)}
- const token=String(b.token||""),linkId=String(b.linkId||""),proof=String(b.turnstileToken||""),mode=String(b.mode||"paid");
- if(!/^[A-Za-z0-9_-]{40,60}$/.test(token)||!/^[0-9a-f-]{36}$/i.test(linkId)||!proof||!["paid","free"].includes(mode))return json({error:"Lien de téléchargement ou vérification invalide."},400);
- const secret=env().turnstileSecret;if(!secret)return json({error:"La vérification anti-robot n’est pas configurée sur le serveur. Contacte le support."},503);
- let verified:any;try{const params=new URLSearchParams({secret,response:proof});const remoteIp=req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();if(remoteIp)params.set("remoteip",remoteIp);const check=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params.toString(),cache:"no-store"});verified=await check.json()}catch{return json({error:"Impossible de vérifier le robot. Réessaie."},503)}
- if(verified?.success!==true||verified?.action!=="download")return json({error:"La vérification anti-robot a échoué. Réessaie."},403);
- const rpc=mode==="free"?"emp_consume_free_download_link_once":"emp_consume_download_link_once";
- const {data,error}=await db().rpc(rpc,{p_token_hash:hash(token),p_link_id:linkId});
- if(error){console.error("[download-consume]",error);return json({error:"Téléchargement momentanément indisponible. Réessaie ou contacte le support."},503)}
- const result=Array.isArray(data)?data[0]:data;
- if(!result?.download_url)return json({error:"Ce lien a déjà été utilisé ou n’est plus disponible."},409);
- try{const target=new URL(result.download_url);if(!["http:","https:"].includes(target.protocol))throw Error()}
- catch{return json({error:"Lien de téléchargement invalide"},502)}
- return NextResponse.json({url:result.download_url,remaining:Number(result.remaining)},{headers:{"Cache-Control":"no-store, private","X-Robots-Tag":"noindex, nofollow"}});
-}
 return json({error:"Not found"},404)}
 export async function GET(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}
 export async function POST(r:NextRequest,{params}:{params:Promise<{path:string[]}>}){return dispatch(r,(await params).path)}
