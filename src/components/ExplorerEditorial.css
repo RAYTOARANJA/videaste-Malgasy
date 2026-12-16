@@ -41,7 +41,7 @@
 .ex-product-meta a{color:#ffdb00;text-decoration:underline}
 .ex-gallery-section,.ex-curated-products{margin:44px 0}
 .ex-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}
-.ex-gallery-controls{display:flex;gap:7px}
+.ex-gallery-controls{display:flex;gap:7px}.ex-hero-controls{display:flex;gap:7px}.ex-hero-controls button,.ex-gallery-controls button{min-width:52px;height:36px;padding:0 6px;font-size:8px}
 .ex-gallery-track,.ex-curated-track{display:flex;gap:10px;overflow-x:auto;padding:3px 0 12px;scroll-snap-type:x mandatory}
 .ex-gallery-item{flex:0 0 min(31%,350px);aspect-ratio:4/3;overflow:hidden;background:#222;scroll-snap-align:start}
 .ex-gallery-item img,.ex-gallery-item video{width:100%;height:100%;object-fit:cover}
