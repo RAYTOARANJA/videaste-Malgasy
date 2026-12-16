@@ -74,7 +74,8 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   featured:{
    eyebrow:"PRODUIT À LA UNE",title:selected?.name||"Découvrez nos ressources créatives",
    description:selected?.description||"Une sélection de ressources numériques pour enrichir vos projets.",
-   details:selected?[selected.category_slug||"Ressource numérique",productPrice(selected),"Disponible sur Edit Market Pro"]:["Ressources numériques","Paiement sécurisé","Accès depuis la fiche produit"],
+   details:selected?[selected.category_slug||"Ressource numérique","Disponible sur Edit Market Pro"]:["Ressources numériques","Paiement sécurisé","Accès depuis la fiche produit"],
+   price:selected?productPrice(selected):"",
    mediaUrl:media(selected)||design.productVideo||design.heroFallback||"",
    buttonLabel:"Voir le produit",href:selected?"/product/"+selected.id:"/explore"
   },
