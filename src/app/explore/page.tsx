@@ -52,7 +52,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   hero:{
    heading:saved.hero_title||design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
    text:saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
-   stats:[{value:String(categories.length)+"+",label:"Catégories créatives"},{value:String(products.length)+"+",label:country==="MG"?"Ressources disponibles à Madagascar":"Ressources disponibles en ligne"}],
+   stats:[{value:String(categories.length)+"+",label:saved.hero_stat_one_label||"Catégories créatives"},{value:String(products.length)+"+",label:saved.hero_stat_two_label||(country==="MG"?"Ressources disponibles à Madagascar":"Ressources disponibles en ligne")}],
    search:{placeholder:"Rechercher un produit ou une catégorie…",action:"/explore",param:"q",buttonLabel:"Rechercher"},
    since:"RESSOURCES CRÉATIVES",autoplayMs:6500,direction:"ltr" as const,categories:categoryItems
   },
