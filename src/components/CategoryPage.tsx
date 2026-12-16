@@ -116,9 +116,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
             {media.type === "video" && <video className="bg" src={media.src} autoPlay muted loop playsInline />}
             {media.type === "embed" && <iframe className="bg" src={media.src} allow="autoplay" title={data.name} />}
             <h1>{data.name}</h1>
-            <button className="btn" onClick={() => gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-              {tx("ref_discover_button", "Découvrir")}
-            </button>
           </div>
 
           <div className="search">
