@@ -7,6 +7,7 @@ export const revalidate = 0;
 
 type Search = {
   token?: string;
+  freeToken?: string;
   preview?: string;
   bgType?: string;
   bgUrl?: string;
@@ -23,6 +24,9 @@ export default async function DownloadPage({searchParams}: {searchParams: Promis
       <DownloadRobotVerification token="" linkId="" preview />
     </>;
   }
+
+  const freeToken = String(query.freeToken || "");
+  if (freeToken) return <FreeDownloadPage token={freeToken} />;
 
   const token = String(query.token || "");
   if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return <Unavailable />;
@@ -66,6 +70,38 @@ export default async function DownloadPage({searchParams}: {searchParams: Promis
   return <>
     <DownloadExperience token={token} linkId={available[0].link_id} />
     <DownloadRobotVerification token={token} linkId={available[0].link_id} />
+  </>;
+}
+
+async function FreeDownloadPage({token}:{token:string}) {
+  if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return <Unavailable />;
+  const client=db();
+  const {data:tokenRow,error:tokenError}=await client
+    .from("emp_free_download_tokens")
+    .select("id,product_id")
+    .eq("token_hash",hash(token))
+    .gt("expires_at",new Date().toISOString())
+    .maybeSingle();
+  if(tokenError||!tokenRow)return <Unavailable />;
+  const {data:product,error:productError}=await client
+    .from("emp_products")
+    .select("id,is_free,published")
+    .eq("id",tokenRow.product_id)
+    .maybeSingle();
+  if(productError||!product||product.published!==true||product.is_free!==true)return <Unavailable />;
+  const [{data:links,error:linksError},{data:consumed,error:consumedError}]=await Promise.all([
+    client.from("emp_download_links").select("id,download_url,position").eq("product_id",tokenRow.product_id).eq("active",true).order("position",{ascending:true}),
+    client.from("emp_free_download_consumptions").select("link_id").eq("token_id",tokenRow.id)
+  ]);
+  if(linksError||consumedError)return <Unavailable />;
+  const used=new Set((consumed||[]).map((item:any)=>item.link_id));
+  const available=(links||[]).filter((link:any)=>{
+    try{const url=new URL(link.download_url);return !used.has(link.id)&&(url.protocol==="https:"||url.protocol==="http:")}catch{return false}
+  });
+  if(!available.length)return <Unavailable completed={used.size>0} />;
+  return <>
+    <DownloadExperience token={token} linkId={available[0].id} />
+    <DownloadRobotVerification token={token} linkId={available[0].id} free />
   </>;
 }
 
