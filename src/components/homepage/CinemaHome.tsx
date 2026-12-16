@@ -185,12 +185,24 @@ export default function CinemaHome({
             className="emh-lang"
             data-home-action="language"
             aria-label="Langue"
-            onClick={onLanguageClick}
+            aria-expanded={languageOpen}
+            aria-haspopup="listbox"
+            onClick={() => { if (onLanguageClick) onLanguageClick(); else setLanguageOpen((open) => !open); }}
           >
             <GlobeIcon className="emh-lang__globe" />
-            <span data-home-text="language-label">{content.languageLabel}</span>
+            <span data-home-text="language-label">{languages.find((item) => item.code === selectedLocale)?.flag} {languages.find((item) => item.code === selectedLocale)?.label || content.languageLabel}</span>
             <ChevronDownIcon className="emh-lang__chevron" />
           </button>
+          {languageOpen && (
+            <div className="emh-language-menu" role="listbox" aria-label="Choisir la langue">
+              {languages.map((item) => (
+                <button key={item.code} type="button" role="option" aria-selected={selectedLocale === item.code}
+                  onClick={() => chooseLanguage(item.code)}>
+                  <span>{item.flag}</span><span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <button
             type="button"
             className="emh-iconbtn emh-burger"
