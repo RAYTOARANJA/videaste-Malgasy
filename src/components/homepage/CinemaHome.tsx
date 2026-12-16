@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
+import SearchBar from "@/components/SearchBar";
 import {
   CloseIcon,
   FeatureIcon,
@@ -104,7 +105,6 @@ export default function CinemaHome({
   const content = resolveHomeContent(settings, brandName);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
   const [languageOpen, setLanguageOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr"));
   const languages = [{code:"fr",flag:"🇫🇷",label:"Français"},{code:"en",flag:"🇬🇧",label:"English"},{code:"mg",flag:"🇲🇬",label:"Malagasy"},{code:"es",flag:"🇪🇸",label:"Español"},{code:"de",flag:"🇩🇪",label:"Deutsch"},{code:"pt",flag:"🇵🇹",label:"Português"}];
@@ -118,12 +118,6 @@ export default function CinemaHome({
     setLanguageOpen(false);
     window.location.reload();
   }
-  function submitSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const query = searchValue.trim();
-    if (query) window.location.href = `/explore?q=${encodeURIComponent(query)}`;
-  }
-
   const titleLines = content.title.split(/\r?\n/).filter((line) => line.trim().length > 0);
 
 
@@ -172,12 +166,14 @@ export default function CinemaHome({
         <div className="emh-tools">
           <button
             type="button"
-            className="emh-iconbtn"
+            className="emh-iconbtn emh-search-toggle"
             data-home-action="search"
-            aria-label={content.searchLabel}
-            onClick={() => { if (onSearchClick) onSearchClick(); else setSearchOpen((open) => !open); }}
+            aria-label={searchOpen ? ({fr:"Fermer la recherche",en:"Close search",mg:"Hidio ny fikarohana",es:"Cerrar búsqueda",de:"Suche schließen",pt:"Fechar pesquisa"}[selectedLocale] || "Close search") : content.searchLabel}
+            aria-expanded={searchOpen}
+            aria-controls="emh-home-search-panel"
+            onClick={() => { onSearchClick?.(); setSearchOpen((open) => !open); }}
           >
-            <SearchIcon />
+            {searchOpen ? <CloseIcon /> : <SearchIcon />}
           </button>
           <button
             type="button"
@@ -233,7 +229,7 @@ export default function CinemaHome({
         </nav>
       </header>
 
-      {searchOpen && <form className="emh-search-panel" onSubmit={submitSearch}><label htmlFor="emh-home-search">Rechercher un produit ou une catégorie</label><div><input id="emh-home-search" autoFocus value={searchValue} onChange={(event) => setSearchValue(event.target.value)} placeholder="Ex. LUTs, transitions, presets…"/><button type="submit" disabled={!searchValue.trim()}>Rechercher</button><button type="button" className="emh-search-close" aria-label="Fermer la recherche" onClick={() => setSearchOpen(false)}>×</button></div></form>}\n\n      {/* ───────── 3. CONTENU PRINCIPAL ───────── */}
+      {searchOpen && <div id="emh-home-search-panel" className="emh-search-drawer"><SearchBar placeholder={content.searchLabel || "Rechercher"} submitLabel={content.searchLabel || "Rechercher"} /></div>}\n\n      {/* ───────── 3. CONTENU PRINCIPAL ───────── */}
       <main className="emh-main">
         {/* Hero */}
         <div className="emh-hero">
