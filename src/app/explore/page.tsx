@@ -7,6 +7,7 @@ import LegalLinks from "@/components/LegalLinks";
 export const dynamic="force-dynamic";
 
 function productPrice(p:any){
+ if(p?.is_free===true)return String(p.free_label||"GRATUIT");
  if(Number(p?.price_ariary)>0)return new Intl.NumberFormat("fr-FR").format(Number(p.price_ariary))+" Ar";
  if(Number(p?.price_eur_cents)>0)return (Number(p.price_eur_cents)/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
  return "Prix affiché sur la fiche produit";
@@ -20,7 +21,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const client=db();
  const [{data:row},{data:rows}]=await Promise.all([
   client.from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle(),
-  client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,category_slug,subcategory").eq("published",true).order("created_at",{ascending:false}).limit(120)
+  client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,is_free,free_label,free_label_color,free_label_font_family,free_label_font_size,category_slug,subcategory").eq("published",true).order("created_at",{ascending:false}).limit(120)
  ]);
  const saved=row?.settings||{};
  const design=saved.page_design||{};
@@ -83,6 +84,11 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    description:selected?.description||"Une sélection de ressources numériques pour enrichir vos projets.",
    details:selected?[selected.category_slug||"Ressource numérique","Disponible sur Edit Market Pro"]:["Ressources numériques","Paiement sécurisé","Accès depuis la fiche produit"],
    price:selected?productPrice(selected):"",
+   isFree:selected?.is_free===true,
+   freeLabel:String(selected?.free_label||"GRATUIT"),
+   freeColor:String(selected?.free_label_color||"#ffdb00"),
+   freeFont:String(selected?.free_label_font_family||"Arial, sans-serif"),
+   freeSize:Number(selected?.free_label_font_size)||13,
    mediaUrl:media(selected)||design.productVideo||design.heroFallback||"",
    buttonLabel:"Voir le produit",href:selected?"/product/"+selected.id:"/explore"
   },
