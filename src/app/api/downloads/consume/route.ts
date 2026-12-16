@@ -33,9 +33,11 @@ export async function POST(req: NextRequest) {
   const token = String(body?.token || "");
   const linkId = String(body?.linkId || "");
   const turnstileToken = String(body?.turnstileToken || "");
+  const mode = String(body?.mode || "paid");
   if (!/^[A-Za-z0-9_-]{40,60}$/.test(token) ||
       !/^[0-9a-f-]{36}$/i.test(linkId) ||
-      turnstileToken.length < 20 || turnstileToken.length > 2048) {
+      turnstileToken.length < 20 || turnstileToken.length > 2048 ||
+      !["paid", "free"].includes(mode)) {
     return response({error: "Données de vérification invalides."}, 400);
   }
 
@@ -65,7 +67,8 @@ export async function POST(req: NextRequest) {
     return response({error: "Vérification anti-robot refusée. Réessayez."}, 403);
   }
 
-  const {data, error} = await db().rpc("emp_consume_download_link_once", {
+  const rpc = mode === "free" ? "emp_consume_free_download_link_once" : "emp_consume_download_link_once";
+  const {data, error} = await db().rpc(rpc, {
     p_token_hash: hash(token),
     p_link_id: linkId
   });
