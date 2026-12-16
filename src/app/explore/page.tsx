@@ -31,7 +31,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const categoryItems=categories.map((c:any)=>({
   id:String(c.id||c.slug),title:c.title,subtitle:c.description||"Ressources créatives",
   cardMediaUrl:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",
-  backgroundMediaUrl:c.background_video_url||c.background_image_url||c.hero_image_url||c.image_url||design.heroVideo||design.heroFallback||"",
+  backgroundMediaUrl:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",
   href:"/category/"+c.slug
  }));
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
