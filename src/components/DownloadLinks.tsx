@@ -50,7 +50,7 @@ export default function DownloadLinks({token,links,buttonLabel="Télécharger"}:
    return <div className="download-item" key={link.id}>
     <div><b>Fichier {link.position+1}</b><div className="muted">Lien de téléchargement</div></div>
     <button className="btn" type="button" disabled={consumed||busy!==null} onClick={()=>consume(link)}>
-     {busy===link.id?"Préparation…":consumed?"Déjà utilisé":buttonLabel} <span aria-hidden="true">↓</span>
+     {busy===link.id?"Préparation…":consumed?"Déjà utilisé":buttonLabel}
     </button>
    </div>
   })}
