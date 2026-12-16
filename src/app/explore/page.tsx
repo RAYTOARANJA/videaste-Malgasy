@@ -39,7 +39,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
  const subItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:string,i:number)=>({
   id:String(c.id||c.slug)+"-"+i,title:String(sub).replace(/<[^>]*>/g,"").trim(),
-  mediaUrl:c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",
+  mediaUrl:c.subcategory_media_urls?.[i]||c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",
   href:"/category/"+c.slug+"?subcategory="+encodeURIComponent(String(sub).replace(/<[^>]*>/g,"").trim())
  })):[]);
  const features=Array.isArray(design.productFeatures)&&design.productFeatures.length?design.productFeatures.slice(0,3):[
