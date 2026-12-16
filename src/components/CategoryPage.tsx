@@ -30,9 +30,7 @@ const cssUrl = (u: string) => `url("${u.replace(/"/g, "%22")}")`;
 
 const NAV: { key: string; label: string; href: string; icon: string; on?: boolean }[] = [
   { key: "ref_nav_home", label: "Accueil", href: "/", icon: "M3 11l9-8 9 8v10H3z" },
-  { key: "ref_nav_categories", label: "Catégories", href: "#subcategories", icon: "M3 6h7l2 2h9v11H3z", on: true },
   { key: "ref_nav_explorer", label: "Explorer", href: "/explore", icon: "M5 21V10M12 21V4M19 21v-8" },
-  { key: "ref_nav_downloads", label: "Téléchargements", href: "/telecharger", icon: "M12 3v12m-5-5l5 5 5-5M4 20h16" },
 ];
 
 
@@ -108,11 +106,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
               {tx(n.key, n.label)}
             </Link>
           ))}
-          <div className="sp" />
-          <Link href="/" className="nav">
-            <svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M14 8l5 4-5 4M19 12H9" /></svg>
-            {tx("ref_nav_back", "Retour au site")}
-          </Link>
         </aside>
 
         <section className="main">
