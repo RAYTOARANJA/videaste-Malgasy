@@ -17,14 +17,14 @@ export default function ProductImageGallery({images,title}:Props){
     </div>)}
    </div>
    {images.length>1&&<>
-    <button className="product-gallery-arrow previous" type="button" onClick={()=>move(index-1)} aria-label="Image précédente">‹</button>
-    <button className="product-gallery-arrow next" type="button" onClick={()=>move(index+1)} aria-label="Image suivante">›</button>
+    <button className="product-gallery-arrow previous" type="button" onClick={()=>move(index-1)} aria-label="Image précédente">Précédent</button>
+    <button className="product-gallery-arrow next" type="button" onClick={()=>move(index+1)} aria-label="Image suivante">Suivant</button>
    </>}
   </div>
   {images.length>1&&<div className="product-gallery-controls">
    <span className="product-gallery-count">{String(index+1).padStart(2,"0")} <i>/</i> {String(images.length).padStart(2,"0")}</span>
    <div className="product-gallery-dots">{images.map((_,i)=><button key={i} type="button" className={i===index?"active":""} onClick={()=>{setIndex(i)}} aria-label={"Afficher l’image "+(i+1)}/>)}</div>
-   <div className="product-gallery-nav"><button type="button" onClick={()=>move(index-1)} aria-label="Précédent">←</button><button type="button" onClick={()=>move(index+1)} aria-label="Suivant">→</button></div>
+   <div className="product-gallery-nav"><button type="button" onClick={()=>move(index-1)} aria-label="Précédent">Précédent</button><button type="button" onClick={()=>move(index+1)} aria-label="Suivant">Suivant</button></div>
   </div>}
  </section>
 }
