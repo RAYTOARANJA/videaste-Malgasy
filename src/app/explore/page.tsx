@@ -37,11 +37,18 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
  const gallerySource=query?products:(products.length?products:allProducts);
  const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
- const subItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:string,i:number)=>({
+ const legacySubItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:string,i:number)=>({
   id:String(c.id||c.slug)+"-"+i,title:String(sub).replace(/<[^>]*>/g,"").trim(),
   mediaUrl:c.subcategory_media_urls?.[i]||c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",
   href:"/category/"+c.slug+"?subcategory="+encodeURIComponent(String(sub).replace(/<[^>]*>/g,"").trim())
  })):[]);
+ const subItems=saved.subcategory_frames_configured===true
+  ? (Array.isArray(saved.subcategory_frames)?saved.subcategory_frames:[]).filter((frame:any)=>frame.visible!==false).map((frame:any)=>({
+    id:String(frame.id),title:String(frame.title||frame.subcategory||""),
+    mediaUrl:String(frame.mediaUrl||""),
+    href:"/category/"+String(frame.category_slug||"")+"?subcategory="+encodeURIComponent(String(frame.subcategory||""))
+   }))
+  : legacySubItems;
  const features=Array.isArray(design.productFeatures)&&design.productFeatures.length?design.productFeatures.slice(0,3):[
   {icon:"star",title:"Pensé pour les créateurs",text:"Des ressources pour donner vie à vos idées."},
   {icon:"check",title:"Qualité sélectionnée",text:"Des outils adaptés à vos projets créatifs."},
