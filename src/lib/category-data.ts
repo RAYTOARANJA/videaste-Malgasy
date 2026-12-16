@@ -21,6 +21,7 @@ export type CategoryData = {
   products: CategoryProduct[];
   types: string[];
   texts: Record<string, string>;
+  logoUrl: string | null;
 };
 
 function plain(value: unknown): string {
@@ -60,6 +61,7 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
   if (settingsError) throw settingsError;
 
   const saved = Array.isArray(settingsRow?.settings?.categories) ? settingsRow.settings.categories : [];
+  const { data: designAssets } = await client.from("emp_design_assets").select("logo_url").eq("id", 1).maybeSingle();
   const categories = (saved.length ? saved : DEFAULT_CATEGORIES) as Category[];
   const category = categories.find((item) => item.slug === slug && item.visible !== false);
   if (!category) return null;
@@ -108,5 +110,6 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
     products,
     types,
     texts: category.page_texts && typeof category.page_texts === "object" ? category.page_texts : {},
+    logoUrl: typeof designAssets?.logo_url === "string" && designAssets.logo_url.trim() ? designAssets.logo_url : null,
   };
 }
