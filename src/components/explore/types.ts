@@ -21,10 +21,9 @@ export type ExploreStat = { value: string; label: string };
 export type ExploreFeature = { icon?: "star" | "sofa" | "check" | "home" | "building" | "factory" | "plan"; title: string; text: string };
 
 export type ExploreService = {
-  icon?: ExploreFeature["icon"];
-  title: string;
-  text: string;
-  href?: string;
+  id?: string;
+  imageUrl: string;
+  videoUrl: string;
 };
 
 /** Cadre image simple (galerie) — images uniquement, illimité */
