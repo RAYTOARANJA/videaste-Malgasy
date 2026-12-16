@@ -136,7 +136,13 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
           <Pill href={c.featured.href} label={c.featured.buttonLabel} />
         </div>
         <div className="xp-featured__media">
-          <Media url={c.featured.mediaUrl} alt={c.featured.title} />
+          <Media url={c.featured.mediaUrl} alt={c.featured.title} className="xp-featured__asset" />
+          {c.featured.price ? (
+            <div className="xp-glass xp-featured__price" aria-label={`Prix du produit : ${c.featured.price}`}>
+              <small>PRIX DU PRODUIT</small>
+              <b>{c.featured.price}</b>
+            </div>
+          ) : null}
         </div>
       </section>
 
