@@ -88,6 +88,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   }, [fx, data.subs, sub]);
 
   const media = mediaFromUrl(data.heroUrl);
+  const packMedia = mediaFromUrl(tx("ref_pack_media", ""));
   const handle = "@" + data.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
   const tx = (key: string, fallback: string) => {
     const value = data.texts?.[key];
@@ -193,7 +194,14 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
               <i title={tx("ref_icon_alerts", "Alertes")}><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" /></svg></i>
             </div>
           </div>
-          <div className="feat"><small>{tx("ref_pack_label", "Pack du moment")}</small><b>{tx("ref_pack_title", "Nouveautés de la semaine")}</b></div>
+          <div className="feat">
+            {packMedia.type === "image" && <img className="feat-media" src={packMedia.src} alt="" />}
+            {packMedia.type === "video" && <video className="feat-media" src={packMedia.src} autoPlay muted loop playsInline />}
+            {packMedia.type === "embed" && <iframe className="feat-media" src={packMedia.src} allow="autoplay; fullscreen" title={tx("ref_pack_title", "Nouveautés de la semaine")} />}
+            <div className="feat-overlay" />
+            <small style={{ fontSize: `${Math.min(24, Math.max(6, Number(tx("ref_pack_label_size", "7")) || 7))}px` }}>{tx("ref_pack_label", "Pack du moment")}</small>
+            <b style={{ fontSize: `${Math.min(28, Math.max(6, Number(tx("ref_pack_title_size", "7")) || 7))}px` }}>{tx("ref_pack_title", "Nouveautés de la semaine")}</b>
+          </div>
           <h5>{tx("ref_subcategories_title", "Sous-catégories")}</h5>
           <div className="subs" ref={subsRef} onScroll={() => requestAnimationFrame(fx)}>
             {data.subs.map((s, i) => {
