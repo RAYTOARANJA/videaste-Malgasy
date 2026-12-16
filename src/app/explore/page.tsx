@@ -28,12 +28,11 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const categories=allCategories.filter((c:any)=>c.visible!==false);
  const allProducts=(rows||[]).filter((p:any)=>Boolean(p.image_url||p.preview_image_url||p.preview_url));
  const products=query?allProducts.filter((p:any)=>String(p.name+" "+(p.description||"")).toLocaleLowerCase("fr").includes(query)):allProducts;
- const categoryItems=categories.map((c:any)=>({
-  id:String(c.id||c.slug),title:c.title,subtitle:c.description||"Ressources créatives",
-  cardMediaUrl:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",
-  backgroundMediaUrl:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",
-  href:"/category/"+c.slug
- }));
+ const heroSlides=Array.isArray(saved.hero_slides)?saved.hero_slides:categories.map((c:any)=>({id:String(c.id||c.slug),title:c.title,category_slug:c.slug,card_image_url:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",background_image_url:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",visible:c.visible}));
+ const categoryItems=heroSlides.filter((slide:any)=>slide.visible!==false).map((slide:any)=>{
+  const category=categories.find((c:any)=>c.slug===slide.category_slug);
+  return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||"Catégorie",subtitle:category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
+ });
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
  const gallerySource=query?products:(products.length?products:allProducts);
