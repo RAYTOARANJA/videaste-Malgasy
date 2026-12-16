@@ -50,8 +50,8 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const content={
   brand:{logoUrl:"",siteName:"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
   hero:{
-   heading:design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
-   text:design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
+   heading:saved.hero_title||design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
+   text:saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
    stats:[{value:String(categories.length)+"+",label:"Catégories créatives"},{value:String(products.length)+"+",label:country==="MG"?"Ressources disponibles à Madagascar":"Ressources disponibles en ligne"}],
    search:{placeholder:"Rechercher un produit ou une catégorie…",action:"/explore",param:"q",buttonLabel:"Rechercher"},
    since:"RESSOURCES CRÉATIVES",autoplayMs:6500,direction:"ltr" as const,categories:categoryItems
