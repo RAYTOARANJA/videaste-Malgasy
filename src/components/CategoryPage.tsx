@@ -101,7 +101,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
     <div className="cat-page">
       <div className="shell">
         <aside className="side">
-          <div className="logo"><i />{tx("ref_logo_top", "edit")}<br />{tx("ref_logo_bottom", "market")}</div>
+          <div className="logo" style={{ fontSize: `${Math.min(40, Math.max(8, Number(tx("ref_logo_font_size", "15")) || 15))}px`, letterSpacing: `${Math.min(12, Math.max(-2, Number(tx("ref_logo_letter_spacing", "0")) || 0))}px`, maxWidth: "100%" }}>{data.logoUrl ? <img src={data.logoUrl} alt={tx("ref_logo_name", "Edit Market")} className="logo-image" /> : <i />}<span>{tx("ref_logo_name", `${tx("ref_logo_top", "Edit")} ${tx("ref_logo_bottom", "Market")}`)}</span></div>
           {NAV.map((n) => (
             <Link key={n.label} href={n.href} className={`nav${n.on ? " on" : ""}`}>
               <svg viewBox="0 0 24 24"><path d={n.icon} /></svg>
