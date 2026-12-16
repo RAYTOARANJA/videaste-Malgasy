@@ -52,7 +52,9 @@ export type ExploreProduct = {
 export type ExploreContent = {
   brand: {
     logoUrl?: string;        // logo en haut à gauche
-    siteName: string;        // nom du site (en haut à gauche + grand titre)
+    siteName: string;        // nom du site (en haut à gauche + pied de page)
+    heroTitle?: string;      // texte du grand titre au centre du Hero
+    heroTitleSize?: number;  // taille du grand titre central en pixels
     tagline: string;         // « Interiors & Architecture »
   };
   hero: {
