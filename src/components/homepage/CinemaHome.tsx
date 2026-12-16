@@ -4,7 +4,6 @@ import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
 import {
-  ChevronDownIcon,
   CloseIcon,
   FeatureIcon,
   GlobeIcon,
@@ -191,7 +190,6 @@ export default function CinemaHome({
           >
             <GlobeIcon className="emh-lang__globe" />
             <span data-home-text="language-label">{languages.find((item) => item.code === selectedLocale)?.flag} {languages.find((item) => item.code === selectedLocale)?.label || content.languageLabel}</span>
-            <ChevronDownIcon className="emh-lang__chevron" />
           </button>
           {languageOpen && (
             <div className="emh-language-menu" role="listbox" aria-label="Choisir la langue">
