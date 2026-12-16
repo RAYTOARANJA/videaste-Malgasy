@@ -27,7 +27,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const allCategories=Array.isArray(saved.categories)&&saved.categories.length?saved.categories:DEFAULT_CATEGORIES;
  const categories=allCategories.filter((c:any)=>c.visible!==false);
  const allProducts=(rows||[]).filter((p:any)=>Boolean(p.image_url||p.preview_image_url||p.preview_url));
- const products=query?allProducts.filter((p:any)=>String(p.name+" "+(p.description||"")).toLocaleLowerCase("fr").includes(query)):allProducts;
+ const products=query?allProducts.filter((p:any)=>{const category=allCategories.find((c:any)=>c.slug===p.category_slug);return String(p.name+" "+(p.description||"")+" "+(category?.title||"")+" "+(p.subcategory||"")).toLocaleLowerCase("fr").includes(query)}):allProducts;
  const heroSlides=Array.isArray(saved.hero_slides)?saved.hero_slides:categories.map((c:any)=>({id:String(c.id||c.slug),title:c.title,category_slug:c.slug,card_image_url:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",background_image_url:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",visible:c.visible}));
  const categoryItems=heroSlides.filter((slide:any)=>slide.visible!==false).map((slide:any)=>{
   const category=categories.find((c:any)=>c.slug===slide.category_slug);
