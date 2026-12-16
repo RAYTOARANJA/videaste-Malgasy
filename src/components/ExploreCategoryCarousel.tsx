@@ -45,8 +45,8 @@ export default function ExploreCategoryCarousel({categories}:Props){
       <div><span>CHOISISSEZ VOTRE UNIVERS</span><h2>Parcourir les catégories</h2><p>Les outils et ressources qui donnent vie à vos idées.</p></div>
       <div className="explore-carousel-controls">
         <span>{categories.length} catégories</span>
-        <button type="button" aria-label="Catégories précédentes" onClick={()=>move(-1)}>←</button>
-        <button type="button" aria-label="Catégories suivantes" onClick={()=>move(1)}>→</button>
+        <button type="button" aria-label="Catégories précédentes" onClick={()=>move(-1)}>Précédent</button>
+        <button type="button" aria-label="Catégories suivantes" onClick={()=>move(1)}>Suivant</button>
       </div>
     </div>
     <div className={"explore-category-viewport"+(dragging?" is-dragging":"")} ref={trackRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDrag} onPointerCancel={stopDrag} onClickCapture={preventDraggedClick}>
