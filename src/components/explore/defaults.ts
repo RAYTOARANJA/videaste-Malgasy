@@ -46,14 +46,14 @@ export const defaultExploreContent: ExploreContent = {
     badgeText: "Building trust. Designing the future.",
   },
   services: {
-    title: "Complete design solutions for every space.",
+    title: "Explorez les catégories",
     items: [
-      { icon: "building", title: "Architectural Design", text: "Innovative architecture that blends form, function and context." },
-      { icon: "sofa", title: "Interior Design", text: "Interiors that express your style and enhance daily living." },
-      { icon: "home", title: "Residential Projects", text: "Beautiful homes crafted around your lifestyle and aspirations." },
-      { icon: "building", title: "Commercial Projects", text: "Functional, modern spaces that elevate business environments." },
-      { icon: "factory", title: "Industrial Projects", text: "Efficient, future-ready facilities designed for performance." },
-      { icon: "plan", title: "Planning & Consultation", text: "Smart planning and expert guidance for better decisions." },
+      { id: "service-1", imageUrl: "", videoUrl: "" },
+      { id: "service-2", imageUrl: "", videoUrl: "" },
+      { id: "service-3", imageUrl: "", videoUrl: "" },
+      { id: "service-4", imageUrl: "", videoUrl: "" },
+      { id: "service-5", imageUrl: "", videoUrl: "" },
+      { id: "service-6", imageUrl: "", videoUrl: "" },
     ],
   },
   gallery: {
