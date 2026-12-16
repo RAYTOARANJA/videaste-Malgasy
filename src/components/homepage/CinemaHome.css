@@ -1180,3 +1180,18 @@
 .emh-products__grid img{display:block;width:100%;height:190px;object-fit:cover}
 .emh-products__grid b{display:block;padding:14px}
 @media(max-width:700px){.emh-products__head{align-items:flex-start;flex-direction:column}.emh-products__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emh-products__grid img{height:130px}}
+
+
+/* Menus de langue et recherche rapide sur l'accueil */
+.emh-language-menu{position:absolute;z-index:50;top:calc(100% - 8px);right:var(--emh-pad);display:grid;min-width:190px;padding:7px;border:1px solid var(--emh-border);border-radius:16px;background:rgba(16,16,16,.96);backdrop-filter:blur(22px);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.emh-language-menu button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.emh-language-menu button:hover,.emh-language-menu button[aria-selected=true]{background:rgba(255,219,0,.13)}
+.emh-language-menu__check{margin-left:auto;color:var(--emh-accent)}
+.emh-search-panel{position:absolute;z-index:45;top:88px;right:var(--emh-pad);width:min(520px,calc(100% - 2 * var(--emh-pad)));padding:18px;border:1px solid var(--emh-border);border-radius:18px;background:rgba(16,16,16,.96);backdrop-filter:blur(22px);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.emh-search-panel label{display:block;margin-bottom:10px;color:#fff;font-size:.88rem;font-weight:600}
+.emh-search-panel>div{display:flex;gap:8px}
+.emh-search-panel input{min-width:0;flex:1;padding:12px 13px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#090909;color:#fff;font:inherit}
+.emh-search-panel button{padding:0 14px;border:0;border-radius:10px;background:var(--emh-accent);color:#111;font-weight:700;cursor:pointer}
+.emh-search-panel button:disabled{opacity:.45;cursor:not-allowed}
+.emh-search-panel .emh-search-close{padding:0 11px;background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem}
+@media(max-width:600px){.emh-search-panel{top:78px;right:var(--emh-pad)}.emh-search-panel>div{flex-wrap:wrap}.emh-search-panel input{flex-basis:100%}.emh-search-panel button{min-height:40px}}
