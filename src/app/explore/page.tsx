@@ -66,8 +66,8 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    badgeText:design.productGlass||"Des outils pour accélérer votre créativité."
   },
   services:{
-   title:"Explorez les catégories",
-   items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({title:c.title,text:c.description||"Découvrez les ressources de cette catégorie.",icon:"building",href:"/category/"+c.slug}))).map((x:any)=>({icon:x.icon||"building",title:x.title,text:x.text||"",href:x.href||(categories.find((cat:any)=>cat.title===x.title)?"/category/"+categories.find((cat:any)=>cat.title===x.title).slug:"/explore")}))
+   title:design.servicesTitle||"Explorez les catégories",
+   items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({id:String(c.id||c.slug),imageUrl:"",videoUrl:""}))).map((x:any,i:number)=>({id:String(x.id||i),imageUrl:String(x.imageUrl||x.image_url||""),videoUrl:String(x.videoUrl||x.video_url||"")}))
   },
   gallery:{title:design.galleryTitle||"Des ressources pour vos prochains projets.",speedSeconds:40,items:galleryItems},
   subcategories:{title:design.subcategoriesTitle||"Parcourez les sous-catégories",text:design.subcategoriesText||"Sélectionnez un cadre pour ouvrir sa collection.",exploreAll:{label:"Tout explorer",href:"/explore"},speedSeconds:45,items:subItems},
