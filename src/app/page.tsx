@@ -102,7 +102,7 @@ export default async function Home() {
                   videoUrl={p.preview_url || ""}
                 />
                 <b className="emh-product-card__name">{p.name}</b>
-                <a className="emh-product-card__link" href={`/product/${p.id}`}>Découvrir le produit <span aria-hidden="true">↗</span></a>
+                <a className="emh-product-card__link" href={`/product/${p.id}`}>Découvrir le produit</a>
               </article>
             ))}
           </div>
