@@ -32,14 +32,6 @@ export default function DownloadPageSettings() {
       .catch(() => setMessage("Impossible de charger les réglages."))
   }, []);
 
-  const previewUrl = useMemo(() => {
-    const params = new URLSearchParams({
-      preview: "1",
-      bgType: type,
-      bgUrl: type === "color" ? "" : url
-    });
-    return "/telecharger?" + params.toString();
-  }, [type, url]);
 
   async function save() {
     if (type !== "color") {
@@ -115,15 +107,6 @@ export default function DownloadPageSettings() {
         </button>
         {message && <p role="status">{message}</p>}
 
-        <div style={{marginTop: 30}}>
-          <h2>Aperçu en direct</h2>
-          <p className="muted">L’aperçu ne déclenche aucun téléchargement.</p>
-          <iframe
-            title="Aperçu de la page de téléchargement"
-            src={previewUrl}
-            style={{display: "block", width: "100%", height: "min(68vh, 620px)", minHeight: 420, border: "1px solid rgba(148,163,184,.25)", borderRadius: 16, background: "#000"}}
-          />
-        </div>
       </div>
     </section>
   </main>;
