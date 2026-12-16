@@ -1,8 +1,9 @@
 "use client";
 
 import {useState} from "react";
+import type {CSSProperties} from "react";
 
-type Props = {productId: string; label?: string; style?: React.CSSProperties};
+type Props = {productId: string; label?: string; style?: CSSProperties};
 
 export default function FreeDownloadButton({productId,label="Télécharger gratuitement",style}:Props){
   const [busy,setBusy]=useState(false);
