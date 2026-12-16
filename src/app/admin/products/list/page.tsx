@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useState} from "react";
 import RichText,{plainRichText} from "@/components/RichText";
 
-type Product={id:string;name:string;published:boolean;image_url?:string|null;preview_image_url?:string|null;category_slug?:string|null;subcategory?:string|null};
+type Product={id:string;name:string;published:boolean;is_free?:boolean;free_label?:string;free_label_color?:string;free_label_font_family?:string;free_label_font_size?:number;image_url?:string|null;preview_image_url?:string|null;category_slug?:string|null;subcategory?:string|null};
 type Category={id?:string;slug:string;title:string;visible?:boolean};
 
 export default function ProductList(){
@@ -29,7 +29,7 @@ export default function ProductList(){
     <div className="row" style={{justifyContent:"space-between",gap:12,flexWrap:"wrap",marginBottom:16}}><h2 style={{margin:0}}>{activeTitle}</h2><span className="muted">{filtered.length} résultat(s)</span></div>
     {grouped.map(group=><section key={group.key} style={{marginBottom:30}} aria-labelledby={"catalogue-"+group.key}><div className="row" style={{justifyContent:"space-between",gap:12,marginBottom:14}}><h2 id={"catalogue-"+group.key} style={{margin:0}}>{group.title}</h2><span className="muted">{group.products.length} produit(s)</span></div><div className="catalogue-product-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:16,alignItems:"stretch"}}>
      {group.products.map(p=>{const displayImage=p.image_url||p.preview_image_url;return <article key={p.id} className="panel" style={{padding:12,minWidth:0,display:"flex",flexDirection:"column",gap:10}}>
-      <div style={{width:"100%",aspectRatio:"16 / 9",overflow:"hidden",borderRadius:10,background:"#111827",display:"grid",placeItems:"center"}}>{displayImage?<img src={displayImage} alt={"Miniature de "+plainRichText(p.name)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span className="muted" style={{fontSize:12}}>Miniature non disponible</span>}</div>
+      <div style={{position:"relative",width:"100%",aspectRatio:"16 / 9",overflow:"hidden",borderRadius:10,background:"#111827",display:"grid",placeItems:"center"}}>{displayImage?<img src={displayImage} alt={"Miniature de "+plainRichText(p.name)} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span className="muted" style={{fontSize:12}}>Miniature non disponible</span>}<span style={{position:"absolute",top:9,right:9,padding:"5px 9px",borderRadius:6,background:p.is_free?"rgba(8,8,8,.9)":"rgba(255,219,0,.94)",color:p.is_free?(p.free_label_color||"#ffdb00"):"#171717",fontFamily:p.is_free?(p.free_label_font_family||"Arial, sans-serif"):"Arial, sans-serif",fontSize:p.is_free?(p.free_label_font_size||13):11,fontWeight:900,letterSpacing:".07em"}}>{p.is_free?(p.free_label||"GRATUIT"):"👑 PREMIUM"}</span></div>
       <b style={{minHeight:42,overflowWrap:"anywhere"}}><RichText value={p.name}/></b>
       <div className="row" style={{gap:8,flexWrap:"wrap",marginTop:"auto"}}><a className="btn secondary" href={"/admin/products/edit/"+p.id}>Modifier</a><button className="btn secondary" onClick={()=>copy(p.id)}>Copier le lien</button></div>
      </article>})}
