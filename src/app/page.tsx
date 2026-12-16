@@ -83,7 +83,7 @@ export default async function Home() {
   const selectedProductIds: string[] = Array.isArray(legacy.featured_product_ids) ? legacy.featured_product_ids : [];
   const availableProducts = (products || []).filter((p: Obj) => Boolean(p.image_url || p.preview_image_url || p.preview_url));
   const visibleProducts = Array.isArray(legacy.featured_product_ids)
-    ? selectedProductIds.map((id) => availableProducts.find((p: Obj) => p.id === id)).filter(Boolean)
+    ? selectedProductIds.map((id) => availableProducts.find((p: Obj) => p.id === id)).filter((p): p is Obj => Boolean(p))
     : availableProducts.slice(0, 6);
   return (
     <>
