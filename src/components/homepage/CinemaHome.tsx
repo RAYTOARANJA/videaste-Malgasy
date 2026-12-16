@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
 import {
@@ -119,7 +119,7 @@ export default function CinemaHome({
     setLanguageOpen(false);
     window.location.reload();
   }
-  function submitSearch(event: React.FormEvent<HTMLFormElement>) {
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = searchValue.trim();
     if (query) window.location.href = `/explore?q=${encodeURIComponent(query)}`;
