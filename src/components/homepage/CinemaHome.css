@@ -1216,3 +1216,9 @@
  .emh-main{padding-left:var(--emh-pad);padding-right:var(--emh-pad)}
  .emh-products{padding-left:var(--emh-pad);padding-right:var(--emh-pad)}
 }
+
+
+/* Keep the native language control free of the homepage's yellow focus treatment. */
+.emh-home .emh-language-select:focus-visible {
+  outline: revert;
+}
