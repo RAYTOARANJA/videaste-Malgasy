@@ -3,6 +3,7 @@ import {usePathname} from "next/navigation";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
 import "./AdminWorkspaceShell.css";
+import "./EmpAdminTheme.css";
 
 type IconName="grid"|"plus"|"box"|"layers"|"sparkle"|"home"|"play"|"layout"|"type"|"lock"|"card"|"download"|"search"|"out"|"menu"|"film"|"arrow"|"close";
 const paths:Record<IconName,string>={
@@ -28,12 +29,12 @@ export default function AdminWorkspaceShell({children}:{children:React.ReactNode
  if(hidden)return <>{children}</>;
  async function logout(){try{const r=await fetch("/api/admin/logout",{method:"POST",cache:"no-store",credentials:"same-origin"});if(r.ok)location.replace("/admin");}catch{}}
  const here=current(pathname);
- return <div className="adm"><div className={"adm-scrim"+(open?" is-open":"")} onClick={()=>setOpen(false)}/><aside className={"adm-side"+(open?" is-open":"")}>
+ return <div className="emp-admin"><div className="adm"><div className={"adm-scrim"+(open?" is-open":"")} onClick={()=>setOpen(false)}/><aside className={"adm-side"+(open?" is-open":"")}>
  <Link href="/admin/dashboard" className="adm-brand"><span className="adm-mark">✦</span><span><b>Edit Market Pro</b><small>Espace administrateur</small></span></Link>
  <label className="adm-search"><Icon name="search" size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher une page…"/></label>
  <nav className="adm-nav" aria-label="Navigation administrateur">{visible.map(g=><section key={g.title}><small>{g.title}</small>{g.items.map(i=><Link key={i.href} href={i.href} className={active(pathname,i.href)?"is-active":""}><span className="adm-nav-icon"><Icon name={i.icon} size={17}/></span>{i.label}</Link>)}</section>)}{!visible.length&&<p className="adm-empty">Aucune page trouvée.</p>}</nav>
  <div className="adm-side-foot"><a href="/" target="_blank" rel="noreferrer" className="adm-foot-link">Voir la boutique</a><button type="button" className="adm-foot-btn" onClick={logout}><Icon name="out" size={16}/> Déconnexion</button></div>
  </aside><section className="adm-main"><header className="adm-top"><button type="button" className="adm-burger" aria-label="Ouvrir le menu" onClick={()=>setOpen(true)}><Icon name="menu" size={20}/></button>
  <nav className="adm-pills" aria-label="Accès rapides">{pills.map(p=>{const on=p.href==="/admin/dashboard"?pathname===p.href:p.href==="/admin/products/list"?pathname.startsWith("/admin/products"):p.href==="/admin/explorer"?pathname==="/admin/explorer":p.href==="/admin/design"?(pathname==="/admin/design"||pathname.startsWith("/admin/design/")&&!pathname.startsWith("/admin/design/checkout")&&!pathname.startsWith("/admin/design/payment")&&!pathname.startsWith("/admin/design/download"))||pathname==="/admin/homepage"||pathname==="/admin/fonts":pathname.startsWith("/admin/design/checkout")||pathname.startsWith("/admin/design/payment")||pathname.startsWith("/admin/design/download");return <Link key={p.href} href={p.href} className={on?"is-on":""}>{on&&<i/>}{p.label}</Link>})}</nav>
- <div className="adm-top-right"><span className="adm-live"><i/> Système actif</span><span className="adm-avatar">E</span></div></header><main className="adm-content"><div className="adm-crumb"><span>Admin</span><b>/</b><strong>{here?.label||"Administration"}</strong></div>{children}</main></section></div>;
+ <div className="adm-top-right"><span className="adm-live"><i/> Système actif</span><span className="adm-avatar">E</span></div></header><main className="adm-content"><div className="adm-crumb"><span>Admin</span><b>/</b><strong>{here?.label||"Administration"}</strong></div>{children}</main></section></div></div>;
 }
