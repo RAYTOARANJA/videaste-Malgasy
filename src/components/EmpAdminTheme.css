@@ -306,3 +306,82 @@
   border-color: rgba(255,255,255,.38) !important;
   color: #fff !important;
 }
+
+
+/* Administration — harmonisation finale noire et or, sans modifier les formulaires ni leurs états. */
+.emp-admin .adm{
+  --a:var(--emp-gold);--ai:#17130a;--bg:var(--emp-bg);--s1:var(--emp-panel);--s2:var(--emp-field);
+  --s3:#20232b;--line:var(--emp-line);--line2:var(--emp-line-strong);--tx:var(--emp-text);
+  --mut:var(--emp-muted);--r:16px;--r2:12px;
+  background:var(--emp-bg)!important;background-image:none!important;color:var(--emp-text)!important;
+}
+.emp-admin .adm-top{background:rgba(12,13,17,.94)!important;background-image:none!important;border-bottom:1px solid var(--emp-line)}
+.emp-admin .adm-pills{background:var(--emp-panel)!important;border:1px solid var(--emp-line);border-radius:12px}
+.emp-admin .adm-pills a{color:var(--emp-muted)}
+.emp-admin .adm-pills a.is-on{background:var(--emp-gold-soft)!important;color:var(--emp-gold)!important}
+.emp-admin .adm-pills a.is-on i{background:var(--emp-gold)!important}
+.emp-admin .adm-mark,.emp-admin .adm-avatar{background:var(--emp-gold)!important;color:#17130a!important;box-shadow:none!important}
+.emp-admin .adm-go{background:var(--emp-gold)!important;color:#17130a!important}
+.emp-admin .adm-white{background:var(--emp-panel)!important;color:var(--emp-text)!important;border:1px solid var(--emp-line);box-shadow:none}
+.emp-admin .adm-white h3,.emp-admin .adm-prow,.emp-admin .adm-prow-main b{color:var(--emp-text)!important}
+.emp-admin .adm-prow:hover{background:rgba(255,255,255,.05)}
+.emp-admin .adm-prow.sel{background:var(--emp-gold-soft)!important;color:var(--emp-text)!important}
+.emp-admin .adm-prow.sel .adm-prow-main small{color:var(--emp-muted)!important}
+.emp-admin .adm-thumb{border-color:var(--emp-line)}
+.emp-admin .adm-pill{background:var(--emp-field);border-color:var(--emp-line);color:var(--emp-text)}
+.emp-admin .adm-prow.sel .adm-pill{background:var(--emp-gold-soft);color:var(--emp-gold)}
+.emp-admin .adm-detail{background:#101218!important;border:1px solid var(--emp-line);color:var(--emp-text)}
+.emp-admin .adm-detail-foot{background:var(--emp-field)!important}
+.emp-admin .adm-tile{background:var(--emp-field);border-color:var(--emp-line)}
+.emp-admin .adm-tile:hover{border-color:var(--emp-gold)}
+.emp-admin .adm-tile span,.emp-admin .adm-chip:hover,.emp-admin .adm-hub-card em{color:var(--emp-gold)}
+.emp-admin .adm-hub-group>h2 span,.emp-admin .adm-hub-icon{background:var(--emp-gold-soft);color:var(--emp-gold)}
+.emp-admin .adm-hub-card:hover{border-color:rgba(245,196,81,.55)}
+.emp-admin .adm-content .field,
+.emp-admin .adm-content label.field{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+.emp-admin .adm-content .field>label,
+.emp-admin .adm-content label.field>label{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+.emp-admin .adm-content .emp-rich-editor{width:100%;min-width:0;border:1px solid var(--emp-line)!important;border-radius:12px!important;background:var(--emp-field)!important;box-shadow:none!important}
+.emp-admin .adm-content .emp-rich-layout{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:stretch;gap:0}
+.emp-admin .adm-content .emp-rich-content{grid-column:2;grid-row:1;min-width:0;background:transparent!important;color:var(--emp-text)!important}
+.emp-admin .adm-content .emp-rich-toolbar{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;min-width:0;border:0;border-right:1px solid var(--emp-line);border-radius:0;background:var(--emp-panel)!important}
+.emp-admin .adm-content .emp-rich-toolbar .emp-rich-color{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px}
+.emp-admin .adm-content .emp-rich-toolbar .emp-rich-color input[type=color]{
+  flex:0 0 38px;width:38px!important;min-width:38px;height:28px!important;min-height:28px;padding:2px!important;
+  border:1px solid var(--emp-line)!important;border-radius:7px!important;background:var(--emp-field)!important;appearance:none;
+}
+.emp-admin .adm-content .emp-rich-toolbar button,
+.emp-admin .adm-content .emp-rich-toolbar select{width:100%;min-width:0;max-width:100%}
+.emp-admin .adm-content .emp-rich-toolbar button:focus-visible,
+.emp-admin .adm-content .emp-rich-toolbar select:focus-visible,
+.emp-admin .adm-content .emp-rich-toolbar input:focus-visible{outline:2px solid var(--emp-gold)!important;outline-offset:2px}
+.emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"]{min-width:0;scrollbar-width:thin}
+.emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"] .btn{white-space:normal;text-align:left}
+.emp-admin .adm-content .emp-savebar{background:rgba(20,22,28,.97)!important;border-top:1px solid var(--emp-line)!important}
+.emp-admin .adm-content .emp-savebar .btn{min-height:42px}
+.emp-admin .login-shell{border-color:var(--emp-line)!important;background:var(--emp-panel)!important;box-shadow:0 28px 80px #0008!important}
+.emp-admin .login-visual,.emp-admin .login-visual-placeholder{
+  background:radial-gradient(ellipse at 48% 35%,rgba(245,196,81,.16),transparent 45%),linear-gradient(145deg,#191a20,#0c0d11 70%)!important;
+}
+.emp-admin .login-tabs .is-active{color:#17130a!important}
+.emp-admin .login-kicker{color:var(--emp-gold)!important}
+.emp-admin .login-field{background:var(--emp-field)!important;border-color:var(--emp-line)!important}
+.emp-admin .login-field:focus-within{border-color:var(--emp-gold)!important;box-shadow:0 0 0 3px var(--emp-gold-soft)!important}
+.emp-admin .login-submit{background:var(--emp-gold)!important;border-color:var(--emp-gold)!important;color:#17130a!important}
+@media(min-width:1000px){
+  .emp-admin .adm-content .emp-rich-layout{grid-template-columns:190px minmax(0,1fr)}
+  .emp-admin .adm-content .emp-rich-toolbar{grid-column:1;grid-row:1;border-right:1px solid var(--emp-line);border-bottom:0}
+  .emp-admin .adm-content .emp-rich-content{grid-column:2;grid-row:1;min-height:240px}
+}
+@media(max-width:999px){
+  .emp-admin .adm-content .emp-rich-layout{grid-template-columns:minmax(0,1fr)}
+  .emp-admin .adm-content .emp-rich-toolbar{grid-column:1;grid-row:1;border:0;border-bottom:1px solid var(--emp-line);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .emp-admin .adm-content .emp-rich-toolbar-title,
+  .emp-admin .adm-content .emp-rich-tool-row,
+  .emp-admin .adm-content .emp-rich-toolbar .emp-rich-reset{grid-column:1/-1}
+  .emp-admin .adm-content .emp-rich-content{grid-column:1;grid-row:2;min-height:150px}
+}
