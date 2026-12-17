@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import RichText from "@/components/RichText";
 type Settings={title:string;description:string;visual_title:string;visual_description:string;image_url:string;video_url:string;media_mode:"image"|"video";accent:string;background:string};
-const defaults:Settings={title:"Welcome back",description:"Connecte-toi à ton espace administrateur pour gérer Edit Market Pro.",visual_title:"Where ideas flow",visual_description:"Un espace premium pour découvrir, créer et partager des ressources créatives.",image_url:"",video_url:"",media_mode:"image",accent:"#27b9e8",background:"#07070b"};
+const defaults:Settings={title:"Welcome back",description:"Connecte-toi à ton espace administrateur pour gérer Edit Market Pro.",visual_title:"Where ideas flow",visual_description:"Un espace premium pour découvrir, créer et partager des ressources créatives.",image_url:"",video_url:"",media_mode:"image",accent:"#f5c451",background:"#0c0d11"};
 type Stage="login"|"verify"|"enroll"|"recover";
 export default function Login(){
  const [email,E]=useState(""),[password,P]=useState(""),[code,C]=useState(""),[err,S]=useState(""),[busy,B]=useState(false),[settings,D]=useState<Settings>(defaults),[showPassword,SP]=useState(false),[stage,ST]=useState<Stage>("login"),[factorId,FI]=useState(""),[qr,Q]=useState(""),[secret,SS]=useState("");
