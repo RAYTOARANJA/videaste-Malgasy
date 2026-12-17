@@ -175,7 +175,11 @@ export default function HeroCarousel({ brand, hero }: Props) {
                 aria-current={isActive}
                 tabIndex={abs > 2 ? -1 : 0}
                 onClick={(e) => {
-                  if (!isActive && hero.clickEnabled !== false) {
+                  if (hero.clickEnabled === false) {
+                    e.preventDefault();
+                    return;
+                  }
+                  if (!isActive) {
                     e.preventDefault();
                     go(i);
                   }
