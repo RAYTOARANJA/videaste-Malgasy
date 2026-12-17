@@ -126,7 +126,7 @@
 .site-theme .emh-home .emh-bg__glow--c{background:radial-gradient(circle,rgba(46,196,182,.16),transparent 70%)}
 
 /* Visitor-facing Liquid Glass buttons — restore the approved transparent treatment. */
-.site-theme.public-theme :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product){
+.site-theme.public-theme :not(.explorer-editorial button) :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):not(.product-gallery-arrow):not(.video-preview-play):not(.emh-iconbtn){
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:48px;min-width:150px;padding:12px 28px;
   border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;
@@ -137,16 +137,16 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px rgba(0,0,0,.22)!important;
   transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease,filter .22s ease;
 }
-.site-theme.public-theme :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):hover{
+.site-theme.public-theme :not(.explorer-editorial button) :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):not(.product-gallery-arrow):not(.video-preview-play):not(.emh-iconbtn):hover{
   border-color:rgba(255,255,255,.48)!important;
   background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.09))!important;
   color:#fff!important;filter:none;transform:translateY(-2px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 15px 34px rgba(0,0,0,.3)!important;
 }
-.site-theme.public-theme :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):active{
+.site-theme.public-theme :not(.explorer-editorial button) :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):not(.product-gallery-arrow):not(.video-preview-play):not(.emh-iconbtn):active{
   transform:translateY(0) scale(.985);
 }
-.site-theme.public-theme :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):focus-visible{
+.site-theme.public-theme :not(.explorer-editorial button) :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):not(.paychoice):not(.emh-search__submit):not(.category-view-product):not(.product-gallery-arrow):not(.video-preview-play):not(.emh-iconbtn):focus-visible{
   outline:2px solid rgba(255,255,255,.78)!important;outline-offset:3px;
 }
 .site-theme.public-theme :is(button,.btn,.btn-primary,.btn-glass,.btn-secondary,.secondary,.login-submit,.category-search button,.category-sort button,.product-buy,.status-actions a,.checkout-submit,.emh-btn,.emh-button,.emh-cta,.emh-header a[role=button]):disabled{
@@ -163,3 +163,11 @@
 .site-theme.public-theme .emh-search__submit:hover{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.5)!important;transform:translateY(-1px)}
 /* Payment-method choice cards remain cards; their selection and payment behavior are untouched. */
 .site-theme.public-theme .paychoice,.site-theme.public-theme .mobile-provider-card{cursor:pointer}
+
+/* Existing compact controls keep their original framing and dimensions. */
+.site-theme.public-theme :is(.product-gallery-arrow,.video-preview-play,.category-view-product,.emh-iconbtn,.product-gallery-nav button,.product-gallery-dots button){
+  min-width:0!important;min-height:0!important;
+}
+.site-theme.public-theme .product-gallery-nav button{padding:0!important;border-radius:10px!important}
+.site-theme.public-theme .product-gallery-dots button{padding:0!important;border:0!important;border-radius:10px!important;background:rgba(190,201,232,.34)!important;box-shadow:none!important;backdrop-filter:none!important}
+.site-theme.public-theme .product-gallery-dots button.active{background:linear-gradient(90deg,#6eebff,#8b5cf6)!important}
