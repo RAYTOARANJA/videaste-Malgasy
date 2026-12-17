@@ -1768,3 +1768,30 @@ input, select, textarea { min-width:0; }
 .public-theme button:not(.papi-selection button):not(.paychoice):not(.papi-operator-card):focus-visible {
   outline:2px solid rgba(180,195,220,.75)!important;outline-offset:3px;
 }
+
+
+/* SITE-WIDE BUTTON PALETTE — remove yellow/gold from ordinary actions on every page.
+   Payment-method choice cards (.paychoice) keep their separate card styling and behavior. */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], a.btn, a.emh-btn, [role="button"]):not(.paychoice):not(.payment-method-card):not(.stripe-choice):not(.papi-choice) {
+  --button-accent: #ffffff;
+}
+:where(.btn, button.btn, a.btn, .emh-btn, .category-search button, .category-sort button, .product-buy, .status-actions .btn, .download-item .btn) {
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.055)) !important;
+  background-color: rgba(255,255,255,.075) !important;
+  background-image: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.055)) !important;
+  color: #f7f8ff !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 22px rgba(0,0,0,.2) !important;
+}
+:where(.btn, button.btn, a.btn, .emh-btn, .category-search button, .category-sort button, .product-buy, .status-actions .btn, .download-item .btn):hover {
+  background: rgba(255,255,255,.16) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.4) !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.25) !important;
+}
+.emh-btn--primary {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 22px rgba(0,0,0,.22) !important;
+}
