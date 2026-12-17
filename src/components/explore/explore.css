@@ -355,3 +355,20 @@
 .xp-root .xp-footer a{color:rgba(255,255,255,.78)!important}
 .xp-root .xp-footer a:hover{color:#fff!important}
 .xp-root :focus-visible{outline:2px solid rgba(255,255,255,.85)!important;outline-offset:3px}
+
+
+/* FINAL FRAME ALIGNMENT — Explore */
+.xp-root{width:100%;max-width:none;min-width:0;overflow-x:clip;padding-inline:clamp(14px,3vw,42px)}
+.xp-root>.xp-panel,.xp-root>.xp-footer{width:100%;max-width:1440px;margin-left:auto;margin-right:auto}
+.xp-root>.xp-hero{width:100%;max-width:1440px;margin-left:auto;margin-right:auto}
+.xp-root .xp-panel{min-width:0}
+.xp-root .xp-services__grid,.xp-root .xp-features,.xp-root .xp-about__text,.xp-root .xp-featured__text{min-width:0}
+@media(max-width:900px){
+ .xp-root{padding-inline:14px}
+ .xp-root>.xp-panel,.xp-root>.xp-footer{width:100%;margin-left:auto;margin-right:auto}
+}
+@media(max-width:560px){
+ .xp-root{padding-inline:10px}
+ .xp-root .xp-panel{padding:22px 16px;border-radius:18px}
+ .xp-root .xp-footer{padding:18px 16px}
+}
