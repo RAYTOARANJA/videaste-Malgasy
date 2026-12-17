@@ -4,7 +4,7 @@ import AdminDesignPreview from "@/components/AdminDesignPreview";
 import RichTextEditor from "@/components/RichTextEditor";
 type Font={id:string;name:string;family:string};
 type Settings={title:string;description:string;visual_title:string;visual_description:string;image_url:string;video_url:string;media_mode:"image"|"video";accent:string;background:string};
-const defaults:Settings={title:"Welcome back",description:"Connecte-toi à ton espace administrateur pour gérer Edit Market Pro.",visual_title:"Where ideas flow",visual_description:"Un espace premium pour découvrir, créer et partager des ressources créatives.",image_url:"",video_url:"",media_mode:"image",accent:"#27b9e8",background:"#07070b"};
+const defaults:Settings={title:"Welcome back",description:"Connecte-toi à ton espace administrateur pour gérer Edit Market Pro.",visual_title:"Where ideas flow",visual_description:"Un espace premium pour découvrir, créer et partager des ressources créatives.",image_url:"",video_url:"",media_mode:"image",accent:"#f5c451",background:"#0c0d11"};
 export default function LoginDesign(){const [s,S]=useState<Settings>(defaults),[busy,B]=useState(false),[uploading,U]=useState(false),[msg,M]=useState(""),[loading,L]=useState(true),[fonts,F]=useState<Font[]>([]);
 useEffect(()=>{fetch("/api/admin/design-assets",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>F(Array.isArray(d?.fonts)?d.fonts:[])).catch(()=>{});},[]);
 useEffect(()=>{fetch("/api/admin/login-design",{cache:"no-store"}).then(async r=>{if(r.status===401){location.href="/admin";return}if(!r.ok)throw Error("Impossible de charger les paramètres.");S({...defaults,...await r.json()})}).catch(e=>M(e.message||"Erreur de chargement.")).finally(()=>L(false))},[]);
