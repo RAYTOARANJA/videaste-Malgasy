@@ -70,6 +70,7 @@ export type ExploreContent = {
     since: string;
     autoplayMs: number;      // 0 = pas d'autoplay
     direction: "ltr" | "rtl"; // sens de défilement du carrousel
+    transitionMs?: number; // durée de l’agrandissement de la carte vers le fond
     categories: ExploreCategory[];
   };
   about: {
