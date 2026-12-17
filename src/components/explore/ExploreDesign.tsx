@@ -82,17 +82,22 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
         </div>
       </section>
 
-      {/* GALERIE — images seules, défilement infini vers la gauche */}
-      <section className="xp-panel xp-gallery" data-section="gallery">
-        <h2 className="xp-h2 xp-gallery__title">{c.gallery.title}</h2>
-        <Marquee direction="left" seconds={c.gallery.speedSeconds} label={c.gallery.title}>
-          {c.gallery.items.map((g) => (
-            <figure className="xp-frame" key={g.id}>
-              <img src={g.imageUrl} alt={g.alt || ""} loading="lazy" draggable={false} />
-            </figure>
-          ))}
-        </Marquee>
-      </section>
+      {/* GALERIES — images seules, défilement horizontal configurable */}
+      {(c.gallery.sections?.length ? c.gallery.sections : [{ id: "gallery-default", title: c.gallery.title, imageUrls: c.gallery.items.map((item) => item.imageUrl), speedSeconds: c.gallery.speedSeconds, direction: "left" as const }]).map((gallery) => (
+        <section className="xp-panel xp-gallery" data-section="gallery" key={gallery.id}>
+          {gallery.eyebrow ? <span className="xp-eyebrow">{gallery.eyebrow}</span> : null}
+          <h2 className="xp-h2 xp-gallery__title">{gallery.title}</h2>
+          {gallery.description ? <p className="xp-muted">{gallery.description}</p> : null}
+          <Marquee direction={gallery.direction || "left"} seconds={gallery.speedSeconds || c.gallery.speedSeconds} label={gallery.title}>
+            {(gallery.imageUrls || []).map((url, index) => (
+              <figure className="xp-frame" key={gallery.id + "-" + index}>
+                <img src={url} alt={gallery.caption || ""} loading="lazy" draggable={false} />
+              </figure>
+            ))}
+          </Marquee>
+          {gallery.caption ? <p className="xp-muted">{gallery.caption}</p> : null}
+        </section>
+      ))}
 
       {/* SOUS-CATÉGORIES — cadres cliquables, infini vers la droite */}
       <section className="xp-panel xp-subs" data-section="subcategories">
@@ -103,7 +108,7 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
           </div>
 
         </div>
-        <Marquee direction="right" seconds={c.subcategories.speedSeconds} label={c.subcategories.title}>
+        <Marquee direction={c.subcategories.direction || "right"} seconds={c.subcategories.speedSeconds} label={c.subcategories.title}>
           {c.subcategories.items.map((s) => (
             <Link href={s.href || "#"} className="xp-frame xp-frame--link" key={s.id}>
               <Media url={s.mediaUrl} alt={s.title} />
