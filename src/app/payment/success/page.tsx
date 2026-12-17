@@ -5,7 +5,7 @@ export const revalidate=0;
 export default async function Success({searchParams}:{searchParams:Promise<{session_id?:string}>}){
  const {session_id=""}=await searchParams;
  if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(session_id))return <Pending/>;
- let downloadPath="";
+ let downloadPath="",manualOrderId="";
  try{
   const s=await stripe().checkout.sessions.retrieve(session_id);
   if(s.status!=="complete"||s.payment_status!=="paid"||s.mode!=="payment"||!s.metadata?.order_id)return <Pending/>;
@@ -18,9 +18,9 @@ export default async function Success({searchParams}:{searchParams:Promise<{sess
   if(!done)return <Pending/>;
   const {data:p}=await db().from("emp_products").select("name,delivery_mode").eq("id",done.o.product_id).maybeSingle();
   try{await receiptOnce(done.o,p?.name||"Produit",done.t,"Stripe")}catch{/* Le webhook Stripe pourra retenter l'envoi du reçu. */}
-  if(p?.delivery_mode==="manual")redirect("/payment/manual-confirmation?order="+encodeURIComponent(done.o.id));downloadPath="/telecharger?token="+encodeURIComponent(done.t);
+  if(p?.delivery_mode==="manual")manualOrderId=done.o.id;else downloadPath="/telecharger?token="+encodeURIComponent(done.t);
  }catch{return <Pending/>;}
- if(downloadPath)redirect(downloadPath);
+ if(manualOrderId)redirect("/payment/manual-confirmation?order="+encodeURIComponent(manualOrderId));if(downloadPath)redirect(downloadPath);
  return <Pending/>;
 }
 function Pending(){return <main className="wrap"><header className="top"><b>EDIT MARKET PRO</b><span className="muted">Paiement sécurisé</span></header><section className="hero"><div className="panel status-card"><div className="status-mark">✓</div><p className="muted">PAIEMENT REÇU · VALIDATION SERVEUR</p><h1>Confirmation en cours</h1><p>Nous vérifions la confirmation officielle de Stripe. Cette page s'actualisera automatiquement. Votre espace de téléchargement sera ouvert uniquement après validation du paiement.</p><meta httpEquiv="refresh" content="5"/></div></section></main>}
