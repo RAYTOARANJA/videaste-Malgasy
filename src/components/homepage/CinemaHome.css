@@ -1319,8 +1319,3 @@
  .emh-products{padding-left:var(--emh-pad);padding-right:var(--emh-pad)}
 }
 
-
-/* Browser-native language control: no custom or yellow focus styling. */
-.emh-home .emh-language-select:focus-visible {
-  outline: revert;
-}
