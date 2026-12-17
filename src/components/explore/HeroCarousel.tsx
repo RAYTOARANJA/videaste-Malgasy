@@ -16,6 +16,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
   const cats = hero.categories;
   const n = cats.length;
   const transitionMs = Math.max(200, Math.min(5000, Number(hero.transitionMs) || 1000));
+  const cardTransitionMs = Math.max(200, Math.min(3000, Number(hero.cardTransitionMs) || 950));
   const [active, setActive] = useState(0);
   const [base, setBase] = useState(0); // fond affiché
   const [incoming, setIncoming] = useState<Incoming | null>(null);
@@ -88,7 +89,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [active, go, n]);
+  }, [active, go, n, hero.wheelEnabled]);
 
   const current = cats[active];
   if (!current) return null;
@@ -99,9 +100,10 @@ export default function HeroCarousel({ brand, hero }: Props) {
       className="xp-hero"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onPointerDown={(e) => (touchX.current = e.clientX)}
+      style={{ "--xp-card-transition": `${cardTransitionMs}ms` } as React.CSSProperties}
+      onPointerDown={(e) => { if (hero.touchEnabled !== false) touchX.current = e.clientX; }}
       onPointerUp={(e) => {
-        if (touchX.current == null) return;
+        if (hero.touchEnabled === false || touchX.current == null) return;
         const dx = e.clientX - touchX.current;
         touchX.current = null;
         if (Math.abs(dx) > 60) go(active + (dx > 0 ? -1 : 1));
@@ -173,7 +175,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
                 aria-current={isActive}
                 tabIndex={abs > 2 ? -1 : 0}
                 onClick={(e) => {
-                  if (!isActive) {
+                  if (!isActive && hero.clickEnabled !== false) {
                     e.preventDefault();
                     go(i);
                   }
