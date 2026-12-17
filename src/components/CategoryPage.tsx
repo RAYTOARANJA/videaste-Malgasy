@@ -12,20 +12,20 @@ const PAGE_SIZE = 6;
 
 // Dégradés de secours quand aucune image n'a été uploadée
 const GRADS = [
-  "linear-gradient(180deg,#14002e 0,#6a0dad 55%,#ff3cac 56%,#2b0b4a)",
-  "linear-gradient(135deg,#f6d365,#6a3093 45%,#1e1e3f)",
-  "linear-gradient(135deg,#00c6ff,#0072ff 40%,#e100ff)",
-  "linear-gradient(135deg,#0f0c29,#302b63 50%,#24c6dc)",
-  "linear-gradient(135deg,#ff512f,#dd2476 60%,#1a1a2e)",
-  "linear-gradient(135deg,#43cea2,#185a9d 55%,#0b0b1a)",
+  "linear-gradient(145deg,#303030 0%,#111111 58%,#050505 100%)",
+  "linear-gradient(135deg,#262626 0%,#151515 52%,#080808 100%)",
+  "linear-gradient(135deg,#383838 0%,#191919 48%,#090909 100%)",
+  "linear-gradient(145deg,#202020 0%,#0b0b0b 62%,#303030 100%)",
+  "linear-gradient(135deg,#292929 0%,#101010 58%,#050505 100%)",
+  "linear-gradient(135deg,#343434 0%,#171717 55%,#080808 100%)",
 ];
 const SUB_GRADS = [
-  "linear-gradient(135deg,#ff2bd6,#3a0ca3 60%,#00e5ff)",
-  "linear-gradient(135deg,#0f2027,#2c5364 50%,#f6d365)",
-  "linear-gradient(135deg,#232526,#ff7e5f 60%,#feb47b)",
-  "linear-gradient(135deg,#1d2671,#c33764 70%,#ffd1ff)",
-  "linear-gradient(135deg,#00b09b,#0f0c29 70%,#96c93d)",
-  "linear-gradient(135deg,#f953c6,#b91d73 50%,#1a1a2e)",
+  "linear-gradient(135deg,#252525 0%,#111111 62%,#050505 100%)",
+  "linear-gradient(135deg,#303030 0%,#151515 55%,#080808 100%)",
+  "linear-gradient(135deg,#202020 0%,#090909 62%,#292929 100%)",
+  "linear-gradient(135deg,#383838 0%,#171717 55%,#080808 100%)",
+  "linear-gradient(135deg,#292929 0%,#101010 60%,#050505 100%)",
+  "linear-gradient(135deg,#343434 0%,#141414 58%,#070707 100%)",
 ];
 const cssUrl = (u: string) => `url("${u.replace(/"/g, "%22")}")`;
 
