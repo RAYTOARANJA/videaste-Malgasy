@@ -194,3 +194,8 @@
  .emp-admin .adm-content .emp-step-nav button{width:auto;flex:none}
  .emp-admin .adm-content .emp-savebar{left:0;padding:10px 14px}
 }
+
+.emp-admin .adm-content .emp-product-step{background:var(--emp-panel)!important;border:1px solid var(--emp-line)!important;border-radius:16px!important;padding:22px}
+.emp-admin .adm-content .emp-delete-product{border-color:#704047!important;color:#ff9aa2!important}
+.emp-admin .adm-content .emp-delete-product:hover{background:rgba(255,110,125,.1)!important;border-color:#ff7a85!important}
+@media(max-width:700px){.emp-admin .adm-content .emp-product-step{padding:16px}.emp-admin .adm-content .emp-savebar span{display:none}.emp-admin .adm-content .emp-savebar .btn{width:100%;min-width:0}}
