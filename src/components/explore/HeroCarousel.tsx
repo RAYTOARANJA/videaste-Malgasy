@@ -15,6 +15,7 @@ type Incoming = { idx: number; inset: string; expanded: boolean };
 export default function HeroCarousel({ brand, hero }: Props) {
   const cats = hero.categories;
   const n = cats.length;
+  const transitionMs = Math.max(200, Math.min(5000, Number(hero.transitionMs) || 1000));
   const [active, setActive] = useState(0);
   const [base, setBase] = useState(0); // fond affiché
   const [incoming, setIncoming] = useState<Incoming | null>(null);
@@ -56,7 +57,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
         setBase(idx);
         setIncoming(null);
         busy.current = false;
-      }, 1000);
+      }, transitionMs);
     },
     [active, n]
   );
@@ -113,7 +114,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
       {incoming && (
         <div
           className={`xp-hero__bg xp-hero__bg--incoming ${incoming.expanded ? "is-expanded" : ""}`}
-          style={{ clipPath: incoming.expanded ? "inset(0px 0px 0px 0px round 0px)" : incoming.inset }}
+          style={{ clipPath: incoming.expanded ? "inset(0px 0px 0px 0px round 0px)" : incoming.inset, transition: `clip-path ${transitionMs}ms cubic-bezier(0.22, 1, 0.36, 1)` }}
         >
           <Media url={cats[incoming.idx]?.backgroundMediaUrl} alt="" className="xp-hero__bgmedia" />
         </div>
