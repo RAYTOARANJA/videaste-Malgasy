@@ -1889,3 +1889,131 @@ body:has(.checkout-page)::after {
 body:has(.pay-card-grid) .wrap {
   background-color: #000 !important;
 }
+
+
+/* BLACK BACKGROUNDS — category and all Stripe/PAPI checkout screens.
+   Visual-only overrides: payment forms, links, provider logos and payment logic stay intact. */
+html body:has(.cat-page),
+html body:has(.pay-card-grid),
+html body:has(.papi-selection),
+html body:has(.checkout-page) {
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+}
+html body:has(.cat-page)::before,
+html body:has(.cat-page)::after,
+html body:has(.pay-card-grid)::before,
+html body:has(.pay-card-grid)::after,
+html body:has(.papi-selection)::before,
+html body:has(.papi-selection)::after,
+html body:has(.checkout-page)::before,
+html body:has(.checkout-page)::after { display:none!important; }
+
+html body .cat-page,
+html body .cat-page .shell,
+html body .cat-page .main,
+html body .cat-page .side,
+html body .cat-page .panel,
+html body .cat-page .hero,
+html body .cat-page .card,
+html body .cat-page .feat,
+html body .cat-page .sub,
+html body .cat-page .th,
+html body .cat-page .cb,
+html body .cat-page .who,
+html body .cat-page .ic i,
+html body .cat-page .chip,
+html body .cat-page .nav,
+html body .cat-page .pager,
+html body .cat-page .toast {
+  background-color:#000000!important;
+  background-image:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body .cat-page .hero .stars,
+html body .cat-page .hero::before,
+html body .cat-page .hero::after,
+html body .cat-page::before,
+html body .cat-page::after {
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body .cat-page .card,
+html body .cat-page .panel,
+html body .cat-page .side,
+html body .cat-page .sub,
+html body .cat-page .feat {
+  box-shadow:none!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+
+html body:has(.pay-card-grid) .wrap,
+html body .papi-selection,
+html body .papi-selection .hero,
+html body .papi-selection .top,
+html body .papi-selection .papi-operator-card,
+html body .papi-selection .papi-logo-slot {
+  background-color:#000000!important;
+  background-image:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body .papi-selection::before,
+html body .papi-selection::after,
+html body .papi-operator-card::before,
+html body .papi-operator-card::after {
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+html body .papi-operator-card {
+  border-color:rgba(255,255,255,.18)!important;
+  box-shadow:none!important;
+}
+
+html body .checkout-page,
+html body .checkout-page .checkout-content,
+html body .checkout-page .checkout-visual-column,
+html body .checkout-page .checkout-form-column,
+html body .checkout-page .checkout-product-card,
+html body .checkout-page .checkout-product-caption,
+html body .checkout-page .checkout-order-card,
+html body .checkout-page .mobile-provider-card,
+html body .checkout-page .mobile-provider-steps,
+html body .checkout-page .orange-code-panel,
+html body .checkout-page .orange-code-heading,
+html body .checkout-page .checkout-email-wrap,
+html body .checkout-page .checkout-form input:not([type=hidden]),
+html body .checkout-page .checkout-form textarea,
+html body .checkout-page .checkout-form select {
+  background-color:#000000!important;
+  background-image:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+html body .checkout-page .checkout-product-card,
+html body .checkout-page .checkout-order-card,
+html body .checkout-page .mobile-provider-card,
+html body .checkout-page .orange-code-panel,
+html body .checkout-page .checkout-email-wrap {
+  border-color:rgba(255,255,255,.16)!important;
+}
+html body .checkout-page .checkout-image-glow {
+  display:none!important;
+}
+html body .checkout-page .checkout-submit {
+  background:#000000!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:1px solid rgba(255,255,255,.3)!important;
+  color:#ffffff!important;
+}
+html body .checkout-page .checkout-submit:disabled {
+  background:#000000!important;
+  color:#888888!important;
+}
