@@ -34,7 +34,8 @@ export async function sendManualDeliveryEmail(orderId:string,downloadUrl:string,
  const {data:p,error:productError}=await c.from("emp_products").select("delivery_mode").eq("id",o.product_id).maybeSingle();
  if(productError||p?.delivery_mode!=="manual")throw Error("Cette commande n'est pas en livraison manuelle.");
  if(!o.customer_email)throw Error("Adresse e-mail du client manquante.");
- const brand="Edit Market Pro";\n const logo=await emailLogoMarkup();
+ const brand="Edit Market Pro";
+ const logo=await emailLogoMarkup();
  const clean=(value:string)=>value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const text=String(messageText||("Bonjour "+String(o.customer_name||"")+",\n\nMerci pour votre achat sur Edit Market Pro !\n\nVoici votre lien de téléchargement :\n"+downloadUrl+"\n\nMerci pour votre confiance.")).replace(/\r/g,"").replace("[COLLER LE LIEN ICI]",downloadUrl).slice(0,12000);
  const html="<div style=\"background:#080808;color:#fff;padding:30px;font-family:Arial,sans-serif\"><div style=\"max-width:620px;margin:auto;padding:28px;border:1px solid #ffdb00;border-radius:16px;background:#171717\">"+logo+"<h1 style=\"color:#ffdb00\">Votre livraison est prête</h1><p>"+clean(text).replace(/\n/g,"<br>")+"</p><p><a href=\""+clean(parsed.toString())+"\" style=\"display:inline-block;padding:14px 22px;background:#ffdb00;color:#111;text-decoration:none;border-radius:8px;font-weight:bold\">Télécharger mon produit</a></p><p style=\"color:#aaa\">Edit Market Pro</p></div></div>";
@@ -45,7 +46,8 @@ export async function sendManualDeliveryEmail(orderId:string,downloadUrl:string,
  if(markError)throw Error("Brevo a accepté l'e-mail, mais son statut n'a pas pu être enregistré. Vérifie l'historique Brevo avant de réessayer.");
  return {sent:true,to:o.customer_email};
 }
-async function emailLogoMarkup(){try{const {data}=await db().from("emp_design_assets").select("email_logo_url,email_logo_width,email_logo_alignment").eq("id",1).maybeSingle();const url=String(data?.email_logo_url||"");if(!url||!/^https:\/\//i.test(url))return "";const width=Math.min(480,Math.max(80,Number(data?.email_logo_width)||180)),align=data?.email_logo_alignment==="left"?"left":"center";return "<div style=\\"text-align:"+align+";margin:0 0 24px\\"><img src=\\""+esc(url)+"\\" alt=\\"Edit Market Pro\\" width=\\""+width+"\\" style=\\"display:inline-block;width:"+width+"px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none\\"></div>"}catch{return ""}}\nexport async function receipt(o:any,product:string,t:string,provider:string){const e=env(),logo=await emailLogoMarkup();
+async function emailLogoMarkup(){try{const {data}=await db().from("emp_design_assets").select("email_logo_url,email_logo_width,email_logo_alignment").eq("id",1).maybeSingle();const url=String(data?.email_logo_url||"");if(!url||!/^https:\/\//i.test(url))return "";const width=Math.min(480,Math.max(80,Number(data?.email_logo_width)||180)),align=data?.email_logo_alignment==="left"?"left":"center";return "<div style=\"text-align:"+align+";margin:0 0 24px\"><img src=\""+esc(url)+"\" alt=\"Edit Market Pro\" width=\""+width+"\" style=\"display:inline-block;width:"+width+"px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none\"></div>"}catch{return ""}}
+export async function receipt(o:any,product:string,t:string,provider:string){const e=env(),logo=await emailLogoMarkup();
  const {data:productData}=await db().from("emp_products").select("name,delivery_mode,manual_delivery_url,manual_confirmation_message,manual_delivery_eta_minutes,manual_link_expiry_hours").eq("id",o.product_id).maybeSingle();
  if(productData?.delivery_mode==="manual"){
   if(!e.brevo||!e.sender)throw Error("Configuration Brevo manquante");
@@ -72,7 +74,7 @@ async function emailLogoMarkup(){try{const {data}=await db().from("emp_design_as
     String(productData.manual_delivery_url),
     "",
     "Le client a déjà reçu son e-mail de confirmation. Envoie-lui maintenant son lien de téléchargement."
-  ].join("\\n");
+  ].join("\n");
   const notificationHtml="<div style=\"background:#080808;color:#fff;padding:28px;font-family:Arial,sans-serif\"><div style=\"max-width:640px;margin:auto;padding:24px;border:1px solid #ffdb00;border-radius:14px;background:#171717\">"+logo+"<h1 style=\"color:#ffdb00\">Nouvelle commande à livrer</h1><p><b>Commande :</b> "+esc(String(o.order_number||""))+"</p><p><b>Client :</b> "+esc(String(o.customer_name||""))+"</p><p><b>E-mail client :</b> "+esc(String(o.customer_email||""))+"</p><p><b>Produit :</b> "+esc(String(o.product_name||product||productData.name||""))+"</p><p><b>Montant :</b> "+esc(amount)+"</p><p><b>Moyen de paiement :</b> "+esc(paymentMethod)+"</p><hr style=\"border-color:#444\"><p style=\"text-align:center;margin:26px 0\"><a href=\""+esc(String(productData.manual_delivery_url))+"\" style=\"display:inline-block;padding:15px 26px;background:#ffdb00;color:#111;text-decoration:none;border-radius:9px;font-weight:bold\">Ouvrir le lien de livraison</a></p><p style=\"color:#bbb\">Clique sur le bouton pour ouvrir le lien privé que tu as enregistré dans le produit. Le client a déjà reçu son e-mail de confirmation.</p></div></div>";
   const notify=await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":e.brevo,"Content-Type":"application/json"},body:JSON.stringify({sender:{name:e.senderName||brand,email:e.sender},to:[{email:ownerEmail}],subject:"Commande à livrer — "+String(o.order_number||""),htmlContent:notificationHtml,textContent:details}),cache:"no-store"});
   if(!notify.ok)throw Error("Brevo n'a pas accepté la notification de commande à l'adresse "+ownerEmail+".");
