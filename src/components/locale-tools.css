@@ -33,3 +33,12 @@
 .emp-locale-options button[aria-selected=true]{
   border-color:rgba(255,255,255,.28);
 }
+
+
+/* Language menu hover/selected state without yellow. */
+.emp-locale-options button:hover,
+.emp-locale-options button[aria-selected=true] {
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.28) !important;
+}
