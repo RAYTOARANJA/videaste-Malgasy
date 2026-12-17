@@ -17,3 +17,19 @@
 .emp-locale-options button{min-height:42px;padding:10px 12px;border-radius:12px;background:transparent;color:#fff}
 .emp-locale-options button:hover,.emp-locale-options button[aria-selected=true]{background:rgba(255,255,255,.12);color:#fff}
 @media(max-width:600px){.emp-locale-trigger{min-height:42px;padding:8px 13px}}
+
+
+/* Add visible breathing room between the language choices. */
+.emp-locale-options{
+  gap:8px;
+  padding:10px;
+}
+.emp-locale-options button{
+  min-height:44px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+}
+.emp-locale-options button:hover,
+.emp-locale-options button[aria-selected=true]{
+  border-color:rgba(255,255,255,.28);
+}
