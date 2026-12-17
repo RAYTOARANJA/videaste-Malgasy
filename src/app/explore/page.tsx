@@ -32,7 +32,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const heroSlides=Array.isArray(saved.hero_slides)?saved.hero_slides:categories.map((c:any)=>({id:String(c.id||c.slug),title:c.title,category_slug:c.slug,card_image_url:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",background_image_url:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",visible:c.visible}));
  const categoryItems=heroSlides.filter((slide:any)=>slide.visible!==false).map((slide:any)=>{
   const category=categories.find((c:any)=>c.slug===slide.category_slug);
-  return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||"Catégorie",subtitle:category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
+  return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||"Catégorie",subtitle:slide.subtitle||category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
  }).filter((item:any)=>!query||String(item.title+" "+item.href).toLocaleLowerCase().includes(query));
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
@@ -62,7 +62,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    text:saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
    stats:[{value:String(categories.length)+"+",label:saved.hero_stat_one_label||"Catégories créatives"},{value:String(products.length)+"+",label:saved.hero_stat_two_label||(country==="MG"?"Ressources disponibles à Madagascar":"Ressources disponibles en ligne")}],
    search:{placeholder:"Rechercher un produit ou une catégorie…",action:"/explore",param:"q",buttonLabel:"Rechercher"},
-   since:"RESSOURCES CRÉATIVES",autoplayMs:6500,direction:"ltr" as const,categories:categoryItems
+   since:"RESSOURCES CRÉATIVES",autoplayMs:saved.hero_autoplay_enabled===false?0:Math.max(1000,Math.min(60000,Number(saved.hero_autoplay_ms)||6500)),direction:(saved.hero_direction==="rtl"?"rtl":"ltr") as const,transitionMs:Math.max(200,Math.min(5000,Number(saved.hero_transition_ms)||1000)),categories:categoryItems
   },
   about:{
    title:design.productTitle||"Des ressources créatives. Des possibilités infinies.",
