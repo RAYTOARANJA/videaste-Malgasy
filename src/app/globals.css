@@ -1795,3 +1795,86 @@ input, select, textarea { min-width:0; }
   background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06)) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 22px rgba(0,0,0,.22) !important;
 }
+
+
+/* FINAL SITE-WIDE NEUTRAL BUTTON SYSTEM — no yellow/gold on interactive controls.
+   Applies to public pages, Explorer, Category, product/download flows and admin.
+   Existing actions, links, payment flows and component behavior remain unchanged. */
+html body .site-theme :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  a.btn,
+  a.emh-btn,
+  a.emh-button,
+  a.emh-cta,
+  a.emh-product-card__link,
+  a.ex-hero-cta,
+  a.ax-white,
+  a.ax-outline,
+  a.th-header-btn,
+  a.th-primary,
+  a.th-search-btn,
+  .cat-page .btn,
+  .cat-page .chip,
+  .cat-page .nav
+):not(.paychoice):not(.payment-method-card):not(.stripe-choice):not(.papi-choice):not(.video-preview-play):not(.emh-product-media__poster):not(.cinema-feature-play):not(.cinema-favorite):not(.product-gallery-arrow):not(.explore-carousel-controls button):not(.ex-gallery-controls button) {
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.045)) !important;
+  background-color: rgba(255,255,255,.075) !important;
+  background-image: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.045)) !important;
+  color: #f7f8ff !important;
+  border-color: rgba(255,255,255,.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 8px 22px rgba(0,0,0,.2) !important;
+  text-decoration: none;
+}
+html body .site-theme :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  a.btn,
+  a.emh-btn,
+  a.emh-button,
+  a.emh-cta,
+  a.emh-product-card__link,
+  a.ex-hero-cta,
+  a.ax-white,
+  a.ax-outline,
+  a.th-header-btn,
+  a.th-primary,
+  a.th-search-btn,
+  .cat-page .btn,
+  .cat-page .chip,
+  .cat-page .nav
+):not(.paychoice):not(.payment-method-card):not(.stripe-choice):not(.papi-choice):not(.video-preview-play):not(.emh-product-media__poster):not(.cinema-feature-play):not(.cinema-favorite):not(.product-gallery-arrow):hover:not(:disabled),
+html body .site-theme :is(.emh-language-menu button, .emp-locale-options button, .adm-pills a, .emp-step-nav button, .emp-step-nav a)[aria-selected="true"],
+html body .site-theme :is(.emh-language-menu button, .emp-locale-options button, .adm-pills a, .emp-step-nav button, .emp-step-nav a).is-on,
+html body .site-theme :is(.emh-language-menu button, .emp-locale-options button, .adm-pills a, .emp-step-nav button, .emp-step-nav a).is-active,
+html body .site-theme :is(.cat-page .chip, .cat-page .nav).on {
+  background: rgba(255,255,255,.16) !important;
+  background-color: rgba(255,255,255,.16) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.4) !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.25) !important;
+}
+html body .site-theme :is(button, [role="button"], a.btn, a.emh-btn, a.emh-product-card__link):focus-visible {
+  outline: 2px solid rgba(210,220,235,.8) !important;
+  outline-offset: 3px;
+}
+/* The language selector and its selected option use neutral glass, never yellow. */
+html body .site-theme :is(.emp-locale-trigger, .emh-lang) {
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.045)) !important;
+  background-color: rgba(255,255,255,.075) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.22) !important;
+}
+html body .site-theme :is(.emp-locale-options button, .emh-language-menu button):hover,
+html body .site-theme :is(.emp-locale-options button, .emh-language-menu button)[aria-selected="true"] {
+  background: rgba(255,255,255,.14) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.28) !important;
+}
