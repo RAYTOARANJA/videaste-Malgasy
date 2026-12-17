@@ -25,7 +25,8 @@ grant all on public.emp_product_manual_delivery_urls to service_role;
 
 alter table public.emp_orders
   add column if not exists customer_country text not null default '',
-  add column if not exists manual_sms_sent_at timestamptz;
+  add column if not exists manual_sms_sent_at timestamptz,
+  add column if not exists manual_confirmation_sent_at timestamptz;
 
 comment on table public.emp_product_manual_delivery_urls is 'Private admin/server-only external product URLs used exclusively in administrator TextBee SMS notifications.';
 comment on column public.emp_products.delivery_mode is 'automatic preserves the original download flow; manual sends a confirmation and administrator SMS.';
