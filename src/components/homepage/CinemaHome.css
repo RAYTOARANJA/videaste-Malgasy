@@ -1033,12 +1033,7 @@
   .emh-iconbtn {
     width: 40px;
   }
-
-  .emh-lang {
-    padding: 0 12px;
-  }
-
-  .emh-eyebrow {
+.emh-eyebrow {
     gap: 12px;
     font-size: 0.68rem;
     letter-spacing: 0.2em;
@@ -1106,10 +1101,6 @@
   .emh-brand__name {
     font-size: 0.72rem;
     letter-spacing: 0.04em;
-  }
-
-  .emh-lang__globe {
-    display: none;
   }
 }
 
