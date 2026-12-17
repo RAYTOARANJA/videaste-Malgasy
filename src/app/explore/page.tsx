@@ -60,15 +60,15 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   hero:{
    heading:saved.hero_title||design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
    text:saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
-   stats:[{value:String(categories.length)+"+",label:saved.hero_stat_one_label||"Catégories créatives"},{value:String(products.length)+"+",label:saved.hero_stat_two_label||(country==="MG"?"Ressources disponibles à Madagascar":"Ressources disponibles en ligne")}],
-   search:{placeholder:"Rechercher un produit ou une catégorie…",action:"/explore",param:"q",buttonLabel:"Rechercher"},
-   since:"RESSOURCES CRÉATIVES",autoplayMs:saved.hero_autoplay_enabled===false?0:Math.max(1000,Math.min(60000,Number(saved.hero_autoplay_ms)||6500)),direction:(saved.hero_direction==="rtl"?"rtl":"ltr") as const,transitionMs:Math.max(200,Math.min(5000,Number(saved.hero_transition_ms)||1000)),categories:categoryItems
+   stats:[{value:String(saved.hero_stat_one_value||categories.length+"+"),label:saved.hero_stat_one_label||"Catégories créatives"},{value:String(saved.hero_stat_two_value||products.length+"+"),label:saved.hero_stat_two_label||(country==="MG"?"Ressources disponibles à Madagascar":"Ressources disponibles en ligne")}],
+   search:{placeholder:String(saved.hero_search_placeholder||"Rechercher un produit ou une catégorie…"),action:"/explore",param:"q",buttonLabel:String(saved.hero_search_button||"Rechercher")},
+   since:String(saved.hero_kicker||"RESSOURCES CRÉATIVES"),autoplayMs:saved.hero_autoplay_enabled===false?0:Math.max(1000,Math.min(60000,Number(saved.hero_autoplay_ms)||6500)),direction:(saved.hero_direction==="rtl"?"rtl":"ltr") as const,transitionMs:Math.max(200,Math.min(5000,Number(saved.hero_transition_ms)||1000)),cardTransitionMs:Math.max(200,Math.min(3000,Number(saved.hero_card_transition_ms)||950)),clickEnabled:saved.hero_click_enabled!==false,touchEnabled:saved.hero_touch_enabled!==false,wheelEnabled:saved.hero_wheel_enabled!==false,categories:categoryItems
   },
   about:{
    title:design.productTitle||"Des ressources créatives. Des possibilités infinies.",
    text:design.productDescription||"Edit Market Pro est une marketplace de ressources numériques pour les créateurs, vidéastes et monteurs.",
    features:features.map((f:any)=>({icon:f.icon||"star",title:f.title||"",text:f.text||""})),
-   button:{label:design.productButton||"Découvrir la marketplace",href:"/explore"},
+   button:{label:design.productButton||"Découvrir la marketplace",href:design.productButtonLink||"/explore"},
    imageUrl:design.productVideo||media(selected)||design.heroFallback||"",
    badgeLabel:"RESSOURCES NUMÉRIQUES",badgeValue:design.productPrice||"Edit Market Pro",
    badgeText:design.productGlass||"Des outils pour accélérer votre créativité."
@@ -77,11 +77,11 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    title:design.servicesTitle||"Explorez les catégories",
    items:(Array.isArray(design.services)&&design.services.length?design.services:categories.map((c:any)=>({id:String(c.id||c.slug),imageUrl:"",videoUrl:""}))).map((x:any,i:number)=>({id:String(x.id||i),imageUrl:String(x.imageUrl||x.image_url||""),videoUrl:String(x.videoUrl||x.video_url||"")}))
   },
-  gallery:{title:design.galleryTitle||"Des ressources pour vos prochains projets.",speedSeconds:40,items:galleryItems},
-  subcategories:{title:design.subcategoriesTitle||"Parcourez les sous-catégories",text:design.subcategoriesText||"Sélectionnez un cadre pour ouvrir sa collection.",exploreAll:{label:"Tout explorer",href:"/explore"},speedSeconds:45,items:subItems},
+  gallery:{title:design.galleryTitle||"Des ressources pour vos prochains projets.",speedSeconds:40,items:galleryItems,direction:design.galleryDirection==="right"?"right":"left",sections:(Array.isArray(saved.gallery_sections)?saved.gallery_sections:[]).map((g:any,i:number)=>({id:String(g.id||"gallery-"+i),eyebrow:String(g.eyebrow||""),title:String(g.title||"Galerie"),description:String(g.description||""),caption:String(g.caption||""),imageUrls:Array.isArray(g.image_urls)?g.image_urls.filter((url:any)=>typeof url==="string"&&url.trim()):[],speedSeconds:Math.max(10,Math.min(120,Number(g.speed)||40)),direction:g.direction==="right"?"right":"left"})).filter((g:any)=>g.imageUrls.length>0)},
+  subcategories:{title:design.subcategoriesTitle||"Parcourez les sous-catégories",text:design.subcategoriesText||"Sélectionnez un cadre pour ouvrir sa collection.",exploreAll:{label:"Tout explorer",href:"/explore"},speedSeconds:Math.max(10,Math.min(120,Number(design.subcategoriesSpeed)||45)),direction:design.subcategoriesDirection==="left"?"left":"right",items:subItems},
   featured:{
-   eyebrow:"PRODUIT À LA UNE",title:selected?.name||"Découvrez nos ressources créatives",
-   description:selected?.description||"Une sélection de ressources numériques pour enrichir vos projets.",
+   eyebrow:design.featuredEyebrow||"PRODUIT À LA UNE",title:design.featuredTitle||selected?.name||"Découvrez nos ressources créatives",
+   description:design.featuredDescription||selected?.description||"Une sélection de ressources numériques pour enrichir vos projets.",
    details:selected?[selected.category_slug||"Ressource numérique","Disponible sur Edit Market Pro"]:["Ressources numériques","Paiement sécurisé","Accès depuis la fiche produit"],
    price:selected?productPrice(selected):"",
    isFree:selected?.is_free===true,
@@ -90,11 +90,11 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    freeFont:String(selected?.free_label_font_family||"Arial, sans-serif"),
    freeSize:Number(selected?.free_label_font_size)||13,
    mediaUrl:media(selected)||design.productVideo||design.heroFallback||"",
-   buttonLabel:"Voir le produit",href:selected?"/product/"+selected.id:"/explore"
+   buttonLabel:design.featuredButtonLabel||"Voir le produit",href:design.featuredButtonLink||(selected?"/product/"+selected.id:"/explore")
   },
-  quote:{title:"Les bons outils pour donner vie à vos idées.",text:"Edit Market Pro rassemble des ressources numériques pensées pour accompagner les créateurs à chaque étape de leurs projets.",author:"Edit Market Pro",place:"Pour les créateurs",avatarUrl:media(selected)||"",rating:"Marketplace de ressources créatives"},
+  quote:{title:design.testimonialTitle||"Les bons outils pour donner vie à vos idées.",text:design.testimonialText||"Edit Market Pro rassemble des ressources numériques pensées pour accompagner les créateurs à chaque étape de leurs projets.",author:design.testimonialAuthor||"Edit Market Pro",place:design.testimonialRole||"Pour les créateurs",avatarUrl:design.testimonialAvatar||media(selected)||"",rating:design.testimonialStars||"Marketplace de ressources créatives"},
   contact:{title:design.contactTitle||"Créons quelque chose d’extraordinaire ensemble.",text:design.contactText||"Une question ? Contactez notre équipe.",phone:design.contactPhone||"",email:design.contactEmail||"editmarketpronew@gmail.com",address:design.contactAddress||"Edit Market Pro",button:{label:"Nous contacter",href:"mailto:"+(design.contactEmail||"editmarketpronew@gmail.com")},videoUrl:design.contactMediaConfigured?(design.contactVideo||design.contactImage||""):(design.contactVideo||design.heroVideo||design.heroFallback||"")},
-  footer:{copyright:"© Edit Market Pro. Tous droits réservés.",links:[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}]}
+  footer:{copyright:design.footerCopyright||"© Edit Market Pro. Tous droits réservés.",links:Array.isArray(design.footerLinks)?design.footerLinks.filter((l:any)=>l&&l.label&&l.href).map((l:any)=>({label:String(l.label),href:String(l.href)})):[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}]}
  };
  return <><ExploreDesign content={content}/><LegalLinks/></>;
 }
