@@ -471,9 +471,10 @@ function translate(locale:Locale){
  document.documentElement.lang=locale;
 }
 export default function LocaleTools({initialLocale="en"}:{initialLocale?:string}){
- const pathname=usePathname();const [locale,setLocale]=useState<Locale>((LANGUAGES.some(x=>x.code===initialLocale)?initialLocale:"en") as Locale);const [open,setOpen]=useState(false);
+ const pathname=usePathname();
+ const [locale,setLocale]=useState<Locale>((LANGUAGES.some(x=>x.code===initialLocale)?initialLocale:"en") as Locale);
  useEffect(()=>{const saved=document.cookie.split("; ").find(x=>x.startsWith("emp_locale="))?.split("=")[1];if(saved&&LANGUAGES.some(x=>x.code===saved))setLocale(saved as Locale);else document.cookie="emp_locale="+locale+"; Path=/; Max-Age=31536000; SameSite=Lax";},[]);
  useEffect(()=>{if(pathname.startsWith("/admin"))return;translate(locale);const observer=new MutationObserver(()=>translate(locale));observer.observe(document.body,{childList:true,subtree:true,characterData:true});return()=>observer.disconnect();},[locale,pathname]);
  if(pathname==="/"||pathname.startsWith("/admin"))return null;
- return <div className="emp-locale-tools" data-no-translate><button type="button" className="emp-locale-trigger" onClick={()=>setOpen(v=>!v)} aria-expanded={open}><span>{LANGUAGES.find(x=>x.code===locale)?.flag}</span><span>{locale.toUpperCase()}</span><span aria-hidden>⌄</span></button>{open&&<div className="emp-locale-options" role="listbox" aria-label="Choose language">{LANGUAGES.map(item=><button type="button" role="option" aria-selected={locale===item.code} key={item.code} onClick={()=>{document.cookie="emp_locale="+item.code+"; Path=/; Max-Age=31536000; SameSite=Lax";setLocale(item.code);setOpen(false);window.location.reload();}}><span>{item.flag}</span>{item.label}</button>)}</div>}</div>;
+ return <div className="emp-locale-tools" data-no-translate><label className="emp-locale-label" htmlFor="emp-locale-select">Langue</label><select id="emp-locale-select" className="emp-locale-select" value={locale} aria-label="Choisir une langue" onChange={event=>{const next=event.target.value as Locale;document.cookie="emp_locale="+next+"; Path=/; Max-Age=31536000; SameSite=Lax";setLocale(next);window.location.reload();}}>{LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.label}</option>)}</select></div>;
 }
