@@ -150,3 +150,28 @@
  .emp-admin .adm-savebar button{flex:1;padding:0 8px}
 }
 @media(prefers-reduced-motion:reduce){.emp-admin *,.emp-admin *::before,.emp-admin *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Login route is itself the theme root. */
+.emp-admin.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--emp-bg)}
+/* Explorer section selector: vertical on desktop, horizontal scroll on touch screens. */
+.emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"]){
+ display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start
+}
+.emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"])> :first-child{grid-column:1/-1}
+.emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"]{
+ grid-column:1;grid-row:2;position:sticky;top:88px;display:flex;flex-direction:column;align-items:stretch;
+ gap:4px!important;margin:0!important;padding:8px;background:var(--emp-panel);border:1px solid var(--emp-line);border-radius:14px
+}
+.emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"] .btn{
+ width:100%;justify-content:flex-start;text-align:left;white-space:normal;padding:9px 11px;height:auto;min-height:38px
+}
+.emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"])>section{grid-column:2;grid-row:2}
+.emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"])>section+section{grid-column:2;grid-row:2}
+@media(max-width:1000px){
+ .emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"]){grid-template-columns:minmax(0,1fr)}
+ .emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"])> :first-child{grid-column:1}
+ .emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"]{grid-column:1;grid-row:auto;position:static;flex-direction:row;overflow-x:auto;white-space:nowrap}
+ .emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"] .btn{width:auto;flex:none}
+ .emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"])>section,
+ .emp-admin .adm-content .stack:has(> nav[aria-label="Sections de personnalisation Explorer"])>section+section{grid-column:1;grid-row:auto}
+}
