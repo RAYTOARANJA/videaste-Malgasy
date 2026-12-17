@@ -1024,3 +1024,38 @@
   .cat-page .shell:has(> .side.open) { grid-template-columns: minmax(0,1fr); }
   .cat-page .side,.cat-page .side.open { display:flex !important; }
 }
+
+
+/* Thème noir Edit Market Pro — page catégorie */
+.cat-page{
+  --bg:#090909;
+  --shell:#111111;
+  --main:#0b0b0b;
+  --ink:#f5f5f5;
+  --pill:#292929;
+  --card:#171717;
+  background:var(--bg)!important;
+  color:var(--ink)!important;
+}
+.cat-page .shell{background:var(--shell)!important;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.cat-page .side,.cat-page .panel{background:#111111!important;color:#f5f5f5!important}
+.cat-page .main{background:#0b0b0b!important;color:#f5f5f5!important}
+.cat-page .logo,.cat-page .nav,.cat-page .who h4,.cat-page .panel h5,
+.cat-page h2.t,.cat-page .cb h3,.cat-page .meta strong{color:#f5f5f5}
+.cat-page .logo i{border-bottom-color:#fff}
+.cat-page .nav:not(.on){color:#c7c7c7}
+.cat-page .nav.on,.cat-page .chip.on,.cat-page .pager button{background:#fff!important;color:#090909!important}
+.cat-page .nav:not(.on):hover,.cat-page .card{background:#171717!important;color:#f5f5f5!important}
+.cat-page .chip{background:#292929!important;color:#e5e5e5!important}
+.cat-page .chip.f,.cat-page .rs{background:#171717!important;color:#fff!important;border:1px solid #555!important}
+.cat-page .card{border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cat-page .card:hover{box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.cat-page .panel{border:1px solid rgba(255,255,255,.10)}
+.cat-page .who p,.cat-page .meta,.cat-page .au{color:#a3a3a3!important}
+.cat-page .ic i{background:#292929}
+.cat-page .sub{background:#1b1b1b!important;border:1px solid rgba(255,255,255,.12)}
+.cat-page .sub .go{background:#fff!important;color:#090909!important}
+.cat-page .sub.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #777}
+.cat-page .pager{color:#f5f5f5}
+.cat-page .toast{background:#fff!important;color:#090909!important}
+.cat-page :focus-visible{outline-color:#fff}
