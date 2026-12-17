@@ -1017,3 +1017,10 @@
 @media (prefers-reduced-motion: reduce) {
   .cat-page *, .cat-page *::before, .cat-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Ensure the expanded rail really reclaims its requested width. */
+.cat-page .shell:has(> .side.open) { grid-template-columns: 200px minmax(0,1fr) 288px; }
+@media (max-width: 960px) {
+  .cat-page .shell:has(> .side.open) { grid-template-columns: minmax(0,1fr); }
+  .cat-page .side,.cat-page .side.open { display:flex !important; }
+}
