@@ -262,3 +262,96 @@
 /* vidéo YouTube/Vimeo en fond : couvrir tout le cadre */
 .xp-hero__bgmedia.xp-media--embed { left: 50%; top: 50%; width: max(100%, calc(var(--xp-hero-h) * 1.7778)); height: max(100%, 56.25vw); transform: translate(-50%, -50%); }
 .xp-hero__bg--incoming .xp-hero__bgmedia.xp-media--embed, .xp-hero__bg--incoming.is-expanded .xp-hero__bgmedia.xp-media--embed { transform: translate(-50%, -50%); }
+
+
+/* EDIT MARKET PRO — black premium liquid-glass finish for the Explore page.
+   Layout, carousel behavior, content, links and admin-driven media remain unchanged. */
+.xp-root{
+  --xp-bg:#08090d;
+  --xp-panel:rgba(17,18,24,.78);
+  --xp-panel-2:rgba(255,255,255,.055);
+  --xp-line:rgba(255,255,255,.13);
+  --xp-text:#f7f8fc;
+  --xp-muted:#aeb0bb;
+  --xp-accent:#f2f3f7;
+  --xp-on-accent:#101116;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(104,82,160,.14),transparent 38%),
+    radial-gradient(ellipse at 88% 55%,rgba(75,94,130,.10),transparent 42%),
+    #08090d!important;
+  color:#f7f8fc;
+}
+.xp-root .xp-panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:24px;
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 48px rgba(0,0,0,.28);
+}
+.xp-root .xp-h2,.xp-root h1,.xp-root h2,.xp-root h3{color:#fff}
+.xp-root .xp-muted{color:rgba(235,237,245,.68)!important}
+.xp-root .xp-eyebrow,.xp-root .xp-features__icon{color:#e7e9f0!important}
+.xp-root .xp-pill{
+  color:#fff!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.055))!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 9px 24px rgba(0,0,0,.24);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.xp-root .xp-pill:hover{
+  color:#fff!important;
+  background:rgba(255,255,255,.20)!important;
+  border-color:rgba(255,255,255,.46)!important;
+  transform:translateY(-2px);
+}
+.xp-root .xp-glass,.xp-root .xp-about__badge,.xp-root .xp-featured__price{
+  background:linear-gradient(145deg,rgba(20,21,29,.82),rgba(20,21,29,.48))!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  border-radius:18px;
+  color:#fff;
+  -webkit-backdrop-filter:blur(24px) saturate(155%);
+  backdrop-filter:blur(24px) saturate(155%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 14px 36px rgba(0,0,0,.30);
+}
+.xp-root .xp-features li{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:15px;
+}
+.xp-root .xp-features__icon{
+  border-color:rgba(255,255,255,.24)!important;
+}
+.xp-root .xp-service,.xp-root .xp-frame,.xp-root .xp-quote__card,
+.xp-root .xp-curated-card,.xp-root .xp-gallery-item{
+  border-color:rgba(255,255,255,.13)!important;
+}
+.xp-root .xp-frame--link,.xp-root .xp-service{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:17px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.22);
+}
+.xp-root .xp-frame--link:hover,.xp-root .xp-service:hover{
+  border-color:rgba(255,255,255,.34)!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.08);
+}
+.xp-root .xp-frame__title{color:#fff!important}
+.xp-root .xp-quote__card{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:20px;
+}
+.xp-root .xp-stars,.xp-root .xp-quote__mark{color:#f0f1f5!important}
+.xp-root .xp-contact__lines a,.xp-root .xp-contact__lines p{color:rgba(255,255,255,.78)}
+.xp-root .xp-contact__lines svg{color:#e7e9f0}
+.xp-root .xp-footer{
+  color:rgba(255,255,255,.58)!important;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+.xp-root .xp-footer a{color:rgba(255,255,255,.78)!important}
+.xp-root .xp-footer a:hover{color:#fff!important}
+.xp-root :focus-visible{outline:2px solid rgba(255,255,255,.85)!important;outline-offset:3px}
