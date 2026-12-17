@@ -7,7 +7,6 @@ import SearchBar from "@/components/SearchBar";
 import {
   CloseIcon,
   FeatureIcon,
-  GlobeIcon,
   MenuIcon,
   PlayIcon,
   SearchIcon,
@@ -105,7 +104,6 @@ export default function CinemaHome({
   const content = resolveHomeContent(settings, brandName);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [languageOpen, setLanguageOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr") === "mg" ? "fr" : String(settings?.home_locale || "fr"));
   const languages = [{code:"fr",flag:"🇫🇷",label:"Français"},{code:"en",flag:"🇬🇧",label:"English"},{code:"es",flag:"🇪🇸",label:"Español"},{code:"de",flag:"🇩🇪",label:"Deutsch"},{code:"pt",flag:"🇵🇹",label:"Português"}];
   useEffect(() => {
@@ -115,7 +113,6 @@ export default function CinemaHome({
   function chooseLanguage(code: string) {
     setSelectedLocale(code);
     document.cookie = `emp_locale=${code}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    setLanguageOpen(false);
     window.location.reload();
   }
   const titleLines = content.title.split(/\r?\n/).filter((line) => line.trim().length > 0);
@@ -175,28 +172,18 @@ export default function CinemaHome({
           >
             {searchOpen ? <CloseIcon /> : <SearchIcon />}
           </button>
-          <button
-            type="button"
-            className="emh-lang"
+          <select
+            className="emh-language-select"
             data-home-action="language"
-            aria-label="Langue"
-            aria-expanded={languageOpen}
-            aria-haspopup="listbox"
-            onClick={() => { if (onLanguageClick) onLanguageClick(); else setLanguageOpen((open) => !open); }}
+            aria-label="Choisir une langue"
+            value={selectedLocale}
+            onFocus={() => onLanguageClick?.()}
+            onChange={(event) => chooseLanguage(event.target.value)}
           >
-            <GlobeIcon className="emh-lang__globe" />
-            <span data-home-text="language-label">{languages.find((item) => item.code === selectedLocale)?.flag} {languages.find((item) => item.code === selectedLocale)?.label || content.languageLabel}</span>
-          </button>
-          {languageOpen && (
-            <div className="emh-language-menu" role="listbox" aria-label="Choisir la langue">
-              {languages.map((item) => (
-                <button key={item.code} type="button" role="option" aria-selected={selectedLocale === item.code}
-                  onClick={() => chooseLanguage(item.code)}>
-                  <span>{item.flag}</span><span>{item.label}</span>
-                </button>
-              ))}
-            </div>
-          )}
+            {languages.map((item) => (
+              <option key={item.code} value={item.code}>{item.label}</option>
+            ))}
+          </select>
           <button
             type="button"
             className="emh-iconbtn emh-burger"
