@@ -171,3 +171,10 @@
 .site-theme.public-theme .product-gallery-nav button{padding:0!important;border-radius:10px!important}
 .site-theme.public-theme .product-gallery-dots button{padding:0!important;border:0!important;border-radius:10px!important;background:rgba(190,201,232,.34)!important;box-shadow:none!important;backdrop-filter:none!important}
 .site-theme.public-theme .product-gallery-dots button.active{background:linear-gradient(90deg,#6eebff,#8b5cf6)!important}
+
+
+/* SITE-WIDE BACKGROUND CLEANUP — neutral black, no colored ambient glows. */
+.site-theme{background:#000!important;background-image:none!important}
+.site-theme .login-visual,.site-theme .login-visual-placeholder{background:#171717!important;background-image:none!important}
+.site-theme .emh-bg__fallback{background:#000!important;background-image:none!important}
+.site-theme .emh-home .emh-bg__glow{display:none!important}
