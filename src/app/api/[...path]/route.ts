@@ -92,8 +92,8 @@ if(p==="admin/explorer"&&method==="PUT"){
   if(!Array.isArray(extraSettings.hero_slides)||extraSettings.hero_slides.length>30)return json({error:"La liste des cadres du carrousel est invalide."},400);
   const usedSlugs=new Set<string>();
   for(const slide of extraSettings.hero_slides){
-   if(!slide||typeof slide.id!=="string"||slide.id.length>100||typeof slide.title!=="string"||slide.title.length>300||typeof slide.subtitle!=="undefined"&&(typeof slide.subtitle!=="string"||slide.subtitle.length>160)||typeof slide.category_slug!=="string"||typeof slide.visible!=="boolean"||typeof slide.card_image_url!=="string"||slide.card_image_url.length>2048||typeof slide.background_image_url!=="string"||slide.background_image_url.length>2048)return json({error:"Les informations d’un cadre du carrousel sont invalides."},400);
-   if(slide.visible){
+   if(!slide||typeof slide.id!=="string"||slide.id.length>100||typeof slide.title!=="string"||slide.title.length>300||typeof slide.subtitle!=="undefined"&&(typeof slide.subtitle!=="string"||slide.subtitle.length>160)||typeof slide.category_slug!=="string"||typeof slide.visible!=="undefined"&&typeof slide.visible!=="boolean"||typeof slide.card_image_url!=="string"||slide.card_image_url.length>2048||typeof slide.background_image_url!=="string"||slide.background_image_url.length>2048)return json({error:"Les informations d’un cadre du carrousel sont invalides."},400);
+   if(slide.visible!==false){
     if(!slide.title.trim()||!slide.category_slug||!b.categories.some((category:any)=>category.slug===slide.category_slug&&category.visible!==false)||!slide.card_image_url||!slide.background_image_url)return json({error:"Chaque cadre visible doit avoir un titre, une catégorie et ses deux médias."},400);
     if(usedSlugs.has(slide.category_slug))return json({error:"Une catégorie ne peut être utilisée qu’une seule fois dans le carrousel."},400);
     usedSlugs.add(slide.category_slug);
