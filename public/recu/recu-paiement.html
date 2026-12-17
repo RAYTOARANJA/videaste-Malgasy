@@ -122,8 +122,7 @@ body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-
 </g>
 <g fill="#FFDB00" opacity=".7"><circle cx="664" cy="975" r="1.3"/><circle cx="795" cy="934" r="1.3"/><circle cx="797" cy="1004" r="1.3"/><circle cx="912" cy="946" r="1.3"/><circle cx="757" cy="948" r="1.1"/></g>
 </svg>
-<a class="btn" href="#" style="left:calc(320 * var(--u));top:calc(1109 * var(--u));width:calc(484 * var(--u));height:calc(68 * var(--u))"></a>
-<svg class="ic dk" style="left:calc(381.5 * var(--u));top:calc(1124.0 * var(--u));width:calc(38 * var(--u));height:calc(38 * var(--u))" viewBox="0 0 24 24"><use href="#i-dl"/></svg>
+
 <div class="panel foot" style="left:calc(155 * var(--u));top:calc(1194 * var(--u));width:calc(814 * var(--u));height:calc(105 * var(--u));"></div>
 <div class="circ" style="left:calc(170 * var(--u));top:calc(1212 * var(--u));width:calc(68 * var(--u));height:calc(68 * var(--u));"></div>
 <svg class="ic" style="left:calc(187.0 * var(--u));top:calc(1229.0 * var(--u));width:calc(34 * var(--u));height:calc(34 * var(--u))" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
@@ -161,7 +160,7 @@ body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-
 <span class="t w" data-k="v_txn" style="left:calc(263 * var(--u));top:calc(979 * var(--u));transform:translateY(-50%);font-size:calc(18.0 * var(--u));font-weight:500;">TXN-84K2P9M7Q1</span>
 <span class="t g" data-k="l_status" style="left:calc(263 * var(--u));top:calc(1013 * var(--u));transform:translateY(-50%);font-size:calc(16.2 * var(--u));font-weight:400;">Statut</span>
 <span class="t y" data-k="v_status" style="left:calc(397 * var(--u));transform:translate(-50%,-50%);top:calc(1047 * var(--u));font-size:calc(22.7 * var(--u));font-weight:600;">PAIEMENT CONFIRMÉ</span>
-<span class="t k" data-k="t_btn" style="left:calc(587 * var(--u));transform:translate(-50%,-50%);top:calc(1144 * var(--u));font-size:calc(27.3 * var(--u));font-weight:600;">Merci pour votre achat</span>
+<span class="t y" data-k="t_btn" style="left:calc(587 * var(--u));transform:translate(-50%,-50%);top:calc(1144 * var(--u));font-size:calc(27.3 * var(--u));font-weight:600;">Merci pour votre achat</span>
 <span class="t w" data-k="f_thanks" style="left:calc(256 * var(--u));top:calc(1231 * var(--u));transform:translateY(-50%);font-size:calc(16.6 * var(--u));font-weight:500;">Merci pour votre achat !</span>
 <span class="t g" data-k="f_ok" style="left:calc(256 * var(--u));top:calc(1261 * var(--u));transform:translateY(-50%);font-size:calc(14.1 * var(--u));font-weight:400;">Votre paiement a été confirmé avec succès.</span>
 <span class="t g" data-k="f_contact" style="left:calc(667 * var(--u));top:calc(1233 * var(--u));transform:translateY(-50%);font-size:calc(15.6 * var(--u));font-weight:400;">Contact support EDIT MARKET PRO</span>
@@ -187,7 +186,6 @@ const RECU = {
   v_status:  "PAIEMENT CONFIRMÉ",
   f_mail:    "support@editmarketpro.com"
 };
-const LIEN_TELECHARGEMENT = "#";   // lien du bouton « Télécharger le produit »
 // ================================================================
 // Remplissage par l'adresse de la page, par exemple :
 // /recu/recu-paiement.html?nom=Jean%20Rakoto&email=jean@email.com&produit=Pack%20Design&prix=%2479.00&total=%2470.00
@@ -200,15 +198,11 @@ if (P.has("description")) {                       // la description se coupe en 
   let i = d.indexOf(" ", m); if (i < 0) i = d.lastIndexOf(" ");
   RECU.v_desc1 = i > 0 ? d.slice(0, i) : d; RECU.v_desc2 = i > 0 ? d.slice(i + 1) : "";
 }
-let lienDl = LIEN_TELECHARGEMENT;
-if (P.has("lien") && /^(https?:\/\/|\/)/.test(P.get("lien"))) lienDl = P.get("lien");   // seuls http(s) et chemins du site
 
 Object.keys(RECU).forEach((k) => {
   const el = document.querySelector('[data-k="' + k + '"]');
   if (el) el.textContent = RECU[k];
 });
-const bouton = document.querySelector(".btn");
-if (bouton) bouton.href = lienDl;
 const mail = document.querySelector('[data-k="f_mail"]');
 if (mail) { mail.style.cursor = "pointer"; mail.addEventListener("click", () => { location.href = "mailto:" + RECU.f_mail; }); }
 
