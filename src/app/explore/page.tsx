@@ -90,7 +90,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    freeColor:String(selected?.free_label_color||"#ffdb00"),
    freeFont:String(selected?.free_label_font_family||"Arial, sans-serif"),
    freeSize:Number(selected?.free_label_font_size)||13,
-   mediaUrl:media(selected)||design.productVideo||design.heroFallback||"",
+   mediaUrl:design.featuredMedia||media(selected)||design.productVideo||design.heroFallback||"",
    buttonLabel:design.featuredButtonLabel||"Voir le produit",href:design.featuredButtonLink||(selected?"/product/"+selected.id:"/explore")
   },
   quote:{title:design.testimonialTitle||"Les bons outils pour donner vie à vos idées.",text:design.testimonialText||"Edit Market Pro rassemble des ressources numériques pensées pour accompagner les créateurs à chaque étape de leurs projets.",author:design.testimonialAuthor||"Edit Market Pro",place:design.testimonialRole||"Pour les créateurs",avatarUrl:design.testimonialAvatar||media(selected)||"",rating:design.testimonialStars||"Marketplace de ressources créatives"},
