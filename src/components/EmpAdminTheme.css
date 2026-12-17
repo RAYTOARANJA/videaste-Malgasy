@@ -385,3 +385,5 @@
   .emp-admin .adm-content .emp-rich-toolbar .emp-rich-reset{grid-column:1/-1}
   .emp-admin .adm-content .emp-rich-content{grid-column:1;grid-row:2;min-height:150px}
 }
+
+.emp-admin.login-screen{background:var(--emp-bg)!important;background-image:none!important;color:var(--emp-text)!important}
