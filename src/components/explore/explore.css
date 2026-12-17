@@ -393,3 +393,8 @@
 .xp-root .xp-round:hover {
   background: rgba(255,255,255,.18) !important;
 }
+
+
+/* BLACK-ONLY BACKDROP — remove any colored atmosphere from Explorer. */
+.xp-root{background:#000!important;background-image:none!important}
+.xp-hero{background:#080808!important}
