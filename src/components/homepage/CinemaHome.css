@@ -225,9 +225,9 @@
   position: relative;
   z-index: 20;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   padding: 22px var(--emh-pad);
   animation: emh-fall 0.8s var(--emh-ease) both;
 }
@@ -253,7 +253,9 @@
 .emh-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.6vw, 40px);
+  gap: clamp(18px, 2.3vw, 34px);
+  min-width: max-content;
+  padding-inline: 12px;
 }
 
 .emh-nav__link {
