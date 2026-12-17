@@ -1879,14 +1879,3 @@ html body .site-theme :is(.emp-locale-options button, .emh-language-menu button)
   border-color: rgba(255,255,255,.28) !important;
 }
 
-
-/* LANGUAGE SELECTOR TEMPORARY RESET: use the browser-native control without site styling. */
-.emp-locale-tools .emp-locale-select,
-.emh-language-select {
-  all: revert;
-}
-.public-theme .emh-language-select:focus {
-  outline: revert;
-  border-color: revert;
-  box-shadow: revert;
-}
