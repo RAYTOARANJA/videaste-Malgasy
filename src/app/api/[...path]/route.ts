@@ -1,4 +1,4 @@
-import {NextRequest,NextResponse} from "next/server";import {createHmac,timingSafeEqual,randomUUID,randomBytes} from "node:crypto";import {admin,adminIdentity,db,env,supabaseServer,logout,productInput,email,order,paid,receiptOnce,retryManualSms,hash,json,stripe} from "@/lib/server";import {DEFAULT_CATEGORIES} from "@/lib/categories";
+import {NextRequest,NextResponse} from "next/server";import {createHmac,timingSafeEqual,randomUUID,randomBytes} from "node:crypto";import {admin,adminIdentity,db,env,supabaseServer,logout,productInput,email,order,paid,receiptOnce,listManualDeliveryOrders,sendManualDeliveryEmail,hash,json,stripe} from "@/lib/server";import {DEFAULT_CATEGORIES} from "@/lib/categories";
 function equal(a:string,b:string){const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)}
 async function validProductCategory(categorySlug:string,subcategory:string){if(!categorySlug)return true;const {data}=await db().from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle();const saved=Array.isArray(data?.settings?.categories)?data.settings.categories:[];const categories=saved.length?saved:DEFAULT_CATEGORIES;const category=categories.find((item:any)=>item.slug===categorySlug&&item.visible!==false);if(!category)return false;const subs=Array.isArray(category.subcategories)?category.subcategories:[];return !subcategory||subs.some((item:any)=>String(item).replace(/<[^>]*>/g,"").trim()===subcategory)}
 async function dispatch(req:NextRequest,path:string[]){const p=path.join("/"),method=req.method;
@@ -33,12 +33,18 @@ if(p==="admin/mfa/recovery/verify"&&method==="POST"){
 if(p==="admin/mfa/enroll"&&method==="POST"){const auth=await supabaseServer(),{data:userData,error:userError}=await auth.auth.getUser();if(userError||userData.user?.email?.toLowerCase()!==env().email.toLowerCase())return json({error:"Session administrateur invalide."},401);const {data:factors,error}=await auth.auth.mfa.listFactors();if(error)return json({error:"Impossible de vérifier les facteurs de sécurité."},503);const verified=(factors?.totp||[]).find((factor:any)=>factor.status==="verified");if(verified)return json({alreadyEnrolled:true});for(const factor of factors?.totp||[]){if(factor.status!=="verified"){const removed=await auth.auth.mfa.unenroll({factorId:factor.id});if(removed.error)return json({error:"Une configuration 2FA incomplète doit être réinitialisée."},409)}}const enrolled=await auth.auth.mfa.enroll({factorType:"totp",friendlyName:"Edit Market Pro Admin"});if(enrolled.error)return json({error:"Impossible de créer le QR code de sécurité."},503);return json({factorId:enrolled.data.id,qrCode:enrolled.data.totp.qr_code,secret:enrolled.data.totp.secret})}
 if(p==="admin/mfa/verify"&&method==="POST"){const auth=await supabaseServer(),{data:userData,error:userError}=await auth.auth.getUser();if(userError||userData.user?.email?.toLowerCase()!==env().email.toLowerCase())return json({error:"Session administrateur invalide."},401);let b:any;try{b=await req.json()}catch{return json({error:"Code invalide."},400)}const factorId=String(b.factorId||""),code=String(b.code||"").replace(/\s/g,"");if(!factorId||!/^\d{6}$/.test(code))return json({error:"Saisis le code à 6 chiffres."},400);const challenge=await auth.auth.mfa.challenge({factorId});if(challenge.error)return json({error:"Impossible de préparer la vérification du code. Recommence la connexion."},503);const verified=await auth.auth.mfa.verify({factorId,challengeId:challenge.data.id,code});if(verified.error)return json({error:"Code temporaire incorrect ou expiré. Réessaie."},401);const aal=await auth.auth.mfa.getAuthenticatorAssuranceLevel();if(aal.error||aal.data.currentLevel!=="aal2")return json({error:"La vérification à deux facteurs n'est pas terminée."},403);return json({ok:true})}
 if(p==="admin/session"&&method==="GET"){return await admin()?json({ok:true}):json({error:"Session administrateur expirée."},401)}
-if(p.startsWith("admin/orders/")&&p.endsWith("/manual-sms/retry")&&method==="POST"){
+if(p==="admin/manual-deliveries"&&method==="GET"){
  if(!(await admin()))return json({error:"Non autorisé"},401);
- const parts=p.split("/");
- const orderId=parts[2]||"";
+ try{return json(await listManualDeliveryOrders())}catch(error){console.error("[manual-delivery-list]",error);return json({error:"Impossible de charger les commandes à livrer."},500)}
+}
+if(p.startsWith("admin/orders/")&&p.endsWith("/manual-email/send")&&method==="POST"){
+ if(!(await admin()))return json({error:"Non autorisé"},401);
+ const parts=p.split("/"),orderId=parts[2]||"";
  if(!/^[0-9a-f-]{36}$/i.test(orderId))return json({error:"Commande invalide."},400);
- try{return json(await retryManualSms(orderId))}catch(error){const message=error instanceof Error?error.message:"Erreur inconnue lors de l’envoi TextBee";console.error("[manual-sms-retry]",{orderId,message});return json({error:message},502)}
+ let body:any;try{body=await req.json()}catch{return json({error:"Données invalides."},400)}
+ const downloadUrl=String(body.downloadUrl||"").trim(),message=String(body.message||"");
+ if(!downloadUrl)return json({error:"Colle le lien de téléchargement."},400);
+ try{return json(await sendManualDeliveryEmail(orderId,downloadUrl,message))}catch(error){const detail=error instanceof Error?error.message:"Erreur inconnue lors de l'envoi Brevo";console.error("[manual-delivery-email]",{orderId,detail});return json({error:detail},502)}
 }
 
 if(p==="admin/logout"&&method==="POST"){if(!(await adminIdentity()))return json({error:"Non autorisé"},401);try{await logout();return json({ok:true})}catch{return json({error:"La déconnexion sécurisée a échoué. Réessaie."},503)}}

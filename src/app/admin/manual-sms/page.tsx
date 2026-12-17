@@ -1,34 +1,29 @@
 "use client";
-import {useState} from "react";
+import {useCallback,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 
-const TEST_ORDER="3aee8484-8b37-48be-b08d-5d4ee120e1da";
-
-export default function ManualSmsPage(){
- const [orderId,setOrderId]=useState(TEST_ORDER);
- const [busy,setBusy]=useState(false);
- const [message,setMessage]=useState("");
- const [error,setError]=useState(false);
- async function retry(){
-  setBusy(true);setMessage("");setError(false);
-  try{
-   const response=await fetch("/api/admin/orders/"+encodeURIComponent(orderId.trim())+"/manual-sms/retry",{method:"POST",cache:"no-store",credentials:"same-origin"});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(data.error||"Impossible de relancer le SMS.");
-   setMessage(data.alreadySent?"Ce SMS est déjà marqué comme envoyé.":"TextBee a accepté la demande d’envoi. Vérifie ton téléphone et l’état du message dans TextBee.");
-  }catch(e){setError(true);setMessage(e instanceof Error?e.message:"Erreur inconnue.");}
-  finally{setBusy(false);}
- }
- return <main style={{maxWidth:760,margin:"48px auto",padding:"24px",color:"#fff"}}>
-  <Link href="/admin/dashboard" style={{color:"#ffdb00",textDecoration:"none"}}>← Retour au tableau de bord</Link>
-  <section style={{marginTop:24,padding:28,border:"1px solid #383838",borderRadius:18,background:"#171717"}}>
-   <p style={{color:"#ffdb00",fontSize:12,letterSpacing:2,fontWeight:700}}>NOTIFICATIONS ADMIN</p>
-   <h1 style={{fontSize:30,margin:"8px 0"}}>Relancer un SMS de livraison</h1>
-   <p style={{color:"#aaa",lineHeight:1.6}}>Cette action renvoie le SMS TextBee d’une commande déjà payée. Elle ne prélève aucun paiement. La même clé anti-doublon est conservée pour éviter un deuxième envoi accidentel.</p>
-   <label htmlFor="order-id" style={{display:"block",marginTop:24,marginBottom:8}}>Identifiant de la commande</label>
-   <input id="order-id" value={orderId} onChange={e=>setOrderId(e.target.value)} spellCheck={false} style={{width:"100%",padding:14,borderRadius:10,border:"1px solid #555",background:"#090909",color:"#fff",fontSize:14}}/>
-   <button type="button" onClick={retry} disabled={busy||!orderId.trim()} style={{marginTop:16,padding:"13px 20px",border:0,borderRadius:10,background:"#ffdb00",color:"#111",fontWeight:700,cursor:"pointer",opacity:busy?.6:1}}>{busy?"Envoi en cours…":"Relancer le SMS"}</button>
-   {message&&<p role="status" style={{marginTop:18,color:error?"#ff7777":"#8ee6a2",lineHeight:1.5}}>{message}</p>}
-  </section>
- </main>;
+type Order={id:string;order_number:string;customer_name:string;customer_email:string;product_name:string;amount:number;currency:string;payment_provider:string;paid_at:string|null;manual_delivery_email_sent_at:string|null};
+const money=(amount:number,currency:string)=>currency==="AR"?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)+" Ar":(amount/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const template=(o:Order)=>"Bonjour "+(o.customer_name||"")+",\n\nMerci pour votre achat sur Edit Market Pro !\n\nVoici votre lien de téléchargement :\n[COLLER LE LIEN ICI]\n\nMerci pour votre confiance.";
+export default function ManualDeliveryPage(){
+ const [orders,setOrders]=useState<Order[]>([]),[selected,setSelected]=useState(""),[link,setLink]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[failed,setFailed]=useState(false);
+ const load=useCallback(async()=>{setLoading(true);try{const r=await fetch("/api/admin/manual-deliveries",{cache:"no-store",credentials:"same-origin"});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Chargement impossible.");setOrders(Array.isArray(d)?d:[])}catch(e){setFailed(true);setNotice(e instanceof Error?e.message:"Impossible de charger les commandes.")}finally{setLoading(false)}},[]);
+ useEffect(()=>{load()},[load]);
+ const current=orders.find(o=>o.id===selected)||orders.find(o=>!o.manual_delivery_email_sent_at)||orders[0];
+ const pending=useMemo(()=>orders.filter(o=>!o.manual_delivery_email_sent_at).length,[orders]);
+ useEffect(()=>{if(current){setSelected(current.id);setMessage(template(current));setLink("")}},[current?.id]);
+ async function send(){if(!current||!link.trim())return;setBusy(true);setNotice("");setFailed(false);try{const r=await fetch("/api/admin/orders/"+encodeURIComponent(current.id)+"/manual-email/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({downloadUrl:link.trim(),message}),cache:"no-store",credentials:"same-origin"});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Envoi impossible.");setNotice("E-mail accepté par Brevo pour "+d.to+".");setLink("");await load()}catch(e){setFailed(true);setNotice(e instanceof Error?e.message:"Erreur d'envoi.")}finally{setBusy(false)}}
+ return <main style={{maxWidth:980,margin:"0 auto",padding:"30px 18px",color:"#fff"}}>
+ <Link href="/admin/dashboard" style={{color:"#ffdb00",textDecoration:"none"}}>← Retour au tableau de bord</Link>
+ <header style={{margin:"22px 0"}}><p style={{color:"#ffdb00",fontSize:12,letterSpacing:2,fontWeight:700}}>LIVRAISONS CLIENTS</p><h1 style={{fontSize:30,margin:"8px 0"}}>Livraisons par e-mail</h1><p style={{color:"#aaa",lineHeight:1.6}}>Les commandes payées en livraison manuelle apparaissent ici. L'adresse du client est récupérée automatiquement. Colle le lien, vérifie le message, puis envoie avec Brevo.</p><p style={{color:"#aaa"}}>{orders.length} commande(s) · {pending} en attente d'envoi</p></header>
+ {notice&&<p role="status" style={{padding:12,borderRadius:10,background:failed?"#421d1d":"#16351f",color:failed?"#ffb4b4":"#a7f3bd"}}>{notice}</p>}
+ <section style={{display:"grid",gridTemplateColumns:"minmax(220px, .8fr) minmax(0,1.4fr)",gap:18}}>
+ <div style={{border:"1px solid #383838",borderRadius:14,padding:14,background:"#171717"}}>
+ <h2 style={{fontSize:17,margin:"4px 0 14px"}}>Commandes payées</h2>
+ {loading?<p style={{color:"#aaa"}}>Chargement…</p>:orders.length===0?<p style={{color:"#aaa"}}>Aucune commande manuelle payée.</p>:orders.map(o=><button key={o.id} type="button" onClick={()=>setSelected(o.id)} style={{display:"block",width:"100%",textAlign:"left",padding:12,marginBottom:8,borderRadius:10,border:selected===o.id?"1px solid #ffdb00":"1px solid #444",background:selected===o.id?"#29250e":"#101010",color:"#fff",cursor:"pointer"}}><b>{o.customer_name||o.customer_email}</b><small style={{display:"block",color:"#aaa",marginTop:4}}>{o.product_name} · {money(o.amount,o.currency)}</small><small style={{display:"block",marginTop:5,color:o.manual_delivery_email_sent_at?"#86efac":"#facc15"}}>{o.manual_delivery_email_sent_at?"E-mail envoyé":"À livrer"} · {o.payment_provider}</small></button>)}
+ </div>
+ <div style={{border:"1px solid #383838",borderRadius:14,padding:18,background:"#171717"}}>
+ {!current?<p style={{color:"#aaa"}}>Aucune commande à sélectionner.</p>:<><h2 style={{fontSize:19,margin:"0 0 14px"}}>Préparer l'e-mail</h2><p style={{color:"#aaa",fontSize:13,margin:"0 0 5px"}}>DESTINATAIRE</p><p style={{fontWeight:700,margin:"0 0 14px"}}>{current.customer_email}</p><p style={{color:"#aaa",fontSize:13,margin:"0 0 5px"}}>PRODUIT · PAIEMENT</p><p style={{margin:"0 0 16px"}}>{current.product_name} · {money(current.amount,current.currency)} · {current.payment_provider}</p><label style={{display:"block",fontSize:13,marginBottom:7}}>Lien de téléchargement</label><input value={link} onChange={e=>setLink(e.target.value)} placeholder="Colle ici le lien Dropbox ou Drive" style={{width:"100%",padding:13,borderRadius:9,border:"1px solid #555",background:"#090909",color:"#fff",boxSizing:"border-box"}}/><label style={{display:"block",fontSize:13,margin:"16px 0 7px"}}>Message préparé automatiquement</label><textarea value={message} onChange={e=>setMessage(e.target.value.replace("[COLLER LE LIEN ICI]",link||"[COLLER LE LIEN ICI]"))} rows={9} style={{width:"100%",padding:13,borderRadius:9,border:"1px solid #555",background:"#090909",color:"#fff",boxSizing:"border-box",resize:"vertical"}}/><button type="button" onClick={send} disabled={busy||!link.trim()||!!current.manual_delivery_email_sent_at} style={{marginTop:16,padding:"13px 20px",border:0,borderRadius:10,background:"#ffdb00",color:"#111",fontWeight:700,cursor:"pointer",opacity:busy||!link.trim()||!!current.manual_delivery_email_sent_at?.6:1}}>{busy?"Envoi en cours…":current.manual_delivery_email_sent_at?"E-mail déjà envoyé":"Envoyer avec Brevo"}</button></>}
+ </div></section>
+ </main>
 }
