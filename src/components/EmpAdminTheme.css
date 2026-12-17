@@ -236,3 +236,20 @@
  .emp-admin .adm-content .btn,.emp-admin .adm-savebar button{min-width:0}
  .emp-admin .adm-savebar .btn{width:100%}
 }
+
+/* Higher-specificity override of the legacy SiteGlassTheme yellow admin CTA rules. */
+.site-theme.admin-theme .emp-admin .adm-content .btn:not(.secondary):not(.paychoice),
+.site-theme.admin-theme .emp-admin .adm-savebar .btn,
+.site-theme.admin-theme .emp-admin .login-submit{
+  background:linear-gradient(135deg,rgba(245,196,81,.13),rgba(255,255,255,.045))!important;
+  border:1px solid rgba(245,196,81,.38)!important;color:var(--emp-text)!important;
+  border-radius:999px!important;min-height:48px;min-width:150px;padding:0 26px;
+  -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.2)!important;
+}
+.site-theme.admin-theme .emp-admin .adm-content .btn:not(.secondary):not(.paychoice):hover,
+.site-theme.admin-theme .emp-admin .adm-savebar .btn:hover,
+.site-theme.admin-theme .emp-admin .login-submit:hover{
+  background:linear-gradient(135deg,rgba(245,196,81,.2),rgba(255,255,255,.09))!important;
+  border-color:rgba(245,196,81,.72)!important;color:#fff!important;
+}
