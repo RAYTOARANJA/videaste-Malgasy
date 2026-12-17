@@ -1885,3 +1885,8 @@ html body .site-theme :is(.emp-locale-options button, .emh-language-menu button)
 .emh-language-select {
   all: revert;
 }
+.public-theme .emh-language-select:focus {
+  outline: revert;
+  border-color: revert;
+  box-shadow: revert;
+}
