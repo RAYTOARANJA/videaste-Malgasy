@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
 import "./locale-tools.css";
 type Locale="fr"|"en"|"mg"|"es"|"de"|"pt";
@@ -470,11 +470,48 @@ function translate(locale:Locale){
  document.querySelectorAll<HTMLElement>("input,textarea,button,a,[title],[aria-label]").forEach(el=>["placeholder","title","aria-label"].forEach(attr=>{const value=el.getAttribute(attr);if(value){const translated=dictionary[value]||translateDynamicText(value,locale);if(translated!==value)el.setAttribute(attr,translated);}}));
  document.documentElement.lang=locale;
 }
+const LANGUAGE_OPTIONS:{code:Exclude<Locale,"mg">;label:string}[]=[
+ {code:"fr",label:"Français"},{code:"en",label:"English"},{code:"es",label:"Español"},{code:"de",label:"Deutsch"},{code:"pt",label:"Português"}
+];
+function LanguageFlag({code}:{code:Exclude<Locale,"mg">}){
+ if(code==="en")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" strokeWidth={12} d="M0 0l60 60M60 0L0 60"/><path stroke="#C8102E" strokeWidth={4} d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" strokeWidth={18} d="M30 0v60M0 30h60"/><path stroke="#C8102E" strokeWidth={10} d="M30 0v60M0 30h60"/></svg>;
+ if(code==="es")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#AA151B" d="M0 0h60v60H0z"/><path fill="#F1BF00" d="M0 15h60v30H0z"/></svg>;
+ if(code==="de")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#000" d="M0 0h60v20H0z"/><path fill="#D00" d="M0 20h60v20H0z"/><path fill="#FFCE00" d="M0 40h60v20H0z"/></svg>;
+ if(code==="pt")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#006600" d="M0 0h24v60H0z"/><path fill="#FF0000" d="M24 0h36v60H24z"/><circle cx="24" cy="30" r="10" fill="#FFCC00"/><circle cx="24" cy="30" r="7" fill="#fff"/></svg>;
+ return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#0055A4" d="M0 0h20v60H0z"/><path fill="#fff" d="M20 0h20v60H20z"/><path fill="#EF4135" d="M40 0h20v60H40z"/></svg>;
+}
 export default function LocaleTools({initialLocale="en"}:{initialLocale?:string}){
  const pathname=usePathname();
- const [locale,setLocale]=useState<Locale>((LANGUAGES.some(x=>x.code===initialLocale)?initialLocale:"en") as Locale);
- useEffect(()=>{const saved=document.cookie.split("; ").find(x=>x.startsWith("emp_locale="))?.split("=")[1];if(saved&&LANGUAGES.some(x=>x.code===saved))setLocale(saved as Locale);else document.cookie="emp_locale="+locale+"; Path=/; Max-Age=31536000; SameSite=Lax";},[]);
+ const [locale,setLocale]=useState<Locale>((LANGUAGE_OPTIONS.some(x=>x.code===initialLocale)?initialLocale:"en") as Locale);
+ const [menuOpen,setMenuOpen]=useState(false);
+ const menuRef=useRef<HTMLDivElement>(null);
+ useEffect(()=>{const saved=document.cookie.split("; ").find(x=>x.startsWith("emp_locale="))?.split("=")[1];if(saved&&LANGUAGE_OPTIONS.some(x=>x.code===saved))setLocale(saved as Locale);else document.cookie="emp_locale="+locale+"; Path=/; Max-Age=31536000; SameSite=Lax";},[]);
  useEffect(()=>{if(pathname.startsWith("/admin"))return;translate(locale);const observer=new MutationObserver(()=>translate(locale));observer.observe(document.body,{childList:true,subtree:true,characterData:true});return()=>observer.disconnect();},[locale,pathname]);
- if(pathname==="/"||pathname.startsWith("/admin"))return null;
- return <div className="emp-locale-tools" data-no-translate><label className="emp-locale-label" htmlFor="emp-locale-select">Langue</label><select id="emp-locale-select" className="emp-locale-select" value={locale} aria-label="Choisir une langue" onChange={event=>{const next=event.target.value as Locale;document.cookie="emp_locale="+next+"; Path=/; Max-Age=31536000; SameSite=Lax";setLocale(next);window.location.reload();}}>{LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.label}</option>)}</select></div>;
+ useEffect(()=>{
+  if(!menuOpen)return;
+  const onPointerDown=(event:PointerEvent)=>{if(!menuRef.current?.contains(event.target as Node))setMenuOpen(false);};
+  const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape")setMenuOpen(false);};
+  document.addEventListener("pointerdown",onPointerDown);
+  document.addEventListener("keydown",onKeyDown);
+  return()=>{document.removeEventListener("pointerdown",onPointerDown);document.removeEventListener("keydown",onKeyDown);};
+ },[menuOpen]);
+ if(pathname.startsWith("/admin"))return null;
+ const current=LANGUAGE_OPTIONS.find(item=>item.code===locale)||LANGUAGE_OPTIONS[0];
+ function selectLanguage(code:Exclude<Locale,"mg">){
+  setLocale(code);
+  document.cookie="emp_locale="+code+"; Path=/; Max-Age=31536000; SameSite=Lax";
+  setMenuOpen(false);
+  window.location.reload();
+ }
+ return <div className="emp-locale-tools" data-no-translate ref={menuRef}>
+  <button type="button" className="emp-locale-current emp-locale-glass" aria-expanded={menuOpen} aria-controls="emp-locale-menu" aria-label="Choisir une langue" onClick={()=>{const next=!menuOpen;setMenuOpen(next);if(next)window.dispatchEvent(new CustomEvent("emp:language-open"));}}>
+   <span className="emp-locale-flag"><LanguageFlag code={current.code}/></span>
+   <span className="emp-locale-label">{current.label}</span><span aria-hidden="true">▾</span>
+  </button>
+  <div id="emp-locale-menu" className={"emp-locale-menu emp-locale-glass"+(menuOpen?" open":"")} aria-hidden={!menuOpen}>
+   {LANGUAGE_OPTIONS.map(item=><button type="button" key={item.code} data-code={item.code} aria-pressed={locale===item.code} tabIndex={menuOpen?0:-1} onClick={()=>selectLanguage(item.code)}>
+    <span className="emp-locale-flag"><LanguageFlag code={item.code}/></span><span>{item.label}</span>
+   </button>)}
+  </div>
+ </div>;
 }
