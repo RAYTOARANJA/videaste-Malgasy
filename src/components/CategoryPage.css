@@ -396,10 +396,10 @@
 /* EDIT MARKET PRO — category page brand palette: black, white, restrained yellow.
    Yellow is an accent only; all interactive buttons remain neutral glass. */
 .cat-page {
-  --cat-accent: #ffda2a;
+  --cat-accent: #ffffff;
   background:
     radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.045), transparent 42%),
-    radial-gradient(ellipse at 86% 82%, rgba(255,218,42,.035), transparent 44%),
+    radial-gradient(ellipse at 86% 82%, rgba(255,255,255,.035), transparent 44%),
     #080808 !important;
   color: #f7f7f7 !important;
 }
@@ -415,29 +415,29 @@
 .cat-page .hero .stars {
   background:
     radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.075), transparent 48%),
-    radial-gradient(ellipse at 85% 90%, rgba(255,218,42,.055), transparent 48%),
+    radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.055), transparent 48%),
     #090909 !important;
 }
 .cat-page .nav.on {
   background: rgba(255,255,255,.12) !important;
-  border-color: rgba(255,218,42,.42) !important;
-  box-shadow: inset 2px 0 0 rgba(255,218,42,.8), inset 0 1px 0 rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.42) !important;
+  box-shadow: inset 2px 0 0 rgba(255,255,255,.8), inset 0 1px 0 rgba(255,255,255,.08);
 }
 .cat-page .chip.on {
   background: rgba(255,255,255,.12) !important;
   color: #fff !important;
-  border-color: rgba(255,218,42,.58) !important;
-  box-shadow: inset 0 -1px 0 rgba(255,218,42,.35);
+  border-color: rgba(255,255,255,.58) !important;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.35);
 }
 .cat-page .who .pic,
 .cat-page .feat { border-color: rgba(255,255,255,.14) !important; }
 .cat-page .panel h5::after,
 .cat-page h2.t::after {
-  background: rgba(255,218,42,.72);
+  background: rgba(255,255,255,.72);
 }
 .cat-page .sub.on {
-  border-color: rgba(255,218,42,.55) !important;
-  box-shadow: 0 0 0 1px rgba(255,218,42,.38), 0 8px 24px rgba(0,0,0,.28) !important;
+  border-color: rgba(255,255,255,.55) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.38), 0 8px 24px rgba(0,0,0,.28) !important;
 }
 .cat-page .sub .go,
 .cat-page .sub:hover .go {
@@ -455,7 +455,7 @@
   color: #fff !important;
 }
 .cat-page :is(button, .btn, .rs, .chip, .nav, .sub .go, [role="button"]):focus-visible {
-  outline: 2px solid rgba(255,218,42,.72) !important;
+  outline: 2px solid rgba(255,255,255,.72) !important;
   outline-offset: 3px;
 }
 .cat-page .pager button,
