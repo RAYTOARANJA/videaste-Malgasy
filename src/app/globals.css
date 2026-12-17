@@ -1881,7 +1881,7 @@ html body .site-theme :is(.emp-locale-options button, .emh-language-menu button)
 
 
 /* LANGUAGE SELECTOR TEMPORARY RESET: use the browser-native control without site styling. */
-.public-theme .emp-locale-tools .emp-locale-select,
-.public-theme .emh-language-select {
+.emp-locale-tools .emp-locale-select,
+.emh-language-select {
   all: revert;
 }
