@@ -17,7 +17,7 @@
 .explorer-admin-nav button i{display:grid;place-items:center;width:23px;height:23px;flex:none;border-radius:7px;background:#1b1b1b;color:#aaa;font-style:normal;font-size:11px}
 .explorer-admin-nav button:not(.secondary) i{background:#000;color:#fff}
 .explorer-admin-shell .stack>section{max-width:1080px;margin:0 34px 28px 284px!important;padding:24px!important;border:1px solid var(--ea-line)!important;border-radius:12px!important;background:#0b0b0b!important;box-shadow:none!important}
-.explorer-admin-shell .stack>section[style*="display: none"]{display:none!important}
+.explorer-admin-shell .stack>section[style*="display: none"]{display:none!important}.explorer-admin-shell .stack>button{margin-left:284px}
 .explorer-admin-shell .stack>section h2{font-size:20px;color:#fff;margin:0 0 8px}
 .explorer-admin-shell .stack>section h3{font-size:14px;color:#fff;margin:18px 0 12px}
 .explorer-admin-shell .stack>section h4{font-size:11px;color:#a3a3a3;text-transform:uppercase;letter-spacing:.12em}
