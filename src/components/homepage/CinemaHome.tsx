@@ -3,13 +3,11 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
-import SearchBar from "@/components/SearchBar";
 import {
   CloseIcon,
   FeatureIcon,
   MenuIcon,
   PlayIcon,
-  SearchIcon,
   StarIcon,
 } from "./HomeIcons";
 import { resolveHomeContent, type HomeCard, type HomeSettingsInput } from "./homeTypes";
@@ -103,7 +101,6 @@ export default function CinemaHome({
 }: CinemaHomeProps) {
   const content = resolveHomeContent(settings, brandName);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr") === "mg" ? "fr" : String(settings?.home_locale || "fr"));
   const supportedLocales = ["fr","en","es","de","pt"];
   useEffect(() => {
@@ -163,17 +160,6 @@ export default function CinemaHome({
         <div className="emh-tools">
           <button
             type="button"
-            className="emh-iconbtn emh-search-toggle"
-            data-home-action="search"
-            aria-label={searchOpen ? ({fr:"Fermer la recherche",en:"Close search",mg:"Hidio ny fikarohana",es:"Cerrar búsqueda",de:"Suche schließen",pt:"Fechar pesquisa"}[selectedLocale] || "Close search") : content.searchLabel}
-            aria-expanded={searchOpen}
-            aria-controls="emh-home-search-panel"
-            onClick={() => { onSearchClick?.(); setSearchOpen((open) => !open); }}
-          >
-            {searchOpen ? <CloseIcon /> : <SearchIcon />}
-          </button>
-          <button
-            type="button"
             className="emh-iconbtn emh-burger"
             data-home-action="menu-toggle"
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
@@ -204,7 +190,7 @@ export default function CinemaHome({
         </nav>
       </header>
 
-      {searchOpen && <div id="emh-home-search-panel" className="emh-search-drawer"><SearchBar placeholder={content.searchLabel || "Rechercher"} submitLabel={content.searchLabel || "Rechercher"} /></div>}\n\n      {/* ───────── 3. CONTENU PRINCIPAL ───────── */}
+      \n\n      {/* ───────── 3. CONTENU PRINCIPAL ───────── */}
       <main className="emh-main">
         {/* Hero */}
         <div className="emh-hero">
