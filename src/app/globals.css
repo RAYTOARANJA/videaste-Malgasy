@@ -1878,3 +1878,10 @@ html body .site-theme :is(.emp-locale-options button, .emh-language-menu button)
   color: #fff !important;
   border-color: rgba(255,255,255,.28) !important;
 }
+
+
+/* LANGUAGE SELECTOR TEMPORARY RESET: use the browser-native control without site styling. */
+.public-theme .emp-locale-tools .emp-locale-select,
+.public-theme .emh-language-select {
+  all: revert;
+}
