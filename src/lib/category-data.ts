@@ -21,6 +21,7 @@ export type CategoryProduct = {
 export type CategoryData = {
   slug: string;
   name: string;
+  description: string;
   heroUrl: string | null;
   subs: CategorySubcategory[];
   products: CategoryProduct[];
@@ -117,6 +118,7 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
   return {
     slug,
     name: plain(category.title) || slug,
+    description: plain(category.description || ""),
     heroUrl,
     subs,
     products,
