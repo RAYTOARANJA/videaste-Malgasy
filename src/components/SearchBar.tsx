@@ -57,7 +57,6 @@ export default function SearchBar({
           </svg>
         </div>
       ) : null}
-      <Magnifier className="emh-search__icon" />
       <input
         className="emh-search__input"
         type="search"
