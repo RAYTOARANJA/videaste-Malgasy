@@ -1338,3 +1338,37 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* HOME BENEFITS — separate the four glass benefit cards visibly. */
+.emh-features {
+  column-gap: 12px;
+  row-gap: 12px;
+  padding: 16px;
+}
+
+.emh-feature {
+  min-width: 0;
+  padding: 14px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,.035);
+}
+
+.emh-feature + .emh-feature {
+  border-left: 1px solid rgba(255,255,255,.12);
+}
+
+@media (max-width: 640px) {
+  .emh-features {
+    column-gap: 12px;
+    row-gap: 12px;
+    padding: 14px;
+  }
+  .emh-feature {
+    padding: 13px 8px;
+  }
+  .emh-feature + .emh-feature {
+    border-left: 1px solid rgba(255,255,255,.12);
+  }
+}
