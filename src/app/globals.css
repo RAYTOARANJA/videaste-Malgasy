@@ -1866,3 +1866,26 @@ html body .site-theme :is(button, [role="button"], a.btn, a.emh-btn, a.emh-produ
   outline-offset: 3px;
 }
 
+
+
+/* Paiement : fond noir intégral, sans halos violets du fond global */
+body:has(.pay-card-grid),
+body:has(.papi-selection),
+body:has(.checkout-page) {
+  background: #000 !important;
+  background-image: none !important;
+  background-attachment: initial !important;
+}
+body:has(.pay-card-grid)::before,
+body:has(.pay-card-grid)::after,
+body:has(.papi-selection)::before,
+body:has(.papi-selection)::after,
+body:has(.checkout-page)::before,
+body:has(.checkout-page)::after {
+  display: none !important;
+}
+.checkout-page,
+.papi-selection,
+body:has(.pay-card-grid) .wrap {
+  background-color: #000 !important;
+}
