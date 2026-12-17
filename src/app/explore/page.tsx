@@ -56,7 +56,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   {icon:"plan",title:"Accès simple",text:"Trouvez rapidement ce qu’il vous faut."}
  ];
  const content={
-  brand:{logoUrl:"",siteName:"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
+  brand:{logoUrl:"",siteName:design.footerSiteName||"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
   hero:{
    heading:saved.hero_title||design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
    text:saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
@@ -70,7 +70,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    features:features.map((f:any)=>({icon:f.icon||"star",title:f.title||"",text:f.text||""})),
    button:{label:design.productButton||"Découvrir la marketplace",href:design.productButtonLink||"/explore"},
    imageUrl:design.productVideo||media(selected)||design.heroFallback||"",
-   badgeLabel:"RESSOURCES NUMÉRIQUES",badgeValue:design.productPrice||"Edit Market Pro",
+   badgeLabel:design.productBadgeLabel||"RESSOURCES NUMÉRIQUES",badgeValue:design.productPrice||"Edit Market Pro",
    badgeText:design.productGlass||"Des outils pour accélérer votre créativité."
   },
   services:{
@@ -93,7 +93,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    buttonLabel:design.featuredButtonLabel||"Voir le produit",href:design.featuredButtonLink||(selected?"/product/"+selected.id:"/explore")
   },
   quote:{title:design.testimonialTitle||"Les bons outils pour donner vie à vos idées.",text:design.testimonialText||"Edit Market Pro rassemble des ressources numériques pensées pour accompagner les créateurs à chaque étape de leurs projets.",author:design.testimonialAuthor||"Edit Market Pro",place:design.testimonialRole||"Pour les créateurs",avatarUrl:design.testimonialAvatar||media(selected)||"",rating:design.testimonialStars||"Marketplace de ressources créatives"},
-  contact:{title:design.contactTitle||"Créons quelque chose d’extraordinaire ensemble.",text:design.contactText||"Une question ? Contactez notre équipe.",phone:design.contactPhone||"",email:design.contactEmail||"editmarketpronew@gmail.com",address:design.contactAddress||"Edit Market Pro",button:{label:"Nous contacter",href:"mailto:"+(design.contactEmail||"editmarketpronew@gmail.com")},videoUrl:design.contactMediaConfigured?(design.contactVideo||design.contactImage||""):(design.contactVideo||design.heroVideo||design.heroFallback||"")},
+  contact:{title:design.contactTitle||"Créons quelque chose d’extraordinaire ensemble.",text:design.contactText||"Une question ? Contactez notre équipe.",phone:design.contactPhone||"",email:design.contactEmail||"editmarketpronew@gmail.com",address:design.contactAddress||"Edit Market Pro",button:{label:design.contactButtonText||"Nous contacter",href:design.contactButtonLink||("mailto:"+(design.contactEmail||"editmarketpronew@gmail.com"))},videoUrl:design.contactMediaConfigured?(design.contactVideo||design.contactImage||""):(design.contactVideo||design.heroVideo||design.heroFallback||"")},
   footer:{copyright:design.footerCopyright||"© Edit Market Pro. Tous droits réservés.",links:Array.isArray(design.footerLinks)?design.footerLinks.filter((l:any)=>l&&l.label&&l.href).map((l:any)=>({label:String(l.label),href:String(l.href)})):[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}]}
  };
  return <><ExploreDesign content={content}/><LegalLinks/></>;
