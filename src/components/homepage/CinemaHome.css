@@ -1322,3 +1322,8 @@
  .emh-products{padding-left:var(--emh-pad);padding-right:var(--emh-pad)}
 }
 
+
+
+/* BLACK-ONLY FALLBACK — no colored or animated ambient halos. */
+.emh-bg__fallback{background:#000!important;background-image:none!important}
+.emh-bg__glow{display:none!important}
