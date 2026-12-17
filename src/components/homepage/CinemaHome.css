@@ -1320,7 +1320,7 @@
 }
 
 
-/* Keep the native language control free of the homepage's yellow focus treatment. */
+/* Browser-native language control: no custom or yellow focus styling. */
 .emh-home .emh-language-select:focus-visible {
   outline: revert;
 }
