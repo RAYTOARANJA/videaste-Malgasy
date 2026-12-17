@@ -98,7 +98,7 @@
 .xp-card { position: absolute; left: 50%; top: 50%; width: var(--xp-card-w); height: var(--xp-card-h); border-radius: 18px; overflow: hidden; background: #222; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.18);
   transform: translate(calc(-50% + var(--rel) * var(--xp-step)), -50%) scale(calc(1 - var(--abs) * 0.13));
   filter: brightness(calc(1 - var(--abs) * 0.18));
-  transition: transform 0.95s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.6s, filter 0.8s; cursor: pointer; }
+  transition: transform var(--xp-card-transition, 950ms) cubic-bezier(0.65, 0, 0.2, 1), opacity var(--xp-card-transition, 950ms), filter var(--xp-card-transition, 950ms); cursor: pointer; }
 .xp-card.is-active { transform: translate(-50%, -50%) scale(1.07); border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 34px 70px -14px rgba(0, 0, 0, 0.75); }
 .xp-card__media { position: absolute; inset: 0; }
 .xp-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.72)); }
