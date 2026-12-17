@@ -41,6 +41,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   const [page, setPage] = useState(0);
   const [term, setTerm] = useState(initialSearch ?? "");
   const [fading, setFading] = useState(false);
+  const [railOpen, setRailOpen] = useState(false);
   const subsRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -96,16 +97,32 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
     return value.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
   };
   const packMedia = mediaFromUrl(tx("ref_pack_media", ""));
+  const safeFreeColor = (value: string) => {
+    const color = value.trim().toLowerCase();
+    if (/yellow|gold|#ffdb00|#ffd[0-9a-f]{3}|#ff[ef][0-9a-f]{2}/i.test(color)) {
+      return "rgba(255,255,255,.16)";
+    }
+    return value;
+  };
 
   return (
     <div className="cat-page">
       <div className="shell">
-        <aside className="side">
+        <aside className={`side${railOpen ? " open" : ""}`}>
+          <button
+            className="rail-toggle"
+            type="button"
+            aria-label={railOpen ? "Réduire le menu" : "Développer le menu"}
+            aria-expanded={railOpen}
+            onClick={() => setRailOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>
+          </button>
           <div className="logo" style={{ fontSize: `${Math.min(40, Math.max(8, Number(tx("ref_logo_font_size", "15")) || 15))}px`, letterSpacing: `${Math.min(12, Math.max(-2, Number(tx("ref_logo_letter_spacing", "0")) || 0))}px`, maxWidth: "100%" }}>{data.logoUrl ? <img src={data.logoUrl} alt={tx("ref_logo_name", "Edit Market")} className="logo-image" /> : <i />}<span>{tx("ref_logo_name", `${tx("ref_logo_top", "Edit")} ${tx("ref_logo_bottom", "Market")}`)}</span></div>
           {NAV.map((n) => (
             <Link key={n.label} href={n.href} className={`nav${n.on ? " on" : ""}`}>
               <svg viewBox="0 0 24 24"><path d={n.icon} /></svg>
-              {tx(n.key, n.label)}
+              <span>{tx(n.key, n.label)}</span>
             </Link>
           ))}
         </aside>
@@ -116,7 +133,10 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
             {media.type === "image" && <img className="bg" src={media.src} alt="" />}
             {media.type === "video" && <video className="bg" src={media.src} autoPlay muted loop playsInline />}
             {media.type === "embed" && <iframe className="bg" src={media.src} allow="autoplay" title={data.name} />}
-            <h1>{data.name}</h1>
+            <div className="hero-copy">
+              <h1>{data.name}</h1>
+              {data.description ? <p>{data.description}</p> : null}
+            </div>
           </div>
 
           <SearchBar
@@ -158,7 +178,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
                 <div className="th" style={{position:"relative"}}>
                   <b style={{ background: p.thumbUrl ? `${cssUrl(p.thumbUrl)} center/cover` : GRADS[(i + current) % GRADS.length] }} />
                   <div className="play" />
-                  <span style={{position:"absolute",top:9,right:9,zIndex:3,padding:"5px 9px",borderRadius:6,background:p.isFree?"rgba(8,8,8,.88)":"rgba(255,219,0,.94)",color:p.isFree?p.freeColor:"#171717",fontFamily:p.isFree?p.freeFont:"Arial, sans-serif",fontSize:p.isFree?p.freeSize:11,fontWeight:900,letterSpacing:".07em",textTransform:"uppercase",boxShadow:"0 3px 14px rgba(0,0,0,.35)"}}>{p.isFree?p.freeLabel:"👑 PREMIUM"}</span>
+                  <span style={{position:"absolute",top:9,right:9,zIndex:3,padding:"5px 9px",borderRadius:6,background:p.isFree?safeFreeColor(p.freeColor):"rgba(255,255,255,.14)",color:p.isFree?safeFreeColor(p.freeColor)==="rgba(255,255,255,.16)"?"#fff":p.freeColor:"#fff",fontFamily:p.isFree?p.freeFont:"Arial, sans-serif",fontSize:p.isFree?p.freeSize:11,fontWeight:900,letterSpacing:".07em",textTransform:"uppercase",boxShadow:"0 3px 14px rgba(0,0,0,.35)"}}>{p.isFree?p.freeLabel:"👑 PREMIUM"}</span>
                 </div>
                 <div className="cb">
                   <div className="av" style={{ background: `hsl(${(p.name.length * 47 + i * 61) % 360} 70% 55%)` }} />
