@@ -11,14 +11,14 @@ export default async function Success({searchParams}:{searchParams:Promise<{sess
   if(s.status!=="complete"||s.payment_status!=="paid"||s.mode!=="payment"||!s.metadata?.order_id)return <Pending/>;
   const orderId=String(s.metadata.order_id),paymentId=typeof s.payment_intent==="string"?s.payment_intent:s.payment_intent?.id||"";
   if(!paymentId)return <Pending/>;
-  const {data:o}=await db().from("emp_orders").select("id,order_number,product_id,customer_name,customer_email,currency,amount,payment_provider,status,provider_payment_id").eq("id",orderId).maybeSingle();
+  const {data:o}=await db().from("emp_orders").select("id,order_number,product_id,customer_name,customer_email,customer_country,currency,amount,payment_provider,status,provider_payment_id").eq("id",orderId).maybeSingle();
   const paidEmail=String(s.customer_details?.email||s.customer_email||"").toLowerCase();
   if(!o||o.payment_provider!=="stripe"||o.currency!=="EUR"||Number(s.amount_total)!==Number(o.amount)||String(s.currency||"").toUpperCase()!=="EUR"||paidEmail!==String(o.customer_email).toLowerCase()||String(s.metadata?.customer_name||"")!==String(o.customer_name||"")||!["pending","paid"].includes(o.status)||(o.status==="pending"&&String(o.provider_payment_id||"")!==session_id)||(o.status==="paid"&&String(o.provider_payment_id||"")!==paymentId))return <Pending/>;
   const done=await paid(o.id,paymentId,"stripe","checkout-return:"+session_id);
   if(!done)return <Pending/>;
-  const {data:p}=await db().from("emp_products").select("name").eq("id",done.o.product_id).maybeSingle();
+  const {data:p}=await db().from("emp_products").select("name,delivery_mode").eq("id",done.o.product_id).maybeSingle();
   try{await receiptOnce(done.o,p?.name||"Produit",done.t,"Stripe")}catch{/* Le webhook Stripe pourra retenter l'envoi du reçu. */}
-  downloadPath="/telecharger?token="+encodeURIComponent(done.t);
+  if(p?.delivery_mode==="manual")redirect("/payment/manual-confirmation?order="+encodeURIComponent(done.o.id));downloadPath="/telecharger?token="+encodeURIComponent(done.t);
  }catch{return <Pending/>;}
  if(downloadPath)redirect(downloadPath);
  return <Pending/>;
