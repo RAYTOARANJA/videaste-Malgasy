@@ -71,6 +71,10 @@ export type ExploreContent = {
     autoplayMs: number;      // 0 = pas d'autoplay
     direction: "ltr" | "rtl"; // sens de défilement du carrousel
     transitionMs?: number; // durée de l’agrandissement de la carte vers le fond
+    cardTransitionMs?: number; // transition de déplacement des petites cartes
+    clickEnabled?: boolean;
+    touchEnabled?: boolean;
+    wheelEnabled?: boolean;
     categories: ExploreCategory[];
   };
   about: {
@@ -91,6 +95,8 @@ export type ExploreContent = {
     title: string;
     items: ExploreGalleryItem[]; // défilement infini vers la gauche
     speedSeconds: number;
+    direction?: "left" | "right";
+    sections?: { id: string; eyebrow?: string; title: string; description?: string; caption?: string; imageUrls: string[]; speedSeconds?: number; direction?: "left" | "right" }[];
   };
   subcategories: {
     title: string;
@@ -98,6 +104,7 @@ export type ExploreContent = {
     exploreAll: LinkTarget;      // « Explorer tous les projets »
     items: ExploreSubCategory[]; // défilement infini vers la droite
     speedSeconds: number;
+    direction?: "left" | "right";
   };
   featured: ExploreProduct;
   quote: {
