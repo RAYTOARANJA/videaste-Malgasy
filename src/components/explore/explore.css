@@ -398,3 +398,76 @@
 /* BLACK-ONLY BACKDROP — remove any colored atmosphere from Explorer. */
 .xp-root{background:#000!important;background-image:none!important}
 .xp-hero{background:#080808!important}
+
+
+/* Mobile refinement — compact Explorer hero, readable carousel and visible lower media. */
+@media (max-width: 900px) {
+  .xp-root { --xp-hero-h: 700px; --xp-step: 138px; --xp-card-w: 128px; --xp-card-h: 180px; }
+  .xp-hero__title { top: 10%; font-size: clamp(48px, 13vw, 88px); }
+  .xp-carousel { top: 32%; }
+  .xp-carousel__stage { height: calc(var(--xp-card-h) + 28px); }
+  .xp-carousel__name span { font-size: clamp(23px, 5vw, 34px); }
+  .xp-hero__intro { bottom: 112px; left: 16px; max-width: 190px; }
+  .xp-hero__intro h2 { font-size: 21px; }
+  .xp-search-wrap { bottom: 12px; left: 14px; right: 14px; }
+  .xp-panel { padding: 24px 18px; }
+  .xp-h2 { font-size: clamp(26px, 4.5vw, 36px); }
+  .xp-frame { width: 210px; height: 158px; }
+  .xp-frame--link { height: 174px; }
+  .xp-frame__title { left: 12px; bottom: 11px; font-size: 17px; }
+  .xp-service, .xp-service__media, .xp-service .xp-media--embed { min-height: 160px; }
+  .xp-featured__media .xp-featured__asset { max-height: none; }
+}
+
+@media (max-width: 560px) {
+  .xp-root { --xp-gap: 9px; --xp-hero-h: 620px; --xp-step: 116px; --xp-card-w: 106px; --xp-card-h: 148px; padding-inline: 9px; }
+  .xp-hero { border-radius: 16px; }
+  .xp-brand { top: 14px; left: 13px; gap: 8px; }
+  .xp-brand__logo { height: 32px; }
+  .xp-brand__text strong { font-size: 16px; letter-spacing: .13em; }
+  .xp-brand__text small { font-size: 6px; }
+  .xp-hero__title { top: 11%; font-size: clamp(34px, 11vw, 52px); letter-spacing: 0; }
+  .xp-carousel { top: 31%; }
+  .xp-carousel__stage { height: calc(var(--xp-card-h) + 22px); }
+  .xp-card { border-radius: 12px; }
+  .xp-card__label { left: 8px; right: 8px; bottom: 8px; }
+  .xp-card__label small { font-size: 8px; }
+  .xp-card__label b { font-size: 12px; }
+  .xp-carousel__meta { gap: 7px; margin-top: 3px; }
+  .xp-carousel__name span { font-size: clamp(20px, 6vw, 27px); }
+  .xp-hero__intro { left: 12px; bottom: 78px; max-width: 155px; }
+  .xp-hero__intro h2 { font-size: 18px; margin-bottom: 5px; }
+  .xp-hero__intro p { font-size: 9px; line-height: 1.4; }
+  .xp-search-wrap { left: 10px; right: 10px; bottom: 9px; }
+  .xp-search-wrap input { min-width: 0; }
+  .xp-stats { display: none !important; }
+  .xp-root .xp-panel { padding: 18px 13px; border-radius: 16px; }
+  .xp-root .xp-h2 { font-size: clamp(23px, 7vw, 29px); line-height: 1.12; margin-bottom: 12px; }
+  .xp-root .xp-eyebrow { font-size: 10px; margin-bottom: 9px; }
+  .xp-root .xp-muted { font-size: 12px; line-height: 1.55; }
+  .xp-about, .xp-featured, .xp-quote, .xp-contact { gap: 17px; }
+  .xp-about__media { height: 205px; }
+  .xp-about__badge { width: 118px; padding: 10px 12px; }
+  .xp-about__badge b { font-size: 30px; }
+  .xp-features { gap: 9px; margin: 18px 0; }
+  .xp-features li { padding: 10px; font-size: 11px; }
+  .xp-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .xp-service, .xp-service__media, .xp-service .xp-media--embed { min-height: 132px; }
+  .xp-marquee { margin-inline: -13px; }
+  .xp-frame { width: 178px; height: 132px; border-radius: 12px; }
+  .xp-frame--link { height: 148px; }
+  .xp-frame__title { left: 9px; bottom: 9px; font-size: 14px; }
+  .xp-subs__head { gap: 8px; margin-bottom: 14px; }
+  .xp-featured__media { border-radius: 12px; }
+  .xp-featured__media .xp-featured__asset { width: 100%; max-height: none; object-fit: cover; }
+  .xp-featured__media iframe.xp-featured__asset { width: 100%; aspect-ratio: 16 / 9; }
+  .xp-featured__price { top: 9px; right: 9px; padding: 8px 10px; }
+  .xp-quote { padding-block: 12px; }
+  .xp-quote__card { padding: 15px; gap: 12px; }
+  .xp-quote__mark { font-size: 42px; }
+  .xp-contact__media { height: 145px; }
+  .xp-footer { gap: 12px; padding: 15px 13px; }
+  .xp-footer nav { flex-wrap: wrap; gap: 12px 18px; }
+  .xp-root .xp-pill { max-width: 100%; font-size: 11px; padding-left: 14px; gap: 8px; }
+  .xp-root .xp-pill__dot { width: 29px; height: 29px; flex: 0 0 29px; }
+}
