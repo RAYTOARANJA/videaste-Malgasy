@@ -54,7 +54,7 @@
   background: transparent;
   color: #ffffff;
   font-size: 1rem;
-  caret-color: #FFDB00;
+  caret-color: #FFFFFF;
 }
 .emh-search__input::placeholder { color: #8b8b8b; }
 .emh-search__submit {
@@ -74,7 +74,7 @@
 }
 .emh-search__submit:hover { background: rgba(255,255,255,0.1); border-color: #ffffff; }
 .emh-search__submit svg { width: 18px; height: 18px; }
-.emh-search__submit:focus-visible { outline: 2px solid #FFDB00; outline-offset: 2px; }
+.emh-search__submit:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 @media (max-width: 640px) {
   .emh-search { width: 100%; }
   .emh-search__select { display: none; }
