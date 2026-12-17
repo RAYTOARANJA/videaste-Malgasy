@@ -197,3 +197,146 @@
   .cat-page .shell{height:calc(100vh - 32px);min-height:680px}
   .cat-page .panel{margin-top:12px;margin-bottom:12px}
 }
+
+
+/* EDIT MARKET PRO — premium black glass treatment for category pages.
+   Scoped to .cat-page: keeps all category navigation, filtering and payment logic intact. */
+.cat-page{
+  --bg:#08090d;
+  --shell:rgba(15,16,22,.94);
+  --main:transparent;
+  --ink:#f7f8fc;
+  --pill:rgba(255,255,255,.09);
+  --card:rgba(255,255,255,.055);
+  background:
+    radial-gradient(ellipse at 16% 8%,rgba(104,82,160,.16),transparent 42%),
+    radial-gradient(ellipse at 88% 80%,rgba(70,90,120,.10),transparent 44%),
+    #08090d!important;
+  color:#f7f8fc!important;
+}
+.cat-page .shell{
+  background:rgba(13,14,19,.92)!important;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:26px;
+  box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.cat-page .side,
+.cat-page .panel{
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  color:#f7f8fc!important;
+  border:1px solid rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+.cat-page .side{border-width:0 1px 0 0;border-color:rgba(255,255,255,.09)}
+.cat-page .main{background:transparent!important;color:#f7f8fc!important}
+.cat-page .logo{color:#fff}
+.cat-page .logo i{border-bottom-color:#fff}
+.cat-page .nav{
+  color:rgba(255,255,255,.78)!important;
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid transparent;
+  border-radius:14px;
+}
+.cat-page .nav.on{
+  color:#fff!important;
+  background:rgba(255,255,255,.13)!important;
+  border-color:rgba(255,255,255,.19);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.cat-page .nav:not(.on):hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+.cat-page .hero{
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:20px;
+  box-shadow:0 18px 46px rgba(0,0,0,.30);
+}
+.cat-page .hero .stars{
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(124,94,190,.28),transparent 48%),
+    radial-gradient(ellipse at 85% 90%,rgba(80,110,145,.22),transparent 48%),
+    #08090d;
+}
+.cat-page h2.t,.cat-page .panel h5,.cat-page .who h4{color:#fff!important}
+.cat-page .chip{
+  background:rgba(255,255,255,.075)!important;
+  color:rgba(255,255,255,.82)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:999px;
+}
+.cat-page .chip.on{
+  background:rgba(255,255,255,.19)!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.30)!important;
+}
+.cat-page .chip.f{
+  background:rgba(255,255,255,.07)!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+.cat-page .card{
+  background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.035))!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.cat-page .card:hover{
+  box-shadow:0 20px 42px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.16);
+}
+.cat-page .cb{background:transparent!important;color:#fff!important}
+.cat-page .au,.cat-page .meta{color:rgba(255,255,255,.58)!important}
+.cat-page .cb h3,.cat-page .meta strong{color:#fff!important}
+.cat-page .av{border-color:#171820}
+.cat-page .panel{
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.28);
+}
+.cat-page .who p{color:rgba(255,255,255,.55)!important}
+.cat-page .feat{
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+.cat-page .sub{
+  background:#15161d!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.cat-page .sub.on{box-shadow:0 0 0 1px rgba(255,255,255,.75),0 0 0 4px rgba(255,255,255,.10)}
+.cat-page .sub .go,.cat-page .sub:hover .go{
+  background:rgba(255,255,255,.16)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;
+}
+.cat-page .pager{color:rgba(255,255,255,.72)}
+.cat-page .pager button,.cat-page .rs,.cat-page .btn{
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.055))!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.22);
+}
+.cat-page .pager button:hover:not(:disabled),.cat-page .rs:hover,.cat-page .btn:hover{
+  background:rgba(255,255,255,.20)!important;
+  border-color:rgba(255,255,255,.4)!important;
+}
+.cat-page .pager button:disabled{opacity:.28}
+.cat-page .th>span{
+  background:rgba(16,17,23,.88)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.cat-page .toast{
+  background:rgba(20,21,28,.94);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 12px 35px rgba(0,0,0,.4);
+}
+.cat-page :focus-visible{outline-color:rgba(255,255,255,.9)!important}
+@media(max-width:960px){
+  .cat-page .side{border:0}
+  .cat-page .panel{border-radius:20px}
+}
