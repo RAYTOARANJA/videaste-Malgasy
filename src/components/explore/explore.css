@@ -372,3 +372,24 @@
  .xp-root .xp-panel{padding:22px 16px;border-radius:18px}
  .xp-root .xp-footer{padding:18px 16px}
 }
+
+
+/* Explorer brand check: keep its black/white glass palette and never turn CTA pills yellow. */
+.xp-root .xp-pill,
+.xp-root .xp-pill--light,
+.xp-root .xp-pill:hover,
+.xp-root .xp-pill--light:hover,
+.xp-root .xp-pill:focus-visible {
+  color: #fff !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.045)) !important;
+  border-color: rgba(255,255,255,.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 8px 22px rgba(0,0,0,.22) !important;
+}
+.xp-root .xp-pill:hover,
+.xp-root .xp-pill--light:hover {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.38) !important;
+}
+.xp-root .xp-round:hover {
+  background: rgba(255,255,255,.18) !important;
+}
