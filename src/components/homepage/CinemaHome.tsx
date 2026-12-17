@@ -95,7 +95,6 @@ export default function CinemaHome({
   settings,
   brandName,
   renderEmbed,
-  onSearchClick,
   onLanguageClick,
   onWatchClick,
 }: CinemaHomeProps) {
