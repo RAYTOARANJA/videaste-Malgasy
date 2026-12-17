@@ -106,8 +106,8 @@ export default function CinemaHome({
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr"));
-  const languages = [{code:"fr",flag:"🇫🇷",label:"Français"},{code:"en",flag:"🇬🇧",label:"English"},{code:"mg",flag:"🇲🇬",label:"Malagasy"},{code:"es",flag:"🇪🇸",label:"Español"},{code:"de",flag:"🇩🇪",label:"Deutsch"},{code:"pt",flag:"🇵🇹",label:"Português"}];
+  const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr") === "mg" ? "fr" : String(settings?.home_locale || "fr"));
+  const languages = [{code:"fr",flag:"🇫🇷",label:"Français"},{code:"en",flag:"🇬🇧",label:"English"},{code:"es",flag:"🇪🇸",label:"Español"},{code:"de",flag:"🇩🇪",label:"Deutsch"},{code:"pt",flag:"🇵🇹",label:"Português"}];
   useEffect(() => {
     const saved = document.cookie.split("; ").find((item) => item.startsWith("emp_locale="))?.split("=")[1];
     if (saved && languages.some((item) => item.code === saved)) setSelectedLocale(saved);
