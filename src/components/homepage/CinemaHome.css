@@ -1327,3 +1327,15 @@
 /* BLACK-ONLY FALLBACK — no colored or animated ambient halos. */
 .emh-bg__fallback{background:#000!important;background-image:none!important}
 .emh-bg__glow{display:none!important}
+
+
+/* Mobile hero background framing: keep the video subject toward the top of the screen. */
+@media (max-width: 640px) {
+  .emh-bg .emh-media--background > .emh-media__el {
+    object-position: center top !important;
+  }
+  .emh-bg .emh-media--background iframe {
+    top: 0 !important;
+    transform: translate(-50%, 0) !important;
+  }
+}
