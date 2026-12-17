@@ -1168,6 +1168,7 @@
 .emh-product-card__link:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255, 255, 255,.2)}
 .emh-product-media{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:11px;background:#080808}
 .emh-product-media img,.emh-product-media video,.emh-product-media iframe{width:100%;height:100%;object-fit:cover;border:0}
+.emh-product-media iframe{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;transform:scale(1.02)}
 .emh-product-media__poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#080808;cursor:pointer}
 .emh-product-media__poster img{display:block;width:100%;height:100%;object-fit:cover}
 .emh-product-media__play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:54px;height:54px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(0,0,0,.62);color:#FFFFFF;font-size:23px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
