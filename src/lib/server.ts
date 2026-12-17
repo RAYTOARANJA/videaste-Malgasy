@@ -34,10 +34,9 @@ export async function sendManualDeliveryEmail(orderId:string,downloadUrl:string,
  const {data:p,error:productError}=await c.from("emp_products").select("delivery_mode").eq("id",o.product_id).maybeSingle();
  if(productError||p?.delivery_mode!=="manual")throw Error("Cette commande n'est pas en livraison manuelle.");
  if(!o.customer_email)throw Error("Adresse e-mail du client manquante.");
- const country=String(o.payment_provider||"").toLowerCase();
- const brand=String(o.customer_name||"").trim()? "Edit Market Pro":"Edit Market Pro";
+ const brand="Edit Market Pro";
  const clean=(value:string)=>value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
- const text=String(messageText||("Bonjour "+String(o.customer_name||"")+",\n\nMerci pour votre achat sur Edit Market Pro !\n\nVoici votre lien de téléchargement :\n"+downloadUrl+"\n\nMerci pour votre confiance.")).replace(/\r/g,"").slice(0,12000);
+ const text=String(messageText||("Bonjour "+String(o.customer_name||"")+",\n\nMerci pour votre achat sur Edit Market Pro !\n\nVoici votre lien de téléchargement :\n"+downloadUrl+"\n\nMerci pour votre confiance.")).replace(/\r/g,"").replace("[COLLER LE LIEN ICI]",downloadUrl).slice(0,12000);
  const html="<div style=\"background:#080808;color:#fff;padding:30px;font-family:Arial,sans-serif\"><div style=\"max-width:620px;margin:auto;padding:28px;border:1px solid #ffdb00;border-radius:16px;background:#171717\"><h1 style=\"color:#ffdb00\">Votre livraison est prête</h1><p>"+clean(text).replace(/\n/g,"<br>")+"</p><p><a href=\""+clean(parsed.toString())+"\" style=\"display:inline-block;padding:14px 22px;background:#ffdb00;color:#111;text-decoration:none;border-radius:8px;font-weight:bold\">Télécharger mon produit</a></p><p style=\"color:#aaa\">Edit Market Pro</p></div></div>";
  const response=await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":e.brevo,"Content-Type":"application/json"},body:JSON.stringify({sender:{name:e.senderName||brand,email:e.sender},to:[{email:o.customer_email,name:o.customer_name||undefined}],subject:"Votre lien de téléchargement — "+String(o.order_number||""),htmlContent:html,textContent:text}),cache:"no-store"});
  const body=await response.text();
