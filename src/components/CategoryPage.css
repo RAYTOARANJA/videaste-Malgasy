@@ -391,3 +391,83 @@
  .cat-page .sub span{font-size:9px;margin-top:14px}
  .cat-page .sub .go{width:60px;font-size:7.5px;margin-top:4px}
 }
+
+
+/* EDIT MARKET PRO — category page brand palette: black, white, restrained yellow.
+   Yellow is an accent only; all interactive buttons remain neutral glass. */
+.cat-page {
+  --cat-accent: #ffda2a;
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.045), transparent 42%),
+    radial-gradient(ellipse at 86% 82%, rgba(255,218,42,.035), transparent 44%),
+    #080808 !important;
+  color: #f7f7f7 !important;
+}
+.cat-page .shell {
+  background: rgba(12,12,12,.96) !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+.cat-page .side,
+.cat-page .panel {
+  background: linear-gradient(155deg, rgba(255,255,255,.065), rgba(255,255,255,.018)) !important;
+  border-color: rgba(255,255,255,.10) !important;
+}
+.cat-page .hero .stars {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.075), transparent 48%),
+    radial-gradient(ellipse at 85% 90%, rgba(255,218,42,.055), transparent 48%),
+    #090909 !important;
+}
+.cat-page .nav.on {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,218,42,.42) !important;
+  box-shadow: inset 2px 0 0 rgba(255,218,42,.8), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.cat-page .chip.on {
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  border-color: rgba(255,218,42,.58) !important;
+  box-shadow: inset 0 -1px 0 rgba(255,218,42,.35);
+}
+.cat-page .who .pic,
+.cat-page .feat { border-color: rgba(255,255,255,.14) !important; }
+.cat-page .panel h5::after,
+.cat-page h2.t::after {
+  background: rgba(255,218,42,.72);
+}
+.cat-page .sub.on {
+  border-color: rgba(255,218,42,.55) !important;
+  box-shadow: 0 0 0 1px rgba(255,218,42,.38), 0 8px 24px rgba(0,0,0,.28) !important;
+}
+.cat-page .sub .go,
+.cat-page .sub:hover .go {
+  background: rgba(255,255,255,.10) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.20) !important;
+}
+/* No yellow button fill, text, border, hover or active state on Category. */
+.cat-page :is(button, .btn, .rs, .chip, .nav, .sub .go, [role="button"]) {
+  background-color: rgba(255,255,255,.055) !important;
+  color: #f7f7f7 !important;
+}
+.cat-page :is(button, .btn, .rs, .chip, .nav, .sub .go, [role="button"]):hover:not(:disabled) {
+  background-color: rgba(255,255,255,.13) !important;
+  color: #fff !important;
+}
+.cat-page :is(button, .btn, .rs, .chip, .nav, .sub .go, [role="button"]):focus-visible {
+  outline: 2px solid rgba(255,218,42,.72) !important;
+  outline-offset: 3px;
+}
+.cat-page .pager button,
+.cat-page .rs,
+.cat-page .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.045)) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  color: #fff !important;
+}
+.cat-page .pager button:hover:not(:disabled),
+.cat-page .rs:hover,
+.cat-page .btn:hover {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.34) !important;
+}
