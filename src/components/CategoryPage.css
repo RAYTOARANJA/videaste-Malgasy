@@ -1064,3 +1064,33 @@
 /* BLACK-ONLY BACKDROP — remove violet/blue atmosphere from category pages. */
 .cat-page{background:#000!important;background-image:none!important}
 .cat-page .hero .stars{background:#080808!important;background-image:none!important}
+
+
+/* Mobile pagination: previous stays left, page counter centered, next stays right. */
+@media (max-width: 560px) {
+  .cat-page .pager {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 10px 0 6px;
+  }
+  .cat-page .pager button:first-child {
+    justify-self: start;
+    min-width: 0;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+  .cat-page .pager span {
+    justify-self: center;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .cat-page .pager button:last-child {
+    justify-self: end;
+    min-width: 0;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+}
