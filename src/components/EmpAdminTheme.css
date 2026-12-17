@@ -199,3 +199,40 @@
 .emp-admin .adm-content .emp-delete-product{border-color:#704047!important;color:#ff9aa2!important}
 .emp-admin .adm-content .emp-delete-product:hover{background:rgba(255,110,125,.1)!important;border-color:#ff7a85!important}
 @media(max-width:700px){.emp-admin .adm-content .emp-product-step{padding:16px}.emp-admin .adm-content .emp-savebar span{display:none}.emp-admin .adm-content .emp-savebar .btn{width:100%;min-width:0}}
+
+/* Admin buttons: wider transparent glass, with gold retained only as a subtle accent. */
+.emp-admin .adm-content .btn,
+.emp-admin .adm-savebar button,
+.emp-admin .login-submit{
+  min-height:48px;min-width:150px;padding:0 26px;border-radius:999px!important;
+  border:1px solid rgba(245,196,81,.34)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.045))!important;
+  color:var(--emp-text)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.2)!important;
+  text-decoration:none!important;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.emp-admin .adm-content .btn:not(.secondary),
+.emp-admin .adm-savebar button,
+.emp-admin .login-submit{
+  background:linear-gradient(135deg,rgba(245,196,81,.13),rgba(255,255,255,.045))!important;
+  color:var(--emp-text)!important;
+}
+.emp-admin .adm-content .btn:hover,
+.emp-admin .adm-savebar button:hover,
+.emp-admin .login-submit:hover{
+  transform:translateY(-2px);border-color:rgba(245,196,81,.72)!important;
+  background:linear-gradient(135deg,rgba(245,196,81,.2),rgba(255,255,255,.09))!important;
+  color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 13px 28px rgba(0,0,0,.28)!important;
+}
+.emp-admin .adm-content .btn.secondary{background:rgba(255,255,255,.055)!important;color:var(--emp-text)!important}
+.emp-admin .adm-content .emp-step-nav button,
+.emp-admin .adm-content nav[aria-label="Sections de personnalisation Explorer"] .btn{
+  min-width:0;min-height:40px;padding:9px 11px;border-radius:10px!important;
+}
+.emp-admin .adm-content .emp-rich-toolbar button{min-width:0;min-height:34px;padding:5px 8px;border-radius:8px!important}
+.emp-admin .adm-content .emp-savebar .btn{min-width:180px}
+@media(max-width:700px){
+ .emp-admin .adm-content .btn,.emp-admin .adm-savebar button{min-width:0}
+ .emp-admin .adm-savebar .btn{width:100%}
+}
