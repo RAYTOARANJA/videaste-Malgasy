@@ -105,16 +105,16 @@ export default function CinemaHome({
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr") === "mg" ? "fr" : String(settings?.home_locale || "fr"));
-  const languages = [{code:"fr",flag:"🇫🇷",label:"Français"},{code:"en",flag:"🇬🇧",label:"English"},{code:"es",flag:"🇪🇸",label:"Español"},{code:"de",flag:"🇩🇪",label:"Deutsch"},{code:"pt",flag:"🇵🇹",label:"Português"}];
+  const supportedLocales = ["fr","en","es","de","pt"];
   useEffect(() => {
     const saved = document.cookie.split("; ").find((item) => item.startsWith("emp_locale="))?.split("=")[1];
-    if (saved && languages.some((item) => item.code === saved)) setSelectedLocale(saved);
+    if (saved && supportedLocales.includes(saved)) setSelectedLocale(saved);
   }, []);
-  function chooseLanguage(code: string) {
-    setSelectedLocale(code);
-    document.cookie = `emp_locale=${code}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    window.location.reload();
-  }
+  useEffect(() => {
+    const handleLanguageOpen = () => onLanguageClick?.();
+    window.addEventListener("emp:language-open", handleLanguageOpen);
+    return () => window.removeEventListener("emp:language-open", handleLanguageOpen);
+  }, [onLanguageClick]);
   const titleLines = content.title.split(/\r?\n/).filter((line) => line.trim().length > 0);
 
 
@@ -172,18 +172,6 @@ export default function CinemaHome({
           >
             {searchOpen ? <CloseIcon /> : <SearchIcon />}
           </button>
-          <select
-            className="emh-language-select"
-            data-home-action="language"
-            aria-label="Choisir une langue"
-            value={selectedLocale}
-            onFocus={() => onLanguageClick?.()}
-            onChange={(event) => chooseLanguage(event.target.value)}
-          >
-            {languages.map((item) => (
-              <option key={item.code} value={item.code}>{item.label}</option>
-            ))}
-          </select>
           <button
             type="button"
             className="emh-iconbtn emh-burger"
