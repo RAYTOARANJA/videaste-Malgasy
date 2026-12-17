@@ -65,6 +65,7 @@ export type ExploreContent = {
   hero: {
     heading: string;         // « Designing spaces. Elevating lives. »
     text: string;
+    presentation?: string;
     stats: ExploreStat[];    // cadres en verre à droite
     search: { placeholder: string; action: string; param: string; buttonLabel: string }; // barre de recherche (GET action?param=...)
     since: string;
