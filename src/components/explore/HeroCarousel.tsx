@@ -77,7 +77,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
   // Molette / trackpad au-dessus des cartes : fait défiler le carrousel (sans boutons)
   useEffect(() => {
     const el = stageRef.current;
-    if (!el || n < 2) return;
+    if (!el || n < 2 || hero.wheelEnabled === false) return;
     const onWheel = (e: WheelEvent) => {
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (Math.abs(d) < 6) return;
@@ -206,6 +206,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
       <div className="xp-hero__intro">
         <h2>{hero.heading}</h2>
         <p>{hero.text}</p>
+        {hero.presentation ? <p className="xp-hero__presentation">{hero.presentation}</p> : null}
         <span className="xp-hero__since">{hero.since}</span>
       </div>
 
