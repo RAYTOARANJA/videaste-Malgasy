@@ -1,7 +1,7 @@
 /* Site-wide Glassmorphism theme. Scoped to .site-theme so the secure download experience is untouched. */
 .site-theme{
   --site-bg:#171717;
-  --site-accent:#FFDA2A;
+  --site-accent:#FFFFFF;
   --site-text:#FFFFFF;
   --site-muted:#A8A8A8;
   --site-violet:#7C4DFF;
@@ -54,7 +54,7 @@
   background:rgba(0,0,0,.28)!important;color:#fff!important;
 }
 .site-theme :is(input,textarea,select)::placeholder{color:#A8A8A8}
-.site-theme :is(input,textarea,select):focus{border-color:var(--site-accent)!important;box-shadow:0 0 0 3px rgba(255,218,42,.16)!important;outline:0}
+.site-theme :is(input,textarea,select):focus{border-color:var(--site-accent)!important;box-shadow:0 0 0 3px rgba(255,255,255,.16)!important;outline:0}
 .site-theme :is(.product-kicker,.category-breadcrumb a:hover,.category-subcategory-heading>a,.product-price strong){color:var(--site-accent)}
 .site-theme :is(.category-shell,.cat-page,.explorer-page,.explore-page){background:transparent!important;color:#fff!important}
 .site-theme .cat-page :is(.shell,.side,.main,.panel,.card,.search,.hero,.cb){background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)}
@@ -74,7 +74,7 @@
 .site-theme .emh-home :is(.emh-button,.emh-cta,.emh-header a[role=button]){
   border-radius:999px;background:var(--site-accent);color:#171717;
 }
-.site-theme .adm{--a:#FFDA2A;--ai:#171717;--bg:#171717;--s1:rgba(255,255,255,.06);--s2:rgba(255,255,255,.045);--s3:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.2);--tx:#fff;--mut:#A8A8A8;background:transparent!important;color:#fff}
+.site-theme .adm{--a:#FFFFFF;--ai:#171717;--bg:#171717;--s1:rgba(255,255,255,.06);--s2:rgba(255,255,255,.045);--s3:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.2);--tx:#fff;--mut:#A8A8A8;background:transparent!important;color:#fff}
 .site-theme .adm-side,.site-theme .adm-content .panel,.site-theme .adm-card,.site-theme .adm-hub-card,.site-theme .adm-detail,.site-theme .adm-tile,.site-theme .adm-pay-tile{
   background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important;
   -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
@@ -107,7 +107,7 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 40px rgba(0,0,0,.24);
 }
 .site-theme .emh-home .emh-btn--primary{
-  background:#FFDA2A!important;color:#171717!important;border:1px solid #FFDA2A!important;border-radius:999px!important;
+  background:#FFFFFF!important;color:#171717!important;border:1px solid #FFFFFF!important;border-radius:999px!important;
 }
 .site-theme .emh-home .emh-btn--secondary{
   background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;
