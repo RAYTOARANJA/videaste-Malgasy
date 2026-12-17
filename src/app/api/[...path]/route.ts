@@ -84,6 +84,25 @@ if(p==="admin/explorer"&&method==="PUT"){
  const previous=current.data?.settings||{};
  const extraSettings=b.settings&&typeof b.settings==="object"&&!Array.isArray(b.settings)?{...b.settings}:{};
  delete extraSettings.categories;delete extraSettings.featured_cards;
+ if(typeof extraSettings.hero_autoplay_enabled!=="undefined"&&typeof extraSettings.hero_autoplay_enabled!=="boolean")return json({error:"Le réglage du défilement automatique est invalide."},400);
+ if(typeof extraSettings.hero_autoplay_ms!=="undefined"&&(!Number.isInteger(extraSettings.hero_autoplay_ms)||extraSettings.hero_autoplay_ms<1000||extraSettings.hero_autoplay_ms>60000))return json({error:"Le délai du carrousel doit être compris entre 1 et 60 secondes."},400);
+ if(typeof extraSettings.hero_direction!=="undefined"&&!["ltr","rtl"].includes(extraSettings.hero_direction))return json({error:"Le sens du carrousel est invalide."},400);
+ if(typeof extraSettings.hero_transition_ms!=="undefined"&&(!Number.isInteger(extraSettings.hero_transition_ms)||extraSettings.hero_transition_ms<200||extraSettings.hero_transition_ms>5000))return json({error:"La durée de l’animation doit être comprise entre 200 et 5000 ms."},400);
+ if(typeof extraSettings.hero_slides!=="undefined"){
+  if(!Array.isArray(extraSettings.hero_slides)||extraSettings.hero_slides.length>30)return json({error:"La liste des cadres du carrousel est invalide."},400);
+  const usedSlugs=new Set<string>();
+  for(const slide of extraSettings.hero_slides){
+   if(!slide||typeof slide.id!=="string"||slide.id.length>100||typeof slide.title!=="string"||slide.title.length>300||typeof slide.subtitle!=="undefined"&&(typeof slide.subtitle!=="string"||slide.subtitle.length>160)||typeof slide.category_slug!=="string"||typeof slide.visible!=="boolean"||typeof slide.card_image_url!=="string"||slide.card_image_url.length>2048||typeof slide.background_image_url!=="string"||slide.background_image_url.length>2048)return json({error:"Les informations d’un cadre du carrousel sont invalides."},400);
+   if(slide.visible){
+    if(!slide.title.trim()||!slide.category_slug||!b.categories.some((category:any)=>category.slug===slide.category_slug&&category.visible!==false)||!slide.card_image_url||!slide.background_image_url)return json({error:"Chaque cadre visible doit avoir un titre, une catégorie et ses deux médias."},400);
+    if(usedSlugs.has(slide.category_slug))return json({error:"Une catégorie ne peut être utilisée qu’une seule fois dans le carrousel."},400);
+    usedSlugs.add(slide.category_slug);
+   }
+   for(const value of [slide.card_image_url,slide.background_image_url]){
+    if(value){try{const url=new URL(value);if(url.protocol!=="https:")throw Error()}catch{return json({error:"Les médias du carrousel doivent utiliser des liens HTTPS valides."},400)}}
+   }
+  }
+ }
  if(JSON.stringify(extraSettings).length>100000)return json({error:"Les réglages Explorer sont trop volumineux. Réduis le nombre d’images ou de textes."},400);
  let cards=Array.isArray(previous.featured_cards)?previous.featured_cards:[];
  if(Object.prototype.hasOwnProperty.call(b,"featured_cards")){
