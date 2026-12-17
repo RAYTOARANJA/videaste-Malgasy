@@ -12,13 +12,46 @@ export const productInput=z.object({name:z.string().trim().min(2).max(5000),desc
 export async function order(productId:string,customerName:string,mail:string,currency:"AR"|"EUR",customerCountry=""){const c=db(),{data:p,error}=await c.from("emp_products").select("id,name,description,price_ariary,price_eur_cents,original_price_ariary,original_price_eur_cents,published,is_free").eq("id",productId).eq("published",true).single();if(error||!p)throw Error("Produit introuvable");if(p.is_free===true)throw Error("Ce produit est gratuit. Utilise le bouton de téléchargement gratuit.");const number="EMP-"+randomBytes(8).toString("hex").toUpperCase(),amount=currency==="AR"?Number(p.price_ariary):Number(p.price_eur_cents),candidate=currency==="AR"?p.original_price_ariary:p.original_price_eur_cents,originalAmount=Math.max(amount,Number(candidate||amount)),discountAmount=Math.max(0,originalAmount-amount),productName=String(p.name||"").replace(/<[^>]*>/g,"").trim(),productDescription=String(p.description||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,1200);const {data:o,error:oe}=await c.from("emp_orders").insert({order_number:number,product_id:productId,customer_name:customerName,customer_email:mail,product_name:productName,product_description:productDescription,original_amount:originalAmount,discount_amount:discountAmount,currency,amount,payment_provider:currency==="AR"?"papi":"stripe",customer_country:customerCountry,status:"pending"}).select("id,order_number,amount,currency,customer_name,customer_email,product_name,product_description,original_amount,discount_amount").single();if(oe||!o)throw Error("Commande impossible");return {p:{...p,name:productName},o}}
 export async function paid(orderId:string,paymentId:string,provider:"stripe"|"papi",eventId:string){const c=db(),t=downloadToken(orderId),{data:o,error}=await c.rpc("emp_mark_order_paid",{p_order_id:orderId,p_provider:provider,p_payment_id:paymentId,p_event_id:eventId,p_token_hash:hash(t)});if(error)throw error;if(!o)return null;const {error:transactionError}=await c.from("emp_orders").update({provider_transaction_id:paymentId}).eq("id",orderId).eq("status","paid");if(transactionError)throw transactionError;return {o,t}}
 async function sendManualTextBee(o:any,product:any,provider:string,brand:string){
- const e=env();if(!e.textbeeKey||!e.textbeeDevice||!e.textbeeRecipients)throw Error("Configuration TextBee incomplète : clé API, appareil ou numéro destinataire manquant");if(o.manual_sms_sent_at)return;
+ const e=env();
+ if(!e.textbeeKey||!e.textbeeDevice||!e.textbeeRecipients)throw Error("Configuration TextBee incomplète : vérifie TEXTBEE_API_KEY, TEXTBEE_DEVICE_ID et TEXTBEE_RECIPIENTS dans Vercel Preview.");
+ if(o.manual_sms_sent_at)return;
  const money=o.currency==="AR"?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(Number(o.amount||0))+" Ar":(Number(o.amount||0)/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
- const url=String(product.manual_delivery_url||"");if(!url)throw Error("URL de page produit manquante");
+ const url=String(product.manual_delivery_url||"");
+ if(!url)throw Error("URL de page produit manquante dans la livraison manuelle.");
  const message=[brand,"Nouvelle commande !","Produit : "+String(o.product_name||product.name||"Produit"),"Montant : "+money,"Moyen de paiement : "+provider,"Statut : Paid","URL du produit : "+url,"Validité à appliquer au lien envoyé : "+String(product.manual_link_expiry_hours||24)+" heures"].join("\n");
- const recipients=e.textbeeRecipients.split(/[;,\s]+/).map(x=>x.trim()).filter(Boolean);const payload={recipients,message,deviceId:e.textbeeDevice};
- const response=await fetch("https://api.textbee.dev/api/v1/gateway/send-sms",{method:"POST",headers:{"x-api-key":e.textbeeKey,"Content-Type":"application/json","Idempotency-Key":"manual-"+String(o.id)},body:JSON.stringify(payload),cache:"no-store"});if(!response.ok)throw Error("Envoi SMS TextBee impossible");
- const {error}=await db().from("emp_orders").update({manual_sms_sent_at:new Date().toISOString()}).eq("id",o.id).is("manual_sms_sent_at",null);if(error)throw error
+ const recipients=e.textbeeRecipients.split(/[;,\\s]+/).map(x=>x.trim()).filter(Boolean);
+ if(!recipients.length)throw Error("TEXTBEE_RECIPIENTS ne contient aucun numéro valide.");
+ const payload={recipients,message,deviceId:e.textbeeDevice};
+ const response=await fetch("https://api.textbee.dev/api/v1/gateway/send-sms",{method:"POST",headers:{"x-api-key":e.textbeeKey,"Content-Type":"application/json","Idempotency-Key":"manual-"+String(o.id)},body:JSON.stringify(payload),cache:"no-store"});
+ const responseText=await response.text();
+ let responseData:any=null;try{responseData=JSON.parse(responseText)}catch{}
+ if(!response.ok){
+  const detail=String(responseData?.message||responseData?.error||responseText||"Réponse vide").slice(0,500);
+  console.error("[textbee-send-failed]",{status:response.status,detail,orderId:o.id});
+  throw Error("TextBee a refusé le SMS (HTTP "+response.status+") : "+detail);
+ }
+ if(responseData?.data?.success===false){
+  const detail=String(responseData?.data?.message||responseData?.message||"Envoi refusé").slice(0,500);
+  console.error("[textbee-send-failed]",{status:response.status,detail,orderId:o.id});
+  throw Error("TextBee n’a pas accepté le SMS : "+detail);
+ }
+ const {error}=await db().from("emp_orders").update({manual_sms_sent_at:new Date().toISOString()}).eq("id",o.id).is("manual_sms_sent_at",null);
+ if(error)throw Error("TextBee a accepté le SMS, mais son statut n’a pas pu être enregistré dans la commande.");
+}
+export async function retryManualSms(orderId:string){
+ const c=db();
+ const {data:o,error:orderError}=await c.from("emp_orders").select("id,product_id,order_number,product_name,amount,currency,payment_provider,customer_country,manual_sms_sent_at,status").eq("id",orderId).eq("status","paid").maybeSingle();
+ if(orderError||!o)throw Error("Commande payée introuvable.");
+ if(o.manual_sms_sent_at)return {alreadySent:true};
+ const {data:p,error:productError}=await c.from("emp_products").select("name,delivery_mode,manual_link_expiry_hours").eq("id",o.product_id).maybeSingle();
+ if(productError||!p||p.delivery_mode!=="manual")throw Error("Cette commande n’est pas associée à un produit en livraison manuelle.");
+ const {data:manualUrl,error:urlError}=await c.from("emp_product_manual_delivery_urls").select("url").eq("product_id",o.product_id).maybeSingle();
+ if(urlError||!manualUrl?.url)throw Error("URL privée de livraison manuelle introuvable.");
+ const country=String(o.customer_country||"").toUpperCase();
+ const brand=country==="MG"?"VIDÉASTE MALGACHE":"EDIT MARKET PRO";
+ const provider=o.payment_provider==="stripe"?"Stripe":"Papi.mg";
+ await sendManualTextBee(o,{...p,manual_delivery_url:manualUrl.url},provider,brand);
+ return {sent:true};
 }
 export async function receipt(o:any,product:string,t:string,provider:string){const e=env();
  const {data:productData}=await db().from("emp_products").select("name,delivery_mode,manual_confirmation_message,manual_delivery_eta_minutes,manual_link_expiry_hours").eq("id",o.product_id).maybeSingle();
