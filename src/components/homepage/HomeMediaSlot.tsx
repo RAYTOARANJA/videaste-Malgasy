@@ -16,7 +16,7 @@ export interface HomeMediaSlotProps {
 function embedUrl(raw: string): string {
   try {
     const url = new URL(raw);
-    const host = url.hostname.replace(/^www\\./, "").toLowerCase();
+    const host = url.hostname.replace(/^www\./, "").toLowerCase();
     if (host === "youtu.be") {
       const id = url.pathname.split("/").filter(Boolean)[0];
       return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1` : "";
@@ -27,7 +27,7 @@ function embedUrl(raw: string): string {
     }
     if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).pop();
-      return id && /^\\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0` : "";
+      return id && /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0` : "";
     }
   } catch { return ""; }
   return "";
@@ -77,7 +77,7 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
   if (kind === "image") {
     content = (
       // eslint-disable-next-line @next/next/no-img-element
-      <img className="emh-media__el" src={cleanUrl} alt={alt} decoding="async" loading={variant === "background" ? "eager" : "lazy"} />
+      <img className="emh-media__el" src={cleanUrl} alt={alt} decoding="async" loading={variant === "background" ? "eager" : "lazy"} fetchPriority={variant === "background" ? "high" : "auto"} />
     );
   } else if (kind === "video") {
     content = (
