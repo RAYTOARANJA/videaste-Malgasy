@@ -7,11 +7,11 @@ export type MediaKind = "image" | "video" | "youtube" | "vimeo" | "none";
 export function detectMedia(url?: string): { kind: MediaKind; src: string } {
   if (!url) return { kind: "none", src: "" };
   const u = url.trim();
-  const yt = u.match(/(?:youtube\\.com\\/(?:watch\\?v=|embed\\/|shorts\\/)|youtu\\.be\\/)([\\w-]{6,})/i);
+  const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/i);
   if (yt) return { kind: "youtube", src: yt[1] };
-  const vm = u.match(/vimeo\\.com\\/(?:video\\/)?(\\d+)/i);
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
   if (vm) return { kind: "vimeo", src: vm[1] };
-  if (/\\.(mp4|webm|mov|m4v)(\\?|#|$)/i.test(u)) return { kind: "video", src: u };
+  if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { kind: "video", src: u };
   return { kind: "image", src: u };
 }
 
@@ -69,7 +69,7 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
   if (kind === "none") return <div className={`xp-media xp-media--empty ${className}`} />;
 
   if (kind === "image")
-    return <img className={`xp-media ${className}`} src={src} alt={alt} loading={className.includes("xp-hero__bgmedia") ? "eager" : "lazy"} decoding="async" draggable={false} />;
+    return <img className={`xp-media ${className}`} src={src} alt={alt} loading={className.includes("xp-hero__bgmedia") ? "eager" : "lazy"} fetchPriority={className.includes("xp-hero__bgmedia") ? "high" : "auto"} decoding="async" draggable={false} />;
 
   if (kind === "video")
     return (
