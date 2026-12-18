@@ -4,9 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
 import {
-  CloseIcon,
   FeatureIcon,
-  MenuIcon,
   PlayIcon,
   StarIcon,
 } from "./HomeIcons";
@@ -99,7 +97,6 @@ export default function CinemaHome({
   onWatchClick,
 }: CinemaHomeProps) {
   const content = resolveHomeContent(settings, brandName);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr") === "mg" ? "fr" : String(settings?.home_locale || "fr"));
   const supportedLocales = ["fr","en","es","de","pt"];
   useEffect(() => {
@@ -156,37 +153,7 @@ export default function CinemaHome({
           ))}
         </nav>
 
-        <div className="emh-tools">
-          <button
-            type="button"
-            className="emh-iconbtn emh-burger"
-            data-home-action="menu-toggle"
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={menuOpen}
-            aria-controls="emh-mobile-nav"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
-        </div>
 
-        <nav
-          id="emh-mobile-nav"
-          className={`emh-mobile-nav${menuOpen ? " is-open" : ""}`}
-          aria-label="Menu mobile"
-        >
-          {content.nav.map((item) => (
-            <a
-              key={item.id}
-              className="emh-mobile-nav__link"
-              href={item.href}
-              data-home-action={`${item.id}-mobile`}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
       </header>
 
       \n\n      {/* ───────── 3. CONTENU PRINCIPAL ───────── */}
