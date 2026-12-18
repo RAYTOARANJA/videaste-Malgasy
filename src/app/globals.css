@@ -2159,7 +2159,13 @@ body::before,body::after{display:none!important;content:none!important}
   a[class*="btn"],
   a[class*="button"],
   [class*="-btn"],
-  [class*="__btn"]
+  [class*="__btn"],
+  .paychoice,
+  .ex-hero-cta,
+  .th-primary,
+  .adm-go,
+  .adm-chip,
+  .rs
 ):not(#__emp_yellow_button_border_specificity__) {
   border: 1px solid #FFDA2A !important;
 }
