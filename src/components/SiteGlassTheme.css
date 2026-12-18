@@ -178,3 +178,28 @@
 .site-theme .login-visual,.site-theme .login-visual-placeholder{background:#171717!important;background-image:none!important}
 .site-theme .emh-bg__fallback{background:#000!important;background-image:none!important}
 .site-theme .emh-home .emh-bg__glow{display:none!important}
+
+
+/* Yellow contour requested across the whole site: visual-only, no size or behavior changes. */
+.site-theme :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  .btn,
+  .adm-nav a,
+  .adm-pills a,
+  .adm-foot-link,
+  .adm-go,
+  .adm-chip,
+  .adm-hub-go,
+  .category-subcategory-pills a
+){
+  outline:1px solid #F5C451!important;
+  outline-offset:-2px;
+}
+.site-theme :is(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],.btn,.adm-nav a,.adm-pills a,.adm-foot-link,.adm-go,.adm-chip,.adm-hub-go,.category-subcategory-pills a):disabled,
+.site-theme :is(button,[role="button"],.btn)[aria-disabled="true"]{
+  outline-color:rgba(245,196,81,.48)!important;
+}
