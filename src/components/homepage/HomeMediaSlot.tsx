@@ -1,33 +1,22 @@
-import type { ReactNode } from "react";
+"use client";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { detectMediaKind } from "./homeTypes";
 
 export type HomeMediaVariant = "background" | "card" | "logo";
 
 export interface HomeMediaSlotProps {
-  /**
-   * Identifiant stable de l'emplacement (attribut `data-home-media`).
-   * Exemples : "background", "logo", "card-1" ... "card-6".
-   */
   slotId: string;
-  /** Forme d'emplacement (change uniquement le style). */
   variant: HomeMediaVariant;
-  /** URL du média. Vide = on affiche `children` (décor de secours). */
   url?: string;
-  /** Texte alternatif (images) — vide pour une image purement décorative. */
   alt?: string;
-  /**
-   * Fonction optionnelle fournie par l'intégrateur pour afficher les liens YouTube / Vimeo
-   * (par exemple en renvoyant une <iframe>). Le design ne gère PAS ces liens lui-même.
-   */
   renderEmbed?: (url: string, slotId: string) => ReactNode;
-  /** Décor de secours affiché tant qu'aucun média exploitable n'est fourni. */
   children?: ReactNode;
 }
 
 function embedUrl(raw: string): string {
   try {
     const url = new URL(raw);
-    const host = url.hostname.replace(/^www\./, "").toLowerCase();
+    const host = url.hostname.replace(/^www\\./, "").toLowerCase();
     if (host === "youtu.be") {
       const id = url.pathname.split("/").filter(Boolean)[0];
       return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1` : "";
@@ -38,22 +27,49 @@ function embedUrl(raw: string): string {
     }
     if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).pop();
-      return id && /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0` : "";
+      return id && /^\\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0` : "";
     }
   } catch { return ""; }
   return "";
 }
 
-/**
- * Emplacement média réutilisable.
- * - Image par URL            -> <img>
- * - Vidéo MP4 / WebM par URL -> <video> muette, en boucle, lecture automatique
- * - YouTube / Vimeo          -> `renderEmbed` (fourni par l'intégrateur) ou décor de secours
- * - Rien                     -> décor de secours (`children`)
- */
+/** Charge les médias de cartes à l'approche de l'écran et suspend les vidéos hors champ. */
 export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, children }: HomeMediaSlotProps) {
   const kind = detectMediaKind(url);
   const cleanUrl = url ? url.trim() : "";
+  const mediaRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [near, setNear] = useState(variant !== "card");
+  const [loaded, setLoaded] = useState(variant !== "card");
+
+  useEffect(() => {
+    if (variant !== "card" || (kind !== "video" && kind !== "embed")) return;
+    const node = mediaRef.current;
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      setLoaded(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const visible = Boolean(entries[0]?.isIntersecting);
+      setNear(visible);
+      if (visible) setLoaded(true);
+    }, { rootMargin: "180px 0px", threshold: 0.01 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [variant, kind, cleanUrl]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !loaded) return;
+    if (near && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+      void video.play().catch(() => undefined);
+    } else {
+      video.pause();
+    }
+  }, [near, loaded]);
 
   let content: ReactNode = null;
   let showFallback = false;
@@ -66,13 +82,14 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
   } else if (kind === "video") {
     content = (
       <video
+        ref={(node) => { mediaRef.current = node; videoRef.current = node; }}
         className="emh-media__el"
-        src={cleanUrl}
-        autoPlay
+        src={loaded ? cleanUrl : undefined}
         muted
         loop
         playsInline
-        preload={variant === "background" ? "auto" : "metadata"}
+        autoPlay={false}
+        preload={loaded ? "metadata" : "none"}
         aria-hidden="true"
         tabIndex={-1}
       />
@@ -80,9 +97,11 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
   } else if (kind === "embed") {
     const src = embedUrl(cleanUrl);
     if (src) {
-      content = <iframe src={src} title={`Média ${slotId}`} allow="autoplay; fullscreen; picture-in-picture" loading={variant === "background" ? "eager" : "lazy"} />;
-    } else if (renderEmbed) {
+      content = <iframe ref={(node) => { mediaRef.current = node; }} src={near ? src : "about:blank"} title={`Média ${slotId}`} allow="autoplay; fullscreen; picture-in-picture" loading="lazy" />;
+    } else if (renderEmbed && near) {
       content = renderEmbed(cleanUrl, slotId);
+    } else if (renderEmbed) {
+      content = <div className="emh-media__el" aria-hidden="true" />;
     } else {
       showFallback = true;
     }
