@@ -2145,3 +2145,21 @@ body::before,body::after{display:none!important;content:none!important}
   .emp-admin .adm-tiles, .emp-admin .adm-pay-tiles { grid-template-columns:minmax(0,1fr); }
   .emp-admin .adm-content { padding-inline:10px; }
 }
+
+
+/* Edit Market Pro — contour jaune uniforme sur les boutons de toutes les pages */
+:where(html body) :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  .btn,
+  .button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="-btn"],
+  [class*="__btn"]
+):not(#__emp_yellow_button_border_specificity__) {
+  border: 1px solid #FFDA2A !important;
+}
