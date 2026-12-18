@@ -50,3 +50,188 @@
 .explorer-admin-shell .category-subcategory-image-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .explorer-admin-shell .explorer-admin-shell .status{color:#aaa}
 @media(max-width:900px){.explorer-admin-topbar{padding:12px 14px!important;align-items:flex-start}.explorer-admin-status{display:none}.explorer-admin-nav{position:sticky;top:69px;left:auto;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:5px;padding:10px;border-right:0;border-bottom:1px solid var(--ea-line);overflow-x:auto;white-space:nowrap}.explorer-admin-nav small{display:none}.explorer-admin-nav button.btn{width:auto;flex:none}.explorer-admin-shell .stack>section{margin:16px 12px!important;padding:16px!important}.explorer-admin-shell .grid,.explorer-admin-shell .category-page-text-grid,.explorer-admin-shell .category-subcategory-image-row{grid-template-columns:1fr}.explorer-admin-shell .explorer-admin-link-row{grid-template-columns:1fr}.explorer-admin-top-actions{gap:6px}.explorer-admin-top-actions .btn{padding:7px 9px!important}}
+
+/* Organisation compacte et prévention des chevauchements — administration Explorer */
+.explorer-admin-shell,
+.explorer-admin-shell * { box-sizing: border-box; }
+
+.explorer-admin-topbar {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.explorer-admin-topbar > div:first-child { min-width: 180px; }
+.explorer-admin-top-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+}
+.explorer-admin-status {
+  flex: 1 1 180px;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.explorer-admin-top-actions > .btn { flex: 0 0 auto; white-space: nowrap; }
+
+.explorer-admin-shell .explorer-editor-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.explorer-admin-shell .explorer-editor-toolbar > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.explorer-admin-shell .explorer-editor-toolbar > .btn {
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: normal;
+}
+.explorer-admin-shell .explorer-edit-card {
+  min-width: 0;
+  padding: 15px;
+}
+.explorer-admin-shell .explorer-edit-card > .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.explorer-admin-shell .explorer-edit-card > .row > b {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.explorer-admin-shell .explorer-edit-card > .row > .btn {
+  flex: 0 1 auto;
+  min-width: 82px;
+  white-space: nowrap;
+}
+.explorer-admin-shell .explorer-edit-card > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 16px;
+}
+.explorer-admin-shell .explorer-edit-card .field {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.explorer-admin-shell .explorer-edit-card .field > small {
+  display: block;
+  margin-top: 3px;
+  line-height: 1.4;
+  font-size: 11px;
+}
+.explorer-admin-shell .explorer-edit-card input,
+.explorer-admin-shell .explorer-edit-card select,
+.explorer-admin-shell .explorer-edit-card textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+.explorer-admin-shell .explorer-admin-interactions {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.explorer-admin-shell .explorer-admin-interactions h4 {
+  flex: 1 0 100%;
+}
+.explorer-admin-shell .explorer-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.explorer-admin-shell .explorer-edit-actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.explorer-admin-shell .explorer-edit-actions .btn {
+  flex: 0 1 auto;
+  white-space: normal;
+}
+.explorer-admin-shell .explorer-edit-order {
+  flex-wrap: wrap;
+}
+.explorer-admin-shell .explorer-edit-image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.explorer-admin-shell .explorer-edit-image .btn {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+.explorer-admin-shell .explorer-edit-image input[type="file"] {
+  max-width: 100%;
+}
+.explorer-admin-shell .explorer-edit-fields { min-width: 0; }
+.explorer-admin-shell .explorer-edit-fields > nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.explorer-admin-shell .explorer-edit-fields > nav .btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+.explorer-admin-shell .category-page-text-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 14px;
+}
+.explorer-admin-shell .category-subcategory-image-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.explorer-admin-shell .stack > section > .row,
+.explorer-admin-shell .stack > section > nav.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.explorer-admin-shell button,
+.explorer-admin-shell a.btn,
+.explorer-admin-shell label.btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.explorer-admin-shell button:focus-visible,
+.explorer-admin-shell a.btn:focus-visible,
+.explorer-admin-shell label.btn:focus-within {
+  outline: 2px solid var(--ea-yellow);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .explorer-admin-topbar { align-items: center; }
+  .explorer-admin-top-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .explorer-admin-top-actions > .btn { flex: 0 1 auto; }
+  .explorer-admin-shell .explorer-edit-card > .grid,
+  .explorer-admin-shell .category-page-text-grid,
+  .explorer-admin-shell .category-subcategory-image-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .explorer-admin-topbar { gap: 10px; padding: 12px 14px !important; }
+  .explorer-admin-top-actions { gap: 7px; }
+  .explorer-admin-top-actions > .btn { flex: 1 1 auto; }
+  .explorer-admin-shell .explorer-edit-card { padding: 12px; }
+  .explorer-admin-shell .explorer-edit-card > .row > .btn {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+  }
+  .explorer-admin-shell .explorer-edit-actions > .btn {
+    flex: 1 1 100%;
+  }
+}
+
