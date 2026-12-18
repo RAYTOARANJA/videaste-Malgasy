@@ -2145,3 +2145,17 @@ body::before,body::after{display:none!important;content:none!important}
   .emp-admin .adm-tiles, .emp-admin .adm-pay-tiles { grid-template-columns:minmax(0,1fr); }
   .emp-admin .adm-content { padding-inline:10px; }
 }
+
+
+/* Mobile performance: avoid fixed, blurred orbit layers on small GPUs. */
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
+  body::before,
+  body::after {
+    display: none;
+    animation: none;
+    filter: none;
+  }
+}
