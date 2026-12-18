@@ -1539,42 +1539,87 @@
   }
 }
 
-/* FINAL HERO VIDEO FRAMING — desktop + mobile.
-   Keep the image/video anchored to the top edge and remove the dark bottom mask
-   that made the background look as if it stopped before the end of the hero. */
+/* FINAL HERO VIDEO FRAMING — compact, full-bleed and responsive.
+   Video is lifted slightly, the top stays clear, and only the lower edge is softened. */
 .emh-home {
   min-height: 100vh;
   min-height: 100svh;
   margin-block-start: 0;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #080808;
 }
-
-.emh-bg,
-.emh-bg__shade {
+.emh-bg, .emh-bg__shade {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-height: none;
 }
-
+.emh-bg { overflow: hidden; }
+.emh-bg .emh-media--background {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;
+}
 .emh-bg .emh-media--background > .emh-media__el {
   object-fit: cover;
-  object-position: center top !important;
+  object-position: center 38% !important;
 }
-
 .emh-bg .emh-media--background iframe {
-  top: 0 !important;
+  top: -3% !important;
   left: 50%;
-  transform: translate(-50%, 0) !important;
+  transform: translate(-50%, -3%) !important;
 }
-
+/* Keep the top edge clear: no black gradient band above the video. */
 .emh-bg__shade {
-  background:
-    linear-gradient(90deg, rgba(8, 8, 8, 0.62) 0%, rgba(8, 8, 8, 0.20) 48%, rgba(8, 8, 8, 0.08) 100%),
-    linear-gradient(180deg, rgba(8, 8, 8, 0.06) 0%, rgba(8, 8, 8, 0) 70%, rgba(8, 8, 8, 0.18) 100%);
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(8,8,8,.48) 0%, rgba(8,8,8,.16) 48%, rgba(8,8,8,.04) 100%);
 }
-
+/* Blur and fade the lower video boundary so its rectangular edge disappears. */
 .emh-bg__shade::after {
-  display: none;
+  content: "";
+  display: block;
+  position: absolute;
+  right: -6%; bottom: -28px; left: -6%;
+  height: clamp(120px, 19vh, 230px);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,8,8,0) 0%, rgba(8,8,8,.48) 52%, #080808 100%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  filter: blur(10px);
+  transform: translateZ(0);
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  .emh-bg .emh-media--background > .emh-media__el { object-position: center 40% !important; }
+  .emh-bg .emh-media--background iframe { top: -2% !important; transform: translate(-50%, -2%) !important; }
+}
+/* Phones: tighter content spacing, full-width video and a shorter soft fade. */
+@media (max-width: 640px) {
+  .emh-home { min-height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .emh-header { padding-top: 12px; padding-bottom: 8px; }
+  .emh-main { gap: 18px; padding-top: 0; padding-bottom: 18px; }
+  .emh-hero { padding-top: 8px; padding-bottom: 12px; }
+  .emh-bg, .emh-bg__shade { inset: 0; width: 100%; height: 100%; max-height: none; }
+  .emh-bg .emh-media--background > .emh-media__el { object-position: center 34% !important; }
+  .emh-bg .emh-media--background iframe {
+    top: -4% !important;
+    width: max(100%, 177.78svh);
+    height: max(100%, 56.25vw);
+    transform: translate(-50%, -4%) !important;
+  }
+  .emh-bg__shade {
+    background: linear-gradient(90deg, rgba(8,8,8,.38) 0%, rgba(8,8,8,.10) 58%, rgba(8,8,8,.02) 100%);
+  }
+  .emh-bg__shade::after {
+    height: clamp(105px, 17svh, 170px);
+    bottom: -22px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    filter: blur(8px);
+  }
+}
+@media (max-width: 380px) {
+  .emh-main { gap: 14px; }
+  .emh-hero { padding-top: 4px; }
+}
+@media (max-height: 520px) {
+  .emh-bg .emh-media--background > .emh-media__el { object-position: center 44% !important; }
 }
