@@ -1339,3 +1339,54 @@
     transform: translate(-50%, 0) !important;
   }
 }
+
+
+/* MOBILE HERO VIDEO — reduce the background video footprint on phones only. */
+@media (max-width: 640px) {
+  .emh-home {
+    min-height: 100svh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .emh-bg,
+  .emh-bg__shade {
+    inset: 0 0 auto;
+    height: min(62svh, 520px);
+    max-height: 520px;
+    bottom: auto;
+  }
+
+  .emh-bg .emh-media--background {
+    inset: 0;
+    height: 100%;
+  }
+
+  .emh-bg .emh-media--background > .emh-media__el {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center !important;
+  }
+
+  .emh-bg .emh-media--background iframe {
+    top: 50% !important;
+    left: 50%;
+    width: max(100%, 177.78svh);
+    height: max(100%, 56.25vw);
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .emh-bg__shade {
+    background:
+      linear-gradient(90deg, rgba(8, 8, 8, 0.76), rgba(8, 8, 8, 0.28)),
+      linear-gradient(180deg, rgba(8, 8, 8, 0.28) 0%, rgba(8, 8, 8, 0.08) 45%, #080808 100%);
+  }
+}
+
+@media (max-width: 380px) {
+  .emh-bg,
+  .emh-bg__shade {
+    height: min(56svh, 440px);
+    max-height: 440px;
+  }
+}
