@@ -1094,3 +1094,25 @@
     white-space: nowrap;
   }
 }
+
+
+/* Search bar: neutral liquid-glass treatment, aligned slightly to the right. */
+.cat-page .emh-search {
+  width: calc(100% - 12px) !important;
+  max-width: 720px !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 12px 30px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+}
+.cat-page .emh-search:focus-within {
+  border-color: rgba(255,255,255,.34) !important;
+  background: rgba(255,255,255,.085) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 3px rgba(255,255,255,.055), 0 14px 34px rgba(0,0,0,.28) !important;
+}
+@media (max-width: 960px) {
+  .cat-page .emh-search { width: 100% !important; }
+}
