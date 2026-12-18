@@ -139,19 +139,7 @@ export default function CinemaHome({
           </span>
         </a>
 
-        <nav className="emh-nav" aria-label="Navigation principale">
-          {content.nav.map((item) => (
-            <a
-              key={item.id}
-              className="emh-nav__link"
-              href={item.href}
-              data-home-action={item.id}
-              data-home-text={`${item.id}-label`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        
 
 
       </header>
