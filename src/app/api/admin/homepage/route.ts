@@ -24,6 +24,7 @@ const settingsSchema=z.object({
  signature_text:z.string().trim().max(10000).optional().default("Edit Market Pro"),
 });
 export async function GET(){
+ if(!(await admin()))return json({error:"Non autorisé"},401);
  const {data,error}=await db().from("emp_homepage_settings").select("settings").eq("id",1).maybeSingle();
  if(error)return json({error:"Impossible de charger le design."},500);
  return NextResponse.json(data?.settings||{},{headers:{"Cache-Control":"no-store"}});
