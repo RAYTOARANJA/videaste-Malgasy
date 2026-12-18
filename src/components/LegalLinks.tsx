@@ -1,4 +1,5 @@
 const links=[
+  ["À propos","/about"],
   ["Mentions légales","/legal"],
   ["Conditions générales","/terms"],
   ["Confidentialité","/privacy"],
