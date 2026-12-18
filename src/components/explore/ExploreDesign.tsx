@@ -83,7 +83,7 @@ export default function ExploreDesign({ content }: ExploreDesignProps) {
       </section>
 
       {/* GALERIES — images seules, défilement horizontal configurable */}
-      {(c.gallery.sections?.length ? c.gallery.sections : [{ id: "gallery-default", title: c.gallery.title, imageUrls: c.gallery.items.map((item) => item.imageUrl), speedSeconds: c.gallery.speedSeconds, direction: "left" as const }]).map((gallery) => (
+      {(c.gallery.sections?.length ? c.gallery.sections : [{ id: "gallery-default", eyebrow: undefined, title: c.gallery.title, description: undefined, caption: undefined, imageUrls: c.gallery.items.map((item) => item.imageUrl), speedSeconds: c.gallery.speedSeconds, direction: "left" as const }]).map((gallery) => (
         <section className="xp-panel xp-gallery" data-section="gallery" key={gallery.id}>
           {gallery.eyebrow ? <span className="xp-eyebrow">{gallery.eyebrow}</span> : null}
           <h2 className="xp-h2 xp-gallery__title">{gallery.title}</h2>
