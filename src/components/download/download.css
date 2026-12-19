@@ -8,3 +8,34 @@
 .dl-hit[data-phase="text"] { width: calc(480px * var(--dl-s)); height: calc(130px * var(--dl-s)); border-radius: calc(30px * var(--dl-s)); }
 .dl-hit:focus, .dl-hit:focus-visible { outline: none; box-shadow: none; }
 .dl-fallback { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font: 800 clamp(28px, 6vw, 56px) "Unbounded", "Arial Black", sans-serif; text-decoration: none; }
+/* Le bouton invisible ne doit JAMAIS hériter du style global des boutons
+   (verre blanc/jaune, contour, ombre, transform) défini dans globals.css. */
+html body .dl-root button.dl-hit.dl-hit {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: none !important;
+  transform: translate(-50%, -50%) !important;
+  color: transparent !important;
+}
+html body .dl-root button.dl-hit.dl-hit:hover,
+html body .dl-root button.dl-hit.dl-hit:active,
+html body .dl-root button.dl-hit.dl-hit:focus,
+html body .dl-root button.dl-hit.dl-hit:focus-visible,
+html body .dl-root button.dl-hit.dl-hit:disabled {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) !important;
+}
+html body .dl-root button.dl-hit.dl-hit:disabled { cursor: default !important; }
