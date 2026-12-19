@@ -6,11 +6,14 @@ import LegalLinks from "@/components/LegalLinks";
 
 export const dynamic="force-dynamic";
 
-function productPrice(p:any){
+function productPrice(p:any,isMadagascar:boolean){
  if(p?.is_free===true)return String(p.free_label||"GRATUIT");
- if(Number(p?.price_ariary)>0)return new Intl.NumberFormat("fr-FR").format(Number(p.price_ariary))+" Ar";
+ if(isMadagascar){
+  if(Number(p?.price_ariary)>0)return new Intl.NumberFormat("fr-FR").format(Number(p.price_ariary))+" Ar";
+  return "Prix en Ariary indisponible";
+ }
  if(Number(p?.price_eur_cents)>0)return (Number(p.price_eur_cents)/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
- return "Prix affiché sur la fiche produit";
+ return "Prix en euros indisponible";
 }
 
 export default async function Explore({searchParams}:{searchParams?:Promise<{q?:string}>}){
@@ -84,7 +87,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    eyebrow:design.featuredEyebrow||"PRODUIT À LA UNE",title:design.featuredTitle||selected?.name||"Découvrez nos ressources créatives",
    description:design.featuredDescription||selected?.description||"Une sélection de ressources numériques pour enrichir vos projets.",
    details:selected?[selected.category_slug||"Ressource numérique","Disponible sur Edit Market Pro"]:["Ressources numériques","Paiement sécurisé","Accès depuis la fiche produit"],
-   price:selected?productPrice(selected):"",
+   price:selected?productPrice(selected,country==="MG"):"",
    isFree:selected?.is_free===true,
    freeLabel:String(selected?.free_label||"GRATUIT"),
    freeColor:String(selected?.free_label_color||"#ffdb00"),
