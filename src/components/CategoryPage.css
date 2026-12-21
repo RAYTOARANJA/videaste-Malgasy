@@ -1131,3 +1131,39 @@
   clip-path: none !important;
   -webkit-clip-path: none !important;
 }
+
+
+/* HARD REMOVE THE FULL-WIDTH BLACK STRIP BEHIND CATEGORY PAGINATION.
+   Keep only the Previous / page count / Next controls visible. */
+.cat-page .main > .pager {
+  display: flex !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.cat-page .main > .pager::before,
+.cat-page .main > .pager::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 560px) {
+  .cat-page .main > .pager {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+}
