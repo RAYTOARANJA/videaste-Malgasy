@@ -82,10 +82,10 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
   const subcategories = Array.isArray(category.subcategories) ? category.subcategories : [];
   const subImages = Array.isArray(category.subcategory_image_urls) ? category.subcategory_image_urls : [];
   const subAvatarImages = Array.isArray(category.subcategory_avatar_image_urls) ? category.subcategory_avatar_image_urls : [];
-  const subs = subcategories.map((value, index) => {
-    const name = plain(value);
+  const subs = subcategories.map((value: any, index) => {
+    const name = plain(typeof value === "string" ? value : (value?.name || value?.title || ""));
     return { id: name, name, thumbUrl: subImages[index] || null, avatarUrl: subAvatarImages[index] || null };
-  });
+  }).filter((item) => Boolean(item.name));
 
   const products = (rows || [])
     .filter((p: any) => (p.category_slug === slug || (!p.category_slug && matchesCategory(p.name, category)))
