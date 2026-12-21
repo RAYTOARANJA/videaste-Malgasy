@@ -23,14 +23,30 @@ export default function RichTextEditor({label,value,onChange,fonts=[],placeholde
 
  function remember(){
   const selection=window.getSelection();
-  if(selection?.rangeCount&&editor.current?.contains(selection.anchorNode))savedRange.current=selection.getRangeAt(0).cloneRange();
+  const el=editor.current;
+  if(!selection||!el||!selection.rangeCount)return;
+  const range=selection.getRangeAt(0);
+  if(el.contains(range.commonAncestorContainer))savedRange.current=range.cloneRange();
  }
  function restore(){
   const selection=window.getSelection();
-  if(!selection||!savedRange.current)return false;
-  selection.removeAllRanges();
-  selection.addRange(savedRange.current);
-  return true;
+  const el=editor.current;
+  const range=savedRange.current;
+  if(!selection||!el||!range)return false;
+  // Toolbar clicks and React updates can invalidate a previously saved DOM Range.
+  if(!range.startContainer.isConnected||!range.endContainer.isConnected||
+     !el.contains(range.startContainer)||!el.contains(range.endContainer)){
+   savedRange.current=null;
+   return false;
+  }
+  try{
+   selection.removeAllRanges();
+   selection.addRange(range);
+   return selection.rangeCount>0;
+  }catch{
+   savedRange.current=null;
+   return false;
+  }
  }
  function serialize(el:HTMLDivElement){
   return /<(?:span|strong|b|em|i|u)\b/i.test(el.innerHTML)?el.innerHTML:el.innerText;
@@ -50,7 +66,8 @@ export default function RichTextEditor({label,value,onChange,fonts=[],placeholde
    return;
   }
   el.focus();
-  if(!restore())remember();
+  const restored=restore();
+  if(!restored)remember();
   const selection=window.getSelection();
   if(!selection?.rangeCount||selection.isCollapsed)return;
   const range=selection.getRangeAt(0);
@@ -66,17 +83,23 @@ export default function RichTextEditor({label,value,onChange,fonts=[],placeholde
    savedRange.current=next.cloneRange();
    onChange(serialize(el));
   }catch{
-   document.execCommand("styleWithCSS",false,"true");
-   if(style.color)document.execCommand("foreColor",false,style.color);
+   savedRange.current=null;
+   try{
+    document.execCommand("styleWithCSS",false,"true");
+    if(style.color)document.execCommand("foreColor",false,style.color);
+   }catch{/* Unsupported browser editing command: leave the text unchanged. */}
    onChange(serialize(el));
   }
  }
  function command(name:string){
-  editor.current?.focus();
+  const el=editor.current;
+  if(!el)return;
+  el.focus();
   restore();
-  document.execCommand(name,false);
+  try{document.execCommand(name,false);}
+  catch{/* Ignore unsupported contentEditable commands instead of crashing the admin. */}
   remember();
-  if(editor.current)onChange(serialize(editor.current));
+  onChange(serialize(el));
  }
  function paste(e:React.ClipboardEvent<HTMLDivElement>){
   e.preventDefault();
