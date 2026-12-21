@@ -1116,3 +1116,18 @@
 @media (max-width: 960px) {
   .cat-page .emh-search { width: 100% !important; }
 }
+
+
+/* REMOVE THE DECORATIVE BLACK ANGULAR FRAME AROUND CATEGORY PAGINATION.
+   Keep the Previous / Next controls and page counter; apply to every category page. */
+.cat-page .pager,
+.cat-page .pager::before,
+.cat-page .pager::after {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
