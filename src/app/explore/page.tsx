@@ -31,23 +31,22 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const allCategories=Array.isArray(saved.categories)&&saved.categories.length?saved.categories:DEFAULT_CATEGORIES;
  const categories=allCategories.filter((c:any)=>c.visible!==false);
  const allProducts=(rows||[]).filter((p:any)=>Boolean(p.image_url||p.preview_image_url||p.preview_url));
- const products=query?allProducts.filter((p:any)=>{const category=allCategories.find((c:any)=>c.slug===p.category_slug);return String(p.name+" "+(p.description||"")+" "+(category?.title||"")+" "+(p.subcategory||"")).toLocaleLowerCase("fr").includes(query)}):allProducts;
+ const products=query?allProducts.filter((p:any)=>{const category=allCategories.find((c:any)=>c.slug===p.category_slug);return String(p.name+" "+(p.description||"")+" "+(category?.title||category?.name||"")+" "+(p.subcategory||"")).toLocaleLowerCase("fr").includes(query)}):allProducts;
  const configuredHeroSlides=Array.isArray(saved.hero_slides)?saved.hero_slides.filter((slide:any)=>slide&&slide.visible!==false):[];
  // Un tableau hero_slides vide ne doit jamais masquer le carrousel : revenir aux catégories actives.
- const heroSlides=configuredHeroSlides.length?configuredHeroSlides:categories.map((c:any)=>({id:String(c.id||c.slug),title:c.title,category_slug:c.slug,card_image_url:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",background_image_url:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",visible:c.visible}));
+ const heroSlides=configuredHeroSlides.length?configuredHeroSlides:categories.map((c:any)=>({id:String(c.id||c.slug),title:c.title||c.name||c.slug,category_slug:c.slug,card_image_url:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",background_image_url:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",visible:c.visible}));
  const categoryItems=heroSlides.filter((slide:any)=>slide.visible!==false).map((slide:any)=>{
   const category=categories.find((c:any)=>c.slug===slide.category_slug);
-  return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||"Catégorie",subtitle:slide.subtitle||category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
+  return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||category?.name||"Catégorie",subtitle:slide.subtitle||category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
  }).filter((item:any)=>!query||String(item.title+" "+item.href).toLocaleLowerCase().includes(query));
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
  const gallerySource=query?products:(products.length?products:allProducts);
  const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
- const legacySubItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:string,i:number)=>({
-  id:String(c.id||c.slug)+"-"+i,title:String(sub).replace(/<[^>]*>/g,"").trim(),
-  mediaUrl:c.subcategory_media_urls?.[i]||c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",
-  href:"/category/"+c.slug+"?subcategory="+encodeURIComponent(String(sub).replace(/<[^>]*>/g,"").trim())
- })):[]);
+ const legacySubItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:any,i:number)=>{
+  const subName=String(typeof sub==="string"?sub:(sub?.name||sub?.title||"")).replace(/<[^>]*>/g,"").trim();
+  return {id:String(c.id||c.slug)+"-"+i,title:subName,mediaUrl:c.subcategory_media_urls?.[i]||c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",href:"/category/"+c.slug+"?subcategory="+encodeURIComponent(subName)};
+ }):[]);
  const configuredSubcategoryFrames=Array.isArray(saved.subcategory_frames)?saved.subcategory_frames.filter((frame:any)=>frame&&frame.visible!==false):[];
  // Si le mode de cadres personnalisés est activé mais qu’aucun cadre n’est enregistré,
  // conserver les 74 sous-catégories historiques au lieu de masquer le carrousel.
