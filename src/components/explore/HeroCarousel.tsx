@@ -220,7 +220,7 @@ export default function HeroCarousel({ brand, hero }: Props) {
 
       {/* CADRES EN VERRE */}
       <aside className="xp-stats">
-        {hero.stats.map((s, i) => (
+        {hero.stats.slice(1).map((s, i) => (
           <div className={`xp-glass ${i === hero.stats.length - 1 ? "xp-glass--text" : ""}`} key={i}>
             <b>{s.value}</b>
             <span>{s.label}</span>
