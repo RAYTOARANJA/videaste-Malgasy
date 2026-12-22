@@ -27,6 +27,8 @@ function merge<T>(base: T, over?: DeepPartial<T>): T {
 }
 
 export type ExploreDesignProps = {
+  /** Résultats de recherche affichés immédiatement sous le Hero. */
+  results?: React.ReactNode;
   /** Paramètres dynamiques (admin). Tout champ absent retombe sur la valeur par défaut. */
   content?: DeepPartial<ExploreContent>;
 };
@@ -37,12 +39,13 @@ const Pill = ({ href, label, light = false }: { href: string; label: string; lig
   </Link>
 );
 
-export default function ExploreDesign({ content }: ExploreDesignProps) {
+export default function ExploreDesign({ content, results }: ExploreDesignProps) {
   const c = merge(defaultExploreContent, content);
 
   return (
     <main className="xp-root">
       <HeroCarousel brand={c.brand} hero={c.hero} />
+      {results}
 
       {/* À PROPOS */}
       <section className="xp-panel xp-about" data-section="about">
