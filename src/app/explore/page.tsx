@@ -2,6 +2,7 @@ import {db} from "@/lib/server";
 import {headers} from "next/headers";
 import {DEFAULT_CATEGORIES} from "@/lib/categories";
 import ExploreDesign from "@/components/explore/ExploreDesign";
+import SearchResultsSection from "@/components/explore/SearchResultsSection";
 import LegalLinks from "@/components/LegalLinks";
 
 export const dynamic="force-dynamic";
@@ -24,21 +25,60 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const client=db();
  const [{data:row},{data:rows}]=await Promise.all([
   client.from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle(),
-  client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,is_free,free_label,free_label_color,free_label_font_family,free_label_font_size,category_slug,subcategory").eq("published",true).order("created_at",{ascending:false}).limit(120)
+  client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,is_free,free_label,free_label_color,free_label_font_family,free_label_font_size,category_slug,subcategory,created_at").eq("published",true).order("created_at",{ascending:false}).limit(120)
  ]);
  const saved=row?.settings||{};
  const design=saved.page_design||{};
  const allCategories=Array.isArray(saved.categories)&&saved.categories.length?saved.categories:DEFAULT_CATEGORIES;
  const categories=allCategories.filter((c:any)=>c.visible!==false);
  const allProducts=(rows||[]).filter((p:any)=>Boolean(p.image_url||p.preview_image_url||p.preview_url));
- const products=query?allProducts.filter((p:any)=>{const category=allCategories.find((c:any)=>c.slug===p.category_slug);return String(p.name+" "+(p.description||"")+" "+(category?.title||category?.name||"")+" "+(p.subcategory||"")).toLocaleLowerCase("fr").includes(query)}):allProducts;
+ const products=allProducts;
+
+ // Une recherche qui correspond exactement à une catégorie filtre le Hero.
+ // Un mot-clé libre ne modifie jamais les catégories du Hero Carousel.
+ const selectedCategory=query?categories.find((c:any)=>{
+  const title=String(c.title||c.name||"").trim().toLocaleLowerCase("fr");
+  return title===query || String(c.slug||"").trim().toLocaleLowerCase("fr")===query;
+ }):undefined;
+
+ // Pour une recherche, interroger directement Supabase et paginer les résultats
+ // afin de ne pas limiter la recherche aux 120 produits chargés pour la page.
+ const filteredProducts:any[]=[];
+ if(query){
+  const searchTerm=query.replace(/[^\p{L}\p{N}\s_-]/gu," ").replace(/\s+/g," ").trim();
+  for(let offset=0;searchTerm;offset+=1000){
+   let searchRequest=client.from("emp_products")
+    .select("id,name,description,image_url,preview_image_url,price_ariary,price_eur_cents,is_free,category_slug,subcategory,created_at")
+    .eq("published",true)
+    .order("created_at",{ascending:false});
+   if(selectedCategory){
+    searchRequest=searchRequest.eq("category_slug",selectedCategory.slug);
+   }else{
+    searchRequest=searchRequest.or("name.ilike.%"+searchTerm+"%,description.ilike.%"+searchTerm+"%,subcategory.ilike.%"+searchTerm+"%");
+   }
+   const {data:batch,error}=await searchRequest.range(offset,offset+999);
+   if(error){
+    console.error("Explore search query failed:",error.message);
+    break;
+   }
+   filteredProducts.push(...(batch||[]));
+   if(!batch||batch.length<1000)break;
+  }
+ }
+ const resultProducts=filteredProducts
+  .filter((p:any)=>Boolean(p.image_url||p.preview_image_url))
+  .map((p:any)=>({
+   ...p,
+   category_title:String(categories.find((c:any)=>c.slug===p.category_slug)?.title||categories.find((c:any)=>c.slug===p.category_slug)?.name||""),
+   price_label:productPrice(p,country==="MG")
+  }));
  const configuredHeroSlides=Array.isArray(saved.hero_slides)?saved.hero_slides.filter((slide:any)=>slide&&slide.visible!==false):[];
  // Un tableau hero_slides vide ne doit jamais masquer le carrousel : revenir aux catégories actives.
  const heroSlides=configuredHeroSlides.length?configuredHeroSlides:categories.map((c:any)=>({id:String(c.id||c.slug),title:c.title||c.name||c.slug,category_slug:c.slug,card_image_url:c.tile_image_url||c.image_url||c.hero_image_url||c.background_image_url||design.heroFallback||"",background_image_url:c.hero_image_url||c.background_image_url||c.image_url||design.heroFallback||"",visible:c.visible}));
  const categoryItems=heroSlides.filter((slide:any)=>slide.visible!==false).map((slide:any)=>{
   const category=categories.find((c:any)=>c.slug===slide.category_slug);
   return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||category?.name||"Catégorie",subtitle:slide.subtitle||category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
- }).filter((item:any)=>!query||String(item.title+" "+item.href).toLocaleLowerCase().includes(query));
+ }).filter((item:any)=>!selectedCategory||item.href==="/category/"+selectedCategory.slug);
  const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
  const gallerySource=query?products:(products.length?products:allProducts);
@@ -104,5 +144,13 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   contact:{title:design.contactTitle||"Créons quelque chose d’extraordinaire ensemble.",text:design.contactText||"Une question ? Contactez notre équipe.",phone:design.contactPhone||"",email:design.contactEmail||"editmarketpronew@gmail.com",address:design.contactAddress||"Edit Market Pro",button:{label:design.contactButtonText||"Nous contacter",href:design.contactButtonLink||("mailto:"+(design.contactEmail||"editmarketpronew@gmail.com"))},videoUrl:design.contactMediaConfigured?(design.contactVideo||design.contactImage||""):(design.contactVideo||design.heroVideo||design.heroFallback||"")},
   footer:{copyright:design.footerCopyright||"© Edit Market Pro. Tous droits réservés.",links:Array.isArray(design.footerLinks)?design.footerLinks.filter((l:any)=>l&&l.label&&l.href).map((l:any)=>({label:String(l.label),href:String(l.href)})):[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}]}
  };
- return <><ExploreDesign content={content}/><LegalLinks/></>;
+ return <><ExploreDesign content={content} results={query?(
+  <SearchResultsSection
+   key={query}
+   query={query}
+   products={resultProducts}
+   categories={categories.map((c:any)=>({slug:String(c.slug),title:String(c.title||c.name||c.slug)}))}
+   isMadagascar={country==="MG"}
+  />
+ ):null}/><LegalLinks/></>;
 }
