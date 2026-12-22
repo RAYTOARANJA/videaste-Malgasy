@@ -63,10 +63,15 @@ export default function SearchResultsSection({
   const cats = categories.filter((c) =>
     products.some((p) => p.category_slug === c.slug)
   );
+  const softwareCategories = cats.filter((category) =>
+    /(after[-\\s]?effects|premiere[-\\s]?pro|davinci|final[-\\s]?cut|apple[-\\s]?motion|3ds[-\\s]?max|maya|cinema[-\\s]?4d|photoshop|lightroom|daz[-\\s]?3d)/i.test(
+      category.title + " " + category.slug
+    )
+  );
   const subs = [
     ...new Set(
       products
-        .filter((p) => !f.category || p.category_slug === f.category)
+        .filter((p) => (!f.category || p.category_slug === f.category) && (!f.software || p.category_slug === f.software))
         .map((p) => p.subcategory)
         .filter((s): s is string => !!s)
     ),
@@ -78,6 +83,7 @@ export default function SearchResultsSection({
       cats.find((c) => c.slug === f.category)?.title ?? f.category,
       { category: "", sub: "" },
     ]);
+  if (f.software) chips.push(["Logiciel : " + (softwareCategories.find((c) => c.slug === f.software)?.title ?? f.software), { software: "" }]);
   if (f.sub) chips.push([f.sub, { sub: "" }]);
   if (f.price !== "all")
     chips.push([f.price === "free" ? "Gratuit" : "Payant", { price: "all" }]);
@@ -102,6 +108,15 @@ export default function SearchResultsSection({
           options={[
             ["", "Toutes les catégories"],
             ...cats.map((c): Option => [c.slug, c.title]),
+          ]}
+        />
+        <Select
+          label="Logiciel"
+          value={f.software}
+          onChange={(v) => set({ software: v, sub: "" })}
+          options={[
+            ["", "Tous les logiciels"],
+            ...softwareCategories.map((c): Option => [c.slug, c.title]),
           ]}
         />
         <Select
