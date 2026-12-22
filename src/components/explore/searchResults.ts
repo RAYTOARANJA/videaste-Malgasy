@@ -18,6 +18,7 @@ export type Product = {
 export type Category = { slug: string; title: string };
 export type Filters = {
   category: string;
+  software: string;
   sub: string;
   price: "all" | "free" | "paid";
   sort: Sort;
@@ -26,6 +27,7 @@ export type Sort = "relevance" | "recent" | "asc" | "desc" | "name";
 
 export const DEFAULTS: Filters = {
   category: "",
+  software: "",
   sub: "",
   price: "all",
   sort: "relevance",
@@ -53,6 +55,7 @@ export function applyFilters(
   const out = list.filter(
     (p) =>
       (!f.category || p.category_slug === f.category) &&
+      (!f.software || p.category_slug === f.software) &&
       (!f.sub || p.subcategory === f.sub) &&
       (f.price === "all" || p.is_free === (f.price === "free"))
   );
