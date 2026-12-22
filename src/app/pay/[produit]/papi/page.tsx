@@ -13,6 +13,12 @@ const operatorCards=[
  {key:"AIRTEL_MONEY",name:"Airtel Money",logoClass:"airtel"},
 ];
 
+const defaultOperatorLogos:Record<string,string>={
+ ORANGE_MONEY:"https://ik.imagekit.io/evlo5ptjdr/Mobile%20Money/Orange%20Money.png?updatedAt=1797887056009",
+ MVOLA:"https://ik.imagekit.io/evlo5ptjdr/Mobile%20Money/Mvola.png?updatedAt=1797887056012",
+ AIRTEL_MONEY:"https://ik.imagekit.io/evlo5ptjdr/Mobile%20Money/Airtel%20Money.png?updatedAt=1797887056007",
+};
+
 const pageStyles = String.raw`
 .papi-selection{position:relative;isolation:isolate;min-height:100vh;padding-bottom:64px}
 .papi-selection:before,.papi-selection:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
@@ -29,7 +35,7 @@ const pageStyles = String.raw`
 .papi-operator-card--airtel{--operator-rgb:244,62,91}
 .papi-operator-card:hover{transform:translateY(-7px) scale(1.012);border-color:rgba(var(--operator-rgb),.9);box-shadow:0 28px 65px rgba(0,0,0,.38),0 0 32px rgba(var(--operator-rgb),.24),inset 0 1px rgba(255,255,255,.13)}
 .papi-operator-card:focus-visible{outline:2px solid rgba(var(--operator-rgb),.95);outline-offset:5px}
-.papi-logo-slot{width:116px;height:116px;flex:none;display:block;border-radius:25px;background-color:rgba(255,255,255,.035);background-image:var(--operator-logo);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid rgba(var(--operator-rgb),.28);box-shadow:0 0 30px rgba(var(--operator-rgb),.13),inset 0 1px rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
+.papi-logo-slot{width:116px;height:116px;flex:none;display:block;object-fit:contain;padding:10px;border-radius:25px;background-color:rgba(255,255,255,.035);background-image:var(--operator-logo);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid rgba(var(--operator-rgb),.28);box-shadow:0 0 30px rgba(var(--operator-rgb),.13),inset 0 1px rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
 .papi-operator-card:hover .papi-logo-slot{transform:translateY(-2px) scale(1.04);box-shadow:0 0 36px rgba(var(--operator-rgb),.23),inset 0 1px rgba(255,255,255,.1)}
 .papi-logo-slot--orange{--operator-logo:url('/payment-logos/orange-money.png')}
 .papi-logo-slot--mvola{--operator-logo:url('/payment-logos/mvola.png')}
@@ -94,6 +100,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
  const {data:designRow}=await db().from("emp_checkout_design_settings").select("settings").eq("id",1).maybeSingle();
  const paymentDesign=designRow?.settings?.payment||{};
  const operatorLogos=paymentDesign.logos||{};
+ const operatorLogo=(key:string)=>typeof operatorLogos[key]==="string"&&operatorLogos[key].trim()?operatorLogos[key].trim():defaultOperatorLogos[key];
  const paymentVideos=designRow?.settings?.paymentVideos||{};
  if(!provider)return <main className="wrap papi-selection" style={{backgroundColor:"#0d0d0d",color:"#fff"}}>
   <style>{pageStyles}</style>
@@ -102,7 +109,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
    <h1 style={{color:"#fff"}}>{paymentDesign.title||"Choisis ton service Mobile Money"}</h1><p>{paymentDesign.description||("Choisis ton service Mobile Money · "+price+" Ar")}</p>
    <div className="papi-operator-grid">{operatorCards.map(item=><a style={{background:"#171717",color:"#fff"}} className={"papi-operator-card papi-operator-card--"+item.logoClass} key={item.key} href={"/pay/"+p.id+"/papi?provider="+item.key} aria-label={"Continuer avec "+item.name}>
     <StarField rgb={(item.key==="ORANGE_MONEY"?[255,98,0]:item.key==="MVOLA"?[255,211,56]:[244,62,91]) as [number,number,number]} seed={item.key==="ORANGE_MONEY"?11:item.key==="MVOLA"?23:37} />
-    <span className={"papi-logo-slot papi-logo-slot--"+item.logoClass} role="img" aria-label={"Logo "+item.name} style={operatorLogos[item.key]?{backgroundImage:"url("+JSON.stringify(operatorLogos[item.key])+")"}:undefined}/>
+    <img className={"papi-logo-slot papi-logo-slot--"+item.logoClass} src={operatorLogo(item.key)} alt={"Logo "+item.name} loading="eager" decoding="async"/>
     <strong className="papi-operator-name">{item.name}</strong>
     <span className="papi-operator-action">{paymentDesign.buttonText||"Continuer avec"} {item.name}</span>
     <span className="papi-operator-price">{price} Ar</span>
