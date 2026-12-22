@@ -1158,3 +1158,12 @@
     margin-inline: 0 !important;
   }
 }
+
+/* Center category search within the main column, including on mobile. */
+.cat-page .main > .emh-search {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 720px !important;
+  margin-inline: auto !important;
+  align-self: center;
+}
