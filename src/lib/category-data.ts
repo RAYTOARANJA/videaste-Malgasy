@@ -1,7 +1,7 @@
 import { db } from "@/lib/server";
 import { DEFAULT_CATEGORIES, type Category } from "@/lib/categories";
 
-export type CategorySubcategory = { id: string; name: string; thumbUrl: string | null; avatarUrl: string | null };
+export type CategorySubcategory = { id: string; name: string; thumbUrl: string | null };
 export type CategoryProduct = {
   id: string;
   name: string;
@@ -81,10 +81,9 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
 
   const subcategories = Array.isArray(category.subcategories) ? category.subcategories : [];
   const subImages = Array.isArray(category.subcategory_image_urls) ? category.subcategory_image_urls : [];
-  const subAvatarImages = Array.isArray(category.subcategory_avatar_image_urls) ? category.subcategory_avatar_image_urls : [];
   const subs = subcategories.map((value: any, index) => {
     const name = plain(typeof value === "string" ? value : (value?.name || value?.title || ""));
-    return { id: name, name, thumbUrl: subImages[index] || null, avatarUrl: subAvatarImages[index] || null };
+    return { id: name, name, thumbUrl: subImages[index] || null };
   }).filter((item) => Boolean(item.name));
 
   const products = (rows || [])
