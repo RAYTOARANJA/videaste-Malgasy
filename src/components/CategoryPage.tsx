@@ -181,7 +181,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
                   <span style={{position:"absolute",top:9,right:9,zIndex:3,padding:"5px 9px",borderRadius:6,background:p.isFree?"rgba(8,8,8,.88)":"rgba(255,255,255,.14)",color:p.isFree?safeFreeColor(p.freeColor):"#fff",fontFamily:p.isFree?p.freeFont:"Arial, sans-serif",fontSize:p.isFree?p.freeSize:11,fontWeight:900,letterSpacing:".07em",textTransform:"uppercase",boxShadow:"0 3px 14px rgba(0,0,0,.35)"}}>{p.isFree?p.freeLabel:"👑 PREMIUM"}</span>
                 </div>
                 <div className="cb">
-                  <div className="av" style={{ background: `hsl(${(p.name.length * 47 + i * 61) % 360} 70% 55%)` }} />
+                  
                   <div className="au">{p.author}</div>
                   <h3>{p.name}</h3>
                   <div className="meta">
@@ -232,7 +232,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
                   onClick={() => swap(() => { setSub(s.id === sub ? null : s.id); setType("Tous"); setPage(0); })}
                 >
                   <div className="im" style={{ backgroundImage: bg }} />
-                  <i className="av" style={{ backgroundImage: s.avatarUrl ? cssUrl(s.avatarUrl) : bg }} />
+                  
                   <span>{s.name}</span>
                   <em className="go">{tx("ref_view_button", "Voir")}</em>
                 </button>
