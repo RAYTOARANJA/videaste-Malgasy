@@ -36,14 +36,14 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
 
  // Une recherche qui correspond exactement à une catégorie filtre le Hero.
  // Un mot-clé libre ne modifie jamais les catégories du Hero Carousel.
- const normalizedQuery=query.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr");
+ const normalizedQuery=query.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
  const selectedHeroSlide=Array.isArray(saved.hero_slides)?saved.hero_slides.find((slide:any)=>
-  String(slide?.title||"").trim().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr")===normalizedQuery
+  String(slide?.title||"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr")===normalizedQuery
  ):undefined;
  const selectedCategory=(selectedHeroSlide?.category_slug
   ?categories.find((c:any)=>c.slug===selectedHeroSlide.category_slug)
   :undefined)||categories.find((c:any)=>{
-  const title=String(c.title||c.name||"").trim().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr");
+  const title=String(c.title||c.name||"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
   return title===normalizedQuery || String(c.slug||"").trim().toLocaleLowerCase("fr")===normalizedQuery;
  });
 
