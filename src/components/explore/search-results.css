@@ -21,7 +21,7 @@
 .xsr-heading {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: flex-end;
   gap: 16px;
   margin-bottom: 22px;
 }
