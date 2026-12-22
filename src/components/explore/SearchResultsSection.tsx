@@ -64,7 +64,7 @@ export default function SearchResultsSection({
     products.some((p) => p.category_slug === c.slug)
   );
   const softwareCategories = cats.filter((category) =>
-    /(after[-\\s]?effects|premiere[-\\s]?pro|davinci|final[-\\s]?cut|apple[-\\s]?motion|3ds[-\\s]?max|maya|cinema[-\\s]?4d|photoshop|lightroom|daz[-\\s]?3d)/i.test(
+    /(after[- ]?effects|premiere[- ]?pro|davinci|final[- ]?cut|apple[- ]?motion|3ds[- ]?max|maya|cinema[- ]?4d|photoshop|lightroom|daz[- ]?3d)/i.test(
       category.title + " " + category.slug
     )
   );
