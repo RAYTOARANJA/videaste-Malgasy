@@ -2,6 +2,7 @@
 
 import {useState, type ReactNode} from "react";
 import type {Ctx} from "./page";
+import RichTextEditor from "@/components/RichTextEditor";
 
 function mediaEmbed(value:string){
  try{
@@ -59,7 +60,7 @@ export function Carrousel({ctx}:{ctx:Ctx}){
  </>;
 }
 export function SousCategories({ctx}:{ctx:Ctx}){
- const {settings,ST,categories,uploading,uploadExplorerMedia}=ctx;
+ const {settings,ST,categories,fonts,uploading,uploadExplorerMedia}=ctx;
  const frames:Array<any>=Array.isArray(settings.subcategory_frames)?settings.subcategory_frames:[];
  const design=settings.page_design||{};
  const setFrames=(next:Array<any>)=>ST((state:any)=>({...state,subcategory_frames:next,subcategory_frames_configured:true}));
@@ -80,7 +81,7 @@ export function SousCategories({ctx}:{ctx:Ctx}){
    <div className="ea-previews"><Media url={frame.mediaUrl} label={displayName}/></div><div className="grid">
     <label className="field">Catégorie parente<select value={frame.category_slug||""} onChange={e=>{const selected=categoryOptions.find(item=>item.category.slug===e.target.value);const sub=selected?.subs.includes(frame.subcategory)?frame.subcategory:(selected?.subs[0]||"");updateFrame(index,{category_slug:e.target.value,subcategory:sub,title:sub})}}><option value="">Choisir une catégorie</option>{categoryOptions.map(item=><option key={item.category.id} value={item.category.slug}>{item.category.title}</option>)}</select></label>
     <label className="field">Sous-catégorie exacte<select value={frame.subcategory||""} onChange={e=>updateFrame(index,{subcategory:e.target.value,title:e.target.value})}><option value="">Choisir une sous-catégorie</option>{(currentCategory?.subs||[]).map((sub:string,i:number)=><option key={sub+"-"+i} value={sub}>{sub}</option>)}</select></label>
-    <label className="field">Titre affiché du cadre<input maxLength={300} value={frame.title||""} onChange={e=>updateFrame(index,{title:e.target.value})}/></label>
+    <label className="field">Titre affiché du cadre<RichTextEditor value={frame.title||""} onChange={title=>updateFrame(index,{title})} fonts={fonts} placeholder="Titre affiché du cadre"/></label>
     <label className="field">Lien de l’image ou vidéo<input type="url" placeholder="https://…" value={frame.mediaUrl||""} onChange={e=>updateFrame(index,{mediaUrl:e.target.value})}/></label>
     <label className="field">Importer une image ou vidéo<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" disabled={uploading!==null} onChange={e=>{const file=e.currentTarget.files?.[0];if(file)void uploadExplorerMedia(file,url=>updateFrame(index,{mediaUrl:url}),"subcategory-frame-"+index);e.currentTarget.value=""}}/><small className="muted">JPG, PNG, WEBP, AVIF, MP4 ou WebM · 4 Mo maximum. Les liens YouTube/Vimeo peuvent être collés directement.</small></label>
     <label className="design-toggle"><input type="checkbox" checked={frame.visible!==false} onChange={e=>updateFrame(index,{visible:e.target.checked})}/>Afficher ce cadre</label>
