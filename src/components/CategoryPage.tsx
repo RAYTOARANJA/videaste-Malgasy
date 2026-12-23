@@ -222,7 +222,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
           <h5>{tx("ref_subcategories_title", "Sous-catégories")}</h5>
           <div className="subs" ref={subsRef} onScroll={() => requestAnimationFrame(fx)}>
             {data.subs.map((s, i) => {
-              const bg = s.thumbUrl ? cssUrl(s.thumbUrl) : SUB_GRADS[i % SUB_GRADS.length];
+              const fallback = SUB_GRADS[i % SUB_GRADS.length];
               return (
                 <button
                   key={s.id}
@@ -231,7 +231,9 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
                   style={{ border: 0, textAlign: "left", font: "inherit" }}
                   onClick={() => swap(() => { setSub(s.id === sub ? null : s.id); setType("Tous"); setPage(0); })}
                 >
-                  <div className="im" style={{ backgroundImage: bg }} />
+                  <div className="im" style={{ background: fallback }}>
+                    {s.thumbUrl ? <img src={s.thumbUrl} alt={s.name} loading="lazy" decoding="async" /> : null}
+                  </div>
                   
                   <span>{s.name}</span>
                   <em className="go">{tx("ref_view_button", "Voir")}</em>
