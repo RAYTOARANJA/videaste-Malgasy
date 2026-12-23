@@ -1183,3 +1183,87 @@
   object-fit: cover;
   object-position: center;
 }
+
+
+/* FULL-BLEED SUBCATEGORY CARDS: image covers the complete rounded card. */
+.cat-page .sub {
+  position: relative !important;
+  display: block !important;
+  isolation: isolate;
+  height: 124px !important;
+  min-height: 124px;
+  flex: 0 0 124px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  background: #151515 !important;
+}
+.cat-page .sub .im {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  overflow: hidden !important;
+  background: #151515 !important;
+}
+.cat-page .sub .im::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.04) 15%, rgba(0,0,0,.28) 48%, rgba(0,0,0,.88) 100%);
+  pointer-events: none;
+}
+.cat-page .sub .im img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+.cat-page .sub > span {
+  position: absolute !important;
+  z-index: 1 !important;
+  left: 8px !important;
+  right: 8px !important;
+  bottom: 39px !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.9) !important;
+}
+.cat-page .sub .go {
+  position: absolute !important;
+  z-index: 2 !important;
+  left: 50% !important;
+  bottom: 8px !important;
+  width: 66px !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255,255,255,.30) !important;
+  border-radius: 999px !important;
+  background: rgba(0,0,0,.48) !important;
+  color: #fff !important;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@media (max-width: 960px) {
+  .cat-page .sub { height: 124px !important; min-height: 124px; }
+}
+@media (max-width: 520px) {
+  .cat-page .sub { height: 116px !important; min-height: 116px; }
+  .cat-page .sub > span { bottom: 36px !important; font-size: 10px !important; }
+  .cat-page .sub .go { bottom: 7px !important; }
+}
