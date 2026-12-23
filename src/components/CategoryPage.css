@@ -1167,3 +1167,19 @@
   margin-inline: auto !important;
   align-self: center;
 }
+
+/* Subcategory thumbnails use real image elements so global background resets cannot hide them. */
+.cat-page .sub .im {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  background-color: #151515;
+}
+.cat-page .sub .im img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
