@@ -38,9 +38,6 @@
 .cat-page .th{height:106px;position:relative;overflow:hidden}
 .cat-page .th b{position:absolute;inset:0;transition:transform .6s}
 .cat-page .card:hover .th b{transform:scale(1.08)}
-.cat-page .th .play{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s}
-.cat-page .card:hover .play{opacity:1;transform:none}
-.cat-page .play:after{content:"";border-left:8px solid #111;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
 .cat-page .cb{padding:9px 10px 10px;position:relative}
 .cat-page .au{font-size:6px;color:#555;display:flex;gap:3px;align-items:center;margin-bottom:9px}
 .cat-page .au:before{content:"";width:4px;height:4px;border-radius:50%;background:#2bd45c}
