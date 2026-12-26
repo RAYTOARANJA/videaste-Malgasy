@@ -136,7 +136,7 @@ const pageStyles=String.raw`
 #emp-mg:checked~.pay-card-grid [data-method=papi],#emp-intl:checked~.pay-card-grid [data-method=stripe]{border-color:#ffdb00;box-shadow:0 24px 60px rgba(255,219,0,.14)}
 #emp-mg:checked~.pay-card-grid [data-method=stripe],#emp-intl:checked~.pay-card-grid [data-method=papi]{opacity:.5}
 .pay-card__art{position:relative;height:210px;overflow:hidden;background:#141414;pointer-events:none}
-.pay-card__art video,.pay-card__art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
+.pay-card__art video,.pay-card__art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}\n.pay-card__art::after{content:\"\";position:absolute;z-index:1;left:0;right:0;bottom:0;height:38%;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:linear-gradient(to bottom,rgba(13,13,13,0),rgba(13,13,13,.28));-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 100%)}
 .pay-card__badge{position:absolute;z-index:2;left:24px;top:22px;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2)}
 .emp-phone{position:absolute;right:34px;top:26px;width:120px;height:220px;border-radius:24px;background:#050505;border:3px solid #3a3a3a;text-align:center;animation:emp-float 6s ease-in-out infinite}
 .emp-phone i{display:block;width:40px;height:8px;margin:9px auto;border-radius:8px;background:#2a2a2a}
