@@ -82,7 +82,7 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
       <img className="emh-media__el" src={cleanUrl} alt={alt} decoding="async" loading={variant === "background" ? "eager" : "lazy"} fetchPriority={variant === "background" ? "high" : "auto"} />
     );
   } else if (kind === "video" && isHls) {
-    content = <HlsVideo src={cleanUrl} className="emh-media__el" active={near && loaded} autoPlay muted loop playsInline preload={loaded ? "metadata" : "none"} />;
+    content = <HlsVideo src={loaded ? cleanUrl : ""} className="emh-media__el" active={near && loaded} autoPlay muted loop playsInline preload={loaded ? "metadata" : "none"} />;
   } else if (kind === "video") {
     content = (
       <video
