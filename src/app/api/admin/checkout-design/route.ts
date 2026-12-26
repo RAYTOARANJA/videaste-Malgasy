@@ -16,7 +16,7 @@ const section=z.object({
  logos:z.record(z.string(),image).optional()
 }).strict();
 const safeFont=z.enum(["Inter","Poppins","Montserrat","Playfair Display","Roboto","Lora"]);
-const cardSetting=z.object({videoUrl:z.string().trim().max(2048).refine(v=>!v||(()=>{try{const u=new URL(v);if(u.protocol!=="https:"&&u.protocol!=="http:")return false;const h=u.hostname.toLowerCase().replace(/^www\./,"");return ["youtube.com","m.youtube.com","youtu.be","youtube-nocookie.com","vimeo.com","player.vimeo.com"].includes(h)||/\.(mp4|webm|ogg|mov)$/i.test(u.pathname)}catch{return false}})(),"Lien vidéo invalide."),titleColor:z.string().regex(/^#[0-9a-fA-F]{6}$/),subtitleColor:z.string().regex(/^#[0-9a-fA-F]{6}$/),fontFamily:safeFont}).strict();
+const cardSetting=z.object({videoUrl:z.string().trim().max(2048).refine(v=>!v||(()=>{try{const u=new URL(v);if(u.protocol!=="https:"&&u.protocol!=="http:")return false;const h=u.hostname.toLowerCase().replace(/^www\./,"");return ["youtube.com","m.youtube.com","youtu.be","youtube-nocookie.com","vimeo.com","player.vimeo.com"].includes(h)||/\.(mp4|webm|ogg|mov|m3u8)$/i.test(u.pathname)}catch{return false}})(),"Lien vidéo invalide."),titleColor:z.string().regex(/^#[0-9a-fA-F]{6}$/),subtitleColor:z.string().regex(/^#[0-9a-fA-F]{6}$/),fontFamily:safeFont}).strict();
 const cardSettings=z.object({stripe:cardSetting,papi:cardSetting}).strict();
 const paymentVideos=z.object({stripe:z.string().max(2048),mvola:z.string().max(2048),orange:z.string().max(2048),airtel:z.string().max(2048)}).optional();
 const schema=z.object({payment:section,success:section,download:section,cardSettings,paymentVideos}).strict();
