@@ -26,7 +26,7 @@ function videoSource(value: unknown): { kind: "youtube" | "vimeo" | "file" | "hl
   try {
     const url = new URL(value.trim());
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-    const host = url.hostname.toLowerCase().replace(/^www\\./, "");
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
     if (["youtu.be", "youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
       const id =
         host === "youtu.be"
@@ -40,7 +40,7 @@ function videoSource(value: unknown): { kind: "youtube" | "vimeo" | "file" | "hl
                 : url.pathname.startsWith("/live/")
                   ? url.pathname.split("/")[2]
                   : null;
-      if (!id || !/^[\\w-]{11}$/.test(id)) return null;
+      if (!id || !/^[\w-]{11}$/.test(id)) return null;
       const embed = new URL("https://www.youtube-nocookie.com/embed/" + id);
       for (const [key, val] of Object.entries({
         autoplay: "1", mute: "1", loop: "1", playlist: id, controls: "0", playsinline: "1", rel: "0",
@@ -48,7 +48,7 @@ function videoSource(value: unknown): { kind: "youtube" | "vimeo" | "file" | "hl
       return { kind: "youtube", src: embed.toString() };
     }
     if (host === "vimeo.com" || host === "player.vimeo.com") {
-      const match = url.pathname.match(/(?:video\\/)?(\\d{5,})/);
+      const match = url.pathname.match(/(?:video\/)?(\d{5,})/);
       if (!match) return null;
       const embed = new URL("https://player.vimeo.com/video/" + match[1]);
       for (const [key, val] of Object.entries({
@@ -56,8 +56,8 @@ function videoSource(value: unknown): { kind: "youtube" | "vimeo" | "file" | "hl
       })) embed.searchParams.set(key, val);
       return { kind: "vimeo", src: embed.toString() };
     }
-    if (/\\.m3u8$/i.test(url.pathname)) return { kind: "hls", src: url.toString() };
-    if (/\\.(mp4|webm|ogg|mov)$/i.test(url.pathname)) return { kind: "file", src: url.toString() };
+    if (/\.m3u8$/i.test(url.pathname)) return { kind: "hls", src: url.toString() };
+    if (/\.(mp4|webm|ogg|mov)$/i.test(url.pathname)) return { kind: "file", src: url.toString() };
   } catch {
     return null;
   }
