@@ -140,7 +140,7 @@ function PaymentCard({
   );
 }
 
-const cardStyles = String.raw\`
+const cardStyles = String.raw`
 .paychoice-page{min-height:100vh;background:#000;color:#fff}
 .paychoice-page .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto;position:relative}
 .paychoice-page .top{padding:22px 0;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:800;letter-spacing:1.25px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px}
