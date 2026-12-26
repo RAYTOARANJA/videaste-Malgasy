@@ -5,6 +5,7 @@ import "./explore.css";
 import HeroCarousel from "./HeroCarousel";
 import Marquee from "./Marquee";
 import Media from "./Media";
+import ScrollReveal from "./ScrollReveal";
 import { Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 import { defaultExploreContent } from "./defaults";
 import type { ExploreContent } from "./types";
@@ -44,6 +45,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
 
   return (
     <main className="xp-root">
+      <ScrollReveal />
       <HeroCarousel brand={c.brand} hero={c.hero} />
       {results}
 
