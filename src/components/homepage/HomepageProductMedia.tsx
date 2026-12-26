@@ -1,6 +1,7 @@
 "use client";
 
-import {useState} from "react";\nimport HlsVideo from "./HlsVideo";
+import {useState} from "react";
+import HlsVideo from "./HlsVideo";
 
 type Props={name:string;imageUrl:string;videoUrl:string};
 
@@ -23,7 +24,8 @@ function getEmbedUrl(raw:string){
 
 export default function HomepageProductMedia({name,imageUrl,videoUrl}:Props){
   const [playing,setPlaying]=useState(false);
-  const directVideo=/\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(videoUrl);
+  const directVideo=/\.(mp4|webm|ogg|m4v|m3u8)(?:$|[?#])/i.test(videoUrl);
+  const hlsVideo=/\.m3u8(?:$|[?#])/i.test(videoUrl);
   const embedUrl=videoUrl&&!directVideo?getEmbedUrl(videoUrl):null;
   if(!videoUrl)return imageUrl?<div className="emh-product-media"><img src={imageUrl} alt={name} loading="lazy"/></div>:<div className="emh-product-media"><span className="emh-product-media__fallback">Aperçu indisponible</span></div>;
   if(playing){
