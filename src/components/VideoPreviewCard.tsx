@@ -11,7 +11,7 @@ function getVideoSource(url:string){
     const host=parsed.hostname.toLowerCase();
     const path=parsed.pathname.toLowerCase();
     const isHls=path.endsWith(".m3u8");
-    const isFile=/\\.(mp4|webm|ogg|mov)$/i.test(path);
+    const isFile=/\.(mp4|webm|ogg|mov)$/i.test(path);
     let src=url;
     let thumbnail="";
     if(host==="youtube.com"||host==="www.youtube.com"||host==="m.youtube.com"){
