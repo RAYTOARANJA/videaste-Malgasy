@@ -192,7 +192,7 @@ const cardStyles = String.raw`
  .pay-card__action{margin-top:8px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.pay-card,.pay-card__action span{transition:none!important}.pay-card:hover{transform:none}}
-\`;
+`;
 
 export default async function Pay({ params }: { params: Promise<{ produit: string }> }) {
   const { produit } = await params;
