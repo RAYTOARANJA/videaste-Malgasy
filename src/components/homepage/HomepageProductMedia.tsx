@@ -1,6 +1,6 @@
 "use client";
 
-import {useState} from "react";
+import {useState} from "react";\nimport HlsVideo from "./HlsVideo";
 
 type Props={name:string;imageUrl:string;videoUrl:string};
 
@@ -28,7 +28,7 @@ export default function HomepageProductMedia({name,imageUrl,videoUrl}:Props){
   if(!videoUrl)return imageUrl?<div className="emh-product-media"><img src={imageUrl} alt={name} loading="lazy"/></div>:<div className="emh-product-media"><span className="emh-product-media__fallback">Aperçu indisponible</span></div>;
   if(playing){
     return <div className="emh-product-media">
-      {directVideo?<video src={videoUrl} controls autoPlay playsInline preload="metadata" poster={imageUrl||undefined} aria-label={"Vidéo de présentation — "+name}/>:<iframe src={embedUrl||videoUrl} title={"Vidéo de présentation — "+name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>}
+      {directVideo?(hlsVideo?<HlsVideo src={videoUrl} controls autoPlay active muted={false} playsInline preload="metadata" poster={imageUrl||undefined} title={"Vidéo de présentation — "+name}/>:<video src={videoUrl} controls autoPlay playsInline preload="metadata" poster={imageUrl||undefined} aria-label={"Vidéo de présentation — "+name}/>):<iframe src={embedUrl||videoUrl} title={"Vidéo de présentation — "+name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>}
     </div>;
   }
   return <div className="emh-product-media">
