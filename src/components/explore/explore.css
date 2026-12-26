@@ -471,3 +471,15 @@
   .xp-root .xp-pill { max-width: 100%; font-size: 11px; padding-left: 14px; gap: 8px; }
   .xp-root .xp-pill__dot { width: 29px; height: 29px; flex: 0 0 29px; }
 }
+
+
+/* Apparition au défilement */
+.xp-root .xp-reveal {
+  opacity: 0;
+  translate: 0 56px;
+  transition: opacity .9s cubic-bezier(.22, 1, .36, 1), translate .9s cubic-bezier(.22, 1, .36, 1);
+}
+.xp-root .xp-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
