@@ -102,7 +102,7 @@ const VISA_LOGO="/payment-logos/visa.svg";
 const MASTERCARD_LOGO="/payment-logos/mastercard.svg";
 
 /* ---------- Styles de la page ---------- */
-const pageStyles=String.raw\`
+const pageStyles=String.raw`
 .emp-pay{padding-bottom:48px;color:#fff}
 .emp-product{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:24px 0;animation:emp-drop .7s ease both}
 .emp-product img{display:block;width:208px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.14)}
@@ -170,7 +170,7 @@ const pageStyles=String.raw\`
 @keyframes emp-toast{0%,12%{opacity:0;transform:translateY(12px)}22%,85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
 @media(max-width:760px){.emp-tiles,.pay-card-grid{grid-template-columns:minmax(0,1fr)}.emp-tile{padding:16px;gap:12px}.pay-card__body{padding:20px}}
 @media(prefers-reduced-motion:reduce){.emp-pay *,.emp-pay *::after{animation:none!important;transition:none!important}}
-\`;
+`;
 
 /* ---------- Un cadre de paiement (tout le cadre est cliquable) ---------- */
 function PaymentCard({method,href,setting,badge,title,subtitle,price,logos,steps,button,art}:{method:"stripe"|"papi";href:string;setting?:CardSetting;badge:string;title:string;subtitle:string;price:string;logos:{src:string;alt:string}[];steps:string[];button:string;art:React.ReactNode}){
