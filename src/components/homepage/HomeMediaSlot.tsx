@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { detectMediaKind } from "./homeTypes";
+import HlsVideo from "./HlsVideo";
 
 export type HomeMediaVariant = "background" | "card" | "logo";
 
@@ -37,6 +38,7 @@ function embedUrl(raw: string): string {
 export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, children }: HomeMediaSlotProps) {
   const kind = detectMediaKind(url);
   const cleanUrl = url ? url.trim() : "";
+  const isHls = /\\.m3u8(?:$|[?#])/i.test(cleanUrl);
   const mediaRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [near, setNear] = useState(variant !== "card");
@@ -69,7 +71,7 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
     } else {
       video.pause();
     }
-  }, [near, loaded]);
+  }, [near, loaded, isHls]);
 
   let content: ReactNode = null;
   let showFallback = false;
