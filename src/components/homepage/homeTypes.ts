@@ -186,7 +186,7 @@ export function detectMediaKind(url: string | null | undefined): HomeMediaKind {
   }
 
   const withoutQuery = lower.split("#")[0].split("?")[0];
-  if (/\.(mp4|webm|mov|m4v|ogv)$/.test(withoutQuery)) return "video";
+  if (/\.(mp4|webm|mov|m4v|ogv|m3u8)$/.test(withoutQuery)) return "video";
   return "image";
 }
 
