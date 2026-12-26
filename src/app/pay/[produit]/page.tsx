@@ -1,5 +1,6 @@
 import {notFound,redirect} from "next/navigation";
 import {db} from "@/lib/server";
+import HlsVideo from "@/components/HlsVideo";
 
 export const dynamic="force-dynamic";
 const SAFE_FONTS=["Inter","Poppins","Montserrat","Playfair Display","Roboto","Lora"] as const;
@@ -7,7 +8,7 @@ type CardSetting={videoUrl?:string;titleColor?:string;subtitleColor?:string;font
 type CardSettings={stripe?:CardSetting;papi?:CardSetting};
 function safeColor(value:unknown){return typeof value==="string"&&/^#(?:ffdb00|ffffff)$/i.test(value)?value:"#ffffff"}
 function safeFont(value:unknown){return typeof value==="string"&&(SAFE_FONTS as readonly string[]).includes(value)?value:"Inter"}
-function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|null{
+function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file"|"hls";src:string}|null{
  if(typeof value!=="string"||!value.trim())return null;
  try{
   const url=new URL(value.trim());if(url.protocol!=="https:"&&url.protocol!=="http:")return null;
@@ -25,6 +26,7 @@ function videoSource(value:unknown):{kind:"youtube"|"vimeo"|"file";src:string}|n
    for(const [k,v] of Object.entries({autoplay:"1",muted:"1",loop:"1",background:"1",title:"0",byline:"0",portrait:"0"}))embed.searchParams.set(k,v);
    return {kind:"vimeo",src:embed.toString()};
   }
+  if(/\.m3u8$/i.test(url.pathname))return {kind:"hls",src:url.toString()};
   if(/\.(mp4|webm|ogg|mov)$/i.test(url.pathname))return {kind:"file",src:url.toString()};
  }catch{return null}
  return null;
@@ -34,7 +36,7 @@ function PaymentCard({method,title,subtitle,href,setting}:{method:"stripe"|"papi
  const style={"--card-title-color":safeColor(setting?.titleColor),"--card-subtitle-color":safeColor(setting?.subtitleColor),"--card-font":'"'+font+'",system-ui,sans-serif'} as React.CSSProperties;
  return <a className="pay-card" data-method={method} href={href} style={style}>
   <link rel="stylesheet" href={"https://fonts.googleapis.com/css2?family="+encodeURIComponent(font).replace(/%20/g,"+")+":wght@400;500;600;700&display=swap"}/>
-  {video&&<div className="pay-card__media" aria-hidden="true">{video.kind==="file"?<video src={video.src} autoPlay muted loop playsInline preload="metadata"/>:<iframe src={video.src} title={"Vidéo décorative "+title} allow="autoplay; encrypted-media; picture-in-picture" tabIndex={-1}/>}</div>}
+  {video&&<div className="pay-card__media" aria-hidden="true">{video.kind==="file"||video.kind==="hls"?<HlsVideo src={video.src} title={"Vidéo décorative "+title}/>:<iframe src={video.src} title={"Vidéo décorative "+title} allow="autoplay; encrypted-media; picture-in-picture" tabIndex={-1}/>}</div>}
   <div className="pay-card__blur" aria-hidden="true"/><div className="pay-card__tint" aria-hidden="true"/>
   <div className="pay-card__text"><h3 className="pay-card__title">{title}</h3><p className="pay-card__subtitle">{subtitle}</p></div>
  </a>;
