@@ -16,7 +16,7 @@ type Props = {
   title?: string;
 };
 
-const isHlsSource = (src: string) => /\\.m3u8(?:$|[?#])/i.test(src);
+const isHlsSource = (src: string) => /\.m3u8(?:$|[?#])/i.test(src);
 
 export default function HlsVideo({
   src,
@@ -39,7 +39,7 @@ export default function HlsVideo({
     const video = videoRef.current;
     if (!video || !src) return;
     let disposed = false;
-    let hls: { destroy: () => void; startLoad: () => void; recoverMediaError: () => void; on: (event: string, callback: (_event: unknown, data: { fatal?: boolean; type?: string }) => void) => void } | null = null;
+    let hls: { destroy: () => void } | null = null;
     setReady(false);
 
     const start = async () => {
@@ -93,9 +93,9 @@ export default function HlsVideo({
     if (!video || !ready) return;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (active && (controls || autoPlay) && !saveData && (!reducedMotion || controls)) {
+    if (active && autoPlay && !saveData && (!reducedMotion || controls)) {
       void video.play().catch(() => undefined);
-    } else if (!active || (!controls && !autoPlay)) {
+    } else {
       video.pause();
     }
   }, [active, ready, controls, autoPlay]);
