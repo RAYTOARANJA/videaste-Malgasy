@@ -20,15 +20,15 @@ function embedUrl(raw: string): string {
     const host = url.hostname.replace(/^www\./, "").toLowerCase();
     if (host === "youtu.be") {
       const id = url.pathname.split("/").filter(Boolean)[0];
-      return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1` : "";
+      return id ? \`https://www.youtube-nocookie.com/embed/\${id}?autoplay=1&mute=1&loop=1&playlist=\${id}&controls=0&rel=0&playsinline=1\` : "";
     }
     if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
       const id = url.searchParams.get("v") || url.pathname.split("/").filter(Boolean).pop();
-      return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1` : "";
+      return id ? \`https://www.youtube-nocookie.com/embed/\${id}?autoplay=1&mute=1&loop=1&playlist=\${id}&controls=0&rel=0&playsinline=1\` : "";
     }
     if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).pop();
-      return id && /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0` : "";
+      return id && /^\d+$/.test(id) ? \`https://player.vimeo.com/video/\${id}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0\` : "";
     }
   } catch { return ""; }
   return "";
@@ -38,15 +38,15 @@ function embedUrl(raw: string): string {
 export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, children }: HomeMediaSlotProps) {
   const kind = detectMediaKind(url);
   const cleanUrl = url ? url.trim() : "";
-  const isHls = /\\.m3u8(?:$|[?#])/i.test(cleanUrl);
-  const mediaRef = useRef<HTMLElement | null>(null);
+  const isHls = /\.m3u8(?:$|[?#])/i.test(cleanUrl);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [near, setNear] = useState(variant !== "card");
   const [loaded, setLoaded] = useState(variant !== "card");
 
   useEffect(() => {
     if (variant !== "card" || (kind !== "video" && kind !== "embed")) return;
-    const node = mediaRef.current;
+    const node = containerRef.current;
     if (!node) return;
     if (!("IntersectionObserver" in window)) {
       setNear(true);
@@ -64,7 +64,7 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !loaded) return;
+    if (!video || !loaded || isHls) return;
     if (near && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
         !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
       void video.play().catch(() => undefined);
@@ -81,10 +81,12 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
       // eslint-disable-next-line @next/next/no-img-element
       <img className="emh-media__el" src={cleanUrl} alt={alt} decoding="async" loading={variant === "background" ? "eager" : "lazy"} fetchPriority={variant === "background" ? "high" : "auto"} />
     );
+  } else if (kind === "video" && isHls) {
+    content = <HlsVideo src={cleanUrl} className="emh-media__el" active={near && loaded} autoPlay muted loop playsInline preload={loaded ? "metadata" : "none"} />;
   } else if (kind === "video") {
     content = (
       <video
-        ref={(node) => { mediaRef.current = node; videoRef.current = node; }}
+        ref={videoRef}
         className="emh-media__el"
         src={loaded ? cleanUrl : undefined}
         muted
@@ -99,7 +101,7 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
   } else if (kind === "embed") {
     const src = embedUrl(cleanUrl);
     if (src) {
-      content = <iframe ref={(node) => { mediaRef.current = node; }} src={near ? src : "about:blank"} title={`Média ${slotId}`} allow="autoplay; fullscreen; picture-in-picture" loading="lazy" />;
+      content = <iframe src={near ? src : "about:blank"} title={\`Média \${slotId}\`} allow="autoplay; fullscreen; picture-in-picture" loading="lazy" />;
     } else if (renderEmbed && near) {
       content = renderEmbed(cleanUrl, slotId);
     } else if (renderEmbed) {
@@ -113,7 +115,8 @@ export function HomeMediaSlot({ slotId, variant, url, alt = "", renderEmbed, chi
 
   return (
     <div
-      className={`emh-media emh-media--${variant}`}
+      ref={containerRef}
+      className={\`emh-media emh-media--\${variant}\`}
       data-home-media={slotId}
       data-media-kind={kind}
       data-media-url={cleanUrl || undefined}
