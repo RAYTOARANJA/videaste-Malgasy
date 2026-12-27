@@ -260,3 +260,44 @@ html body:has(#emc) { background: #0d0d0d !important; }
 @media (max-width: 640px) {
   #emc .emc-sub { width: 230px; height: 170px; }
 }
+
+/* Mobile : deux cartes produits par ligne pour conserver des vignettes lisibles. */
+@media (max-width: 699px) {
+  #emc .emc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 16px;
+    align-items: start;
+  }
+  #emc .emc-card {
+    min-width: 0;
+    border-radius: 14px;
+  }
+  #emc .emc-thumb {
+    aspect-ratio: 4 / 5;
+  }
+  #emc .emc-card-body {
+    padding: 9px 10px 11px;
+  }
+  #emc .emc-card-body > b {
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 32px;
+  }
+  #emc .emc-price {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #emc .emc-grid {
+    column-gap: 9px;
+    row-gap: 13px;
+  }
+  #emc .emc-card-body { padding: 8px; }
+}
