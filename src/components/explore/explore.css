@@ -485,14 +485,6 @@
 }
 
 
-/* Lien discret de retour à l'accueil, en haut à droite d'Explorer. */
-.xp-home-return{display:flex;justify-content:flex-end;align-items:center;padding:10px 0 14px}
-.xp-home-return a{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid #ffdf00;border-radius:999px;background:linear-gradient(135deg,#ffe600 0%,#ffc800 100%);color:#080808;text-decoration:none;font-size:13px;font-weight:750;box-shadow:0 5px 18px rgba(255,210,0,.22),inset 0 1px 0 rgba(255,255,255,.38);transition:filter .2s ease,box-shadow .2s ease,transform .2s ease}
-.xp-home-return a span{font-size:17px;line-height:1}
-.xp-home-return a:hover{filter:brightness(1.06);border-color:#fff0a6;box-shadow:0 7px 22px rgba(255,210,0,.32),inset 0 1px 0 rgba(255,255,255,.45);transform:translateY(-1px)}
-@media(max-width:640px){.xp-home-return{padding:8px 0 12px}.xp-home-return a{padding:9px 13px;font-size:12px}}
-
-
 /* Produit premium : couronne seule, placée à côté du prix. */
 .xp-root .xp-featured__price-row{display:flex;align-items:center;gap:8px}
 .xp-root .xp-featured__price-row .xp-featured__crown{display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
