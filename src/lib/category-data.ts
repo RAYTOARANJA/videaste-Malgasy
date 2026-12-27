@@ -23,7 +23,7 @@ export type CategoryProduct = {
 export type CategoryData = {
   slug: string;
   brandName: string;
-  name:
+  name: string;
   description: string;
   heroUrl: string | null;
   subs: CategorySubcategory[];
