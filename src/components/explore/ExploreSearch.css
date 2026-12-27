@@ -21,17 +21,17 @@
 .emp-loupe.is-open { width: min(260px, calc(100% - 28px)); border-color: rgba(255, 255, 255, 0.4); }
 .emp-loupe:focus-within { border-color: rgba(255, 255, 255, 0.6); }
 
-html body .emp-loupe input,
-html body .emp-loupe input:focus,
-html body .emp-loupe input:focus-visible {
-  -webkit-appearance: none;
-  appearance: none;
-  flex: 1;
-  width: 0;
-  min-width: 0;
-  min-height: 0;
-  height: 34px;
-  margin: 0;
+html body:not(#_):not(#__) .emp-loupe input,
+html body:not(#_):not(#__) .emp-loupe input:focus,
+html body:not(#_):not(#__) .emp-loupe input:focus-visible {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  flex: 1 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 34px !important;
+  margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 999px !important;
@@ -39,38 +39,47 @@ html body .emp-loupe input:focus-visible {
   background: transparent !important;
   box-shadow: none !important;
   color: #fff !important;
-  font-size: 13px;
+  font-size: 13px !important;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s;
+  transition: opacity 0.3s !important;
 }
-html body .emp-loupe.is-open input { opacity: 1; padding: 0 13px !important; pointer-events: auto; }
-.emp-loupe input::placeholder { color: #8e8e93; }
-.emp-loupe input::-webkit-search-cancel-button { display: none; }
+html body:not(#_):not(#__) .emp-loupe.is-open input { opacity: 1; padding: 0 13px !important; pointer-events: auto; }
+html body:not(#_):not(#__) .emp-loupe input::placeholder { color: #8e8e93 !important; }
+html body:not(#_):not(#__) .emp-loupe input::-webkit-search-cancel-button { display: none !important; }
 
-html body .emp-loupe button {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  min-height: 34px;
-  margin: 0;
+html body:not(#_):not(#__) .emp-loupe button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  flex: 0 0 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 50% !important;
   background: transparent !important;
   box-shadow: none !important;
   color: #fff !important;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.3s, color 0.3s;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
+  transition: background 0.3s, color 0.3s !important;
 }
-html body .emp-loupe.is-open button { background: #f5f5f7 !important; color: #0a0a0b !important; }
-html body .emp-loupe:not(.is-open) button:focus-visible { outline: none; }
+html body:not(#_):not(#__) .emp-loupe.is-open button { background: #f5f5f7 !important; color: #0a0a0b !important; }
+html body:not(#_):not(#__) .emp-loupe:not(.is-open) button:focus-visible { outline: none !important; }
 
 /* Sur téléphone : 16px évite que l'écran zoome tout seul quand on écrit. */
-@media (hover: none) { html body .emp-loupe input { font-size: 16px; } }
-@media (prefers-reduced-motion: reduce) { .emp-loupe, html body .emp-loupe input { transition: none; } }
+@media (hover: none) { html body:not(#_):not(#__) .emp-loupe input { font-size: 16px !important; } }
+@media (prefers-reduced-motion: reduce) { .emp-loupe, html body:not(#_):not(#__) .emp-loupe input { transition: none !important; } }
+
+/* Bloque les effets de survol et de clic ajoutés par le thème du site. */
+html body:not(#_):not(#__) .emp-loupe button:hover,
+html body:not(#_):not(#__) .emp-loupe button:active { transform: none !important; filter: none !important; box-shadow: none !important; }
+html body:not(#_):not(#__) .emp-loupe button::before,
+html body:not(#_):not(#__) .emp-loupe button::after { content: none !important; }
+html body:not(#_):not(#__) .emp-loupe input { text-overflow: ellipsis !important; }
