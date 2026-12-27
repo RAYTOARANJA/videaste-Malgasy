@@ -22,7 +22,8 @@ export type CategoryProduct = {
 };
 export type CategoryData = {
   slug: string;
-  name: string;
+  brandName: string;
+  name:
   description: string;
   heroUrl: string | null;
   subs: CategorySubcategory[];
@@ -122,6 +123,7 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
   const heroUrl = category.background_video_url || category.hero_image_url || category.background_image_url || category.image_url || null;
   return {
     slug,
+    brandName: isMadagascar ? "Vidéaste Malgache" : "Edit Market Pro",
     name: plain(category.title) || slug,
     description: plain(category.description || ""),
     heroUrl,
