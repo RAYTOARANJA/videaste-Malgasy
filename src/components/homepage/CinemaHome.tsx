@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import "./CinemaHome.css";
 import { HomeMediaSlot } from "./HomeMediaSlot";
 import {
@@ -93,21 +93,9 @@ export default function CinemaHome({
   settings,
   brandName,
   renderEmbed,
-  onLanguageClick,
   onWatchClick,
 }: CinemaHomeProps) {
   const content = resolveHomeContent(settings, brandName);
-  const [selectedLocale, setSelectedLocale] = useState(String(settings?.home_locale || "fr") === "mg" ? "fr" : String(settings?.home_locale || "fr"));
-  const supportedLocales = ["fr","en","es","de","pt"];
-  useEffect(() => {
-    const saved = document.cookie.split("; ").find((item) => item.startsWith("emp_locale="))?.split("=")[1];
-    if (saved && supportedLocales.includes(saved)) setSelectedLocale(saved);
-  }, []);
-  useEffect(() => {
-    const handleLanguageOpen = () => onLanguageClick?.();
-    window.addEventListener("emp:language-open", handleLanguageOpen);
-    return () => window.removeEventListener("emp:language-open", handleLanguageOpen);
-  }, [onLanguageClick]);
   const titleLines = content.title.split(/\r?\n/).filter((line) => line.trim().length > 0);
 
 
