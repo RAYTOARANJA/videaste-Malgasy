@@ -3,6 +3,8 @@ import { headers } from "next/headers";
 import CinemaHome from "@/components/homepage/CinemaHome";
 import LegalLinks from "@/components/LegalLinks";
 import HomepageProductMedia from "@/components/homepage/HomepageProductMedia";
+import GlassFeatureCard from "@/components/GlassFeatureCard";
+import { DEFAULT_CATEGORIES } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
 
@@ -15,12 +17,15 @@ export default async function Home() {
   const initialLocale = countryLocales[country] || "en";
   const defaultBrand = country === "MG" ? "Vidéaste Malgache" : "Edit Market Pro";
   const client = db();
-  const [{ data: row }, { data: products }] = await Promise.all([
+  const [{ data: row }, { data: products }, { data: explorerRow }] = await Promise.all([
     client.from("emp_homepage_settings").select("settings").eq("id", 1).maybeSingle(),
     client.from("emp_products").select("id,name,image_url,preview_image_url,preview_url,description,category_slug").eq("published", true).order("created_at", { ascending: false }).limit(24),
+    client.from("emp_explorer_settings").select("settings").eq("id", 1).maybeSingle(),
   ]);
 
   const root: Obj = row?.settings || {};
+  const categorySource:Obj[] = Array.isArray(explorerRow?.settings?.categories)&&explorerRow.settings.categories.length ? explorerRow.settings.categories : DEFAULT_CATEGORIES;
+  const visibleCategories=categorySource.filter((c:any)=>c&&c.visible!==false&&c.slug).slice(0,3);
   const legacy: Obj = root.cinema_home || {};
   const cards: Obj[] = Array.isArray(legacy.cards) ? legacy.cards : [];
   const nav: Obj[] = Array.isArray(legacy.nav_items) ? legacy.nav_items : [];
@@ -106,6 +111,7 @@ export default async function Home() {
           </div>
         </section>
       )}
+      {visibleCategories.length>0&&<section className="emp-feature-strip" aria-label="Catégories à découvrir">{visibleCategories.map((c:any)=>{const words=String(c.title||c.name||c.slug).split(/\s+/);const icons=[String(words[0]||"CR").slice(0,2).toUpperCase(),String(words[1]||"FX").slice(0,2).toUpperCase()];return <GlassFeatureCard key={c.slug} href={`/category/${c.slug}`} icons={icons}>{String(c.title||c.name||c.slug)}</GlassFeatureCard>})}</section>}
       <LegalLinks />
     </>
   );

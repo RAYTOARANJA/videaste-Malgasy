@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function GlassFeatureCard({href,icons,children}:{href:string;icons:string[];children:React.ReactNode}){return <Link href={href} className="emp-glass emp-feature"><span className="emp-feature__icons" aria-hidden="true">{icons.map((i,index)=><span key={`${i}-${index}`}>{i}</span>)}</span><span className="emp-feature__text">{children}</span><span className="emp-feature__arrow" aria-hidden="true">›</span></Link>}

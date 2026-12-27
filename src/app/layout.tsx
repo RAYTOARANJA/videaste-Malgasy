@@ -5,6 +5,7 @@ import {db} from "@/lib/server";
 import {headers} from "next/headers";
 import LocaleTools from "@/components/LocaleTools";
 import PublicTheme from "@/components/PublicTheme";
+import {DEFAULT_CATEGORIES} from "@/lib/categories";
 export const dynamic="force-dynamic";
 const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||"https://editmarketpro.com").replace(/\/$/,"");
 export const metadata:Metadata={
@@ -17,4 +18,27 @@ export const metadata:Metadata={
  twitter:{card:"summary_large_image",title:"Edit Market Pro | Ressources créatives premium",description:"LUTs, presets, templates vidéo et ressources créatives premium.",images:["/opengraph-image"]},
  robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}}
 };
-export default async function RootLayout({children}:{children:React.ReactNode}){const requestHeaders=await headers();const country=(requestHeaders.get("x-vercel-ip-country")||requestHeaders.get("cf-ipcountry")||"").toUpperCase();const countryLocales:Record<string,string>={MG:"fr",FR:"fr",BE:"fr",CH:"fr",CA:"fr",ES:"es",MX:"es",AR:"es",DE:"de",AT:"de",PT:"pt",BR:"pt",AO:"pt",MZ:"pt",GB:"en",US:"en",AU:"en",NZ:"en",PH:"en",IN:"en",SG:"en",ZA:"en"};const initialLocale=countryLocales[country]||"en";let fonts:any[]=[];try{const {data}=await db().from("emp_design_assets").select("fonts").eq("id",1).maybeSingle();fonts=Array.isArray(data?.fonts)?data.fonts:[]}catch{}const analyticsDomain=process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;return <html lang={initialLocale}><body><LocaleTools initialLocale={initialLocale}/>{fonts.length>0&&<style>{fonts.map(font=>{const family=String(font.family||font.name||"").replace(/["\\\\]/g,"");const format=font.format==="woff2"?"woff2":font.format==="woff"?"woff":font.format==="otf"?"opentype":"truetype";return '@font-face{font-family:"'+family+'";src:url("'+String(font.url)+'") format("'+format+'");font-display:swap}'}).join(" ")}</style>}<PublicTheme>{children}</PublicTheme>{analyticsDomain&&<Script defer data-domain={analyticsDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive"/>}</body></html>}
+export default async function RootLayout({children}:{children:React.ReactNode}){
+ const requestHeaders=await headers();
+ const country=(requestHeaders.get("x-vercel-ip-country")||requestHeaders.get("cf-ipcountry")||"").toUpperCase();
+ const countryLocales:Record<string,string>={MG:"fr",FR:"fr",BE:"fr",CH:"fr",CA:"fr",ES:"es",MX:"es",AR:"es",DE:"de",AT:"de",PT:"pt",BR:"pt",AO:"pt",MZ:"pt",GB:"en",US:"en",AU:"en",NZ:"en",PH:"en",IN:"en",SG:"en",ZA:"en"};
+ const initialLocale=countryLocales[country]||"en";
+ let fonts:any[]=[];let menuCategories:{title:string;slug:string}[]=[];
+ try{
+  const client=db();
+  const [{data:assets},{data:explorer}]=await Promise.all([
+   client.from("emp_design_assets").select("fonts").eq("id",1).maybeSingle(),
+   client.from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle()
+  ]);
+  fonts=Array.isArray(assets?.fonts)?assets.fonts:[];
+  const saved=Array.isArray(explorer?.settings?.categories)&&explorer.settings.categories.length?explorer.settings.categories:DEFAULT_CATEGORIES;
+  menuCategories=saved.filter((c:any)=>c&&c.visible!==false&&c.slug).map((c:any)=>({title:String(c.title||c.name||c.slug),slug:String(c.slug)}));
+ }catch{}
+ const brand=country==="MG"?"Vidéaste Malgache":"Edit Market Pro";
+ const analyticsDomain=process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+ return <html lang={initialLocale}><body><LocaleTools initialLocale={initialLocale}/>
+  {fonts.length>0&&<style>{fonts.map(font=>{const family=String(font.family||font.name||"").replace(/["\\]/g,"");const format=font.format==="woff2"?"woff2":font.format==="woff"?"woff":font.format==="otf"?"opentype":"truetype";return '@font-face{font-family:"'+family+'";src:url("'+String(font.url)+'") format("'+format+'");font-display:swap}'}).join(" ")}</style>}
+  <PublicTheme brand={brand} categories={menuCategories}>{children}</PublicTheme>
+  {analyticsDomain&&<Script defer data-domain={analyticsDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive"/>}
+ </body></html>;
+}
