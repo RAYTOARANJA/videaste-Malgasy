@@ -4,7 +4,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Media from "./Media";
-import { SearchIcon } from "./Icons";
+import ExploreSearch from "./ExploreSearch";
 import type { ExploreContent } from "./types";
 
 type Props = Pick<ExploreContent, "brand" | "hero">;
@@ -210,15 +210,12 @@ export default function HeroCarousel({ brand, hero }: Props) {
         <span className="xp-hero__since">{hero.since}</span>
       </div>
 
-      {/* Nouvelle barre de recherche Explorer — verre sombre */}
-      <form className="xp-searchbar" action={hero.search.action} method="get" role="search">
-        <span className="xp-searchbar__icon" aria-hidden="true"><SearchIcon /></span>
-        <input type="search" name={hero.search.param} placeholder={hero.search.placeholder} aria-label={hero.search.placeholder} autoComplete="off" />
-        <button type="submit" aria-label={hero.search.buttonLabel || "Rechercher"}>
-          <span>Rechercher</span>
-          <SearchIcon />
-        </button>
-      </form>
+      <ExploreSearch
+        action={hero.search.action}
+        name={hero.search.param}
+        placeholder={hero.search.placeholder}
+        buttonLabel={hero.search.buttonLabel}
+      />
 
       {/* CADRES EN VERRE */}
       <aside className="xp-stats">
