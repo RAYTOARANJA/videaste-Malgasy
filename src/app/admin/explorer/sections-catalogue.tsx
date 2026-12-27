@@ -156,7 +156,7 @@ export function PiedDePage({ctx}:{ctx:Ctx}){
  const {settings,ST}=ctx;
  const pd=settings.page_design||{};
  const set=(patch:Record<string,unknown>)=>ST((s:any)=>({...s,page_design:{...(s.page_design||{}),...patch}}));
- const links:{label:string;href:string}[]=pd.footerLinks||[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}];
+ const links:{label:string;href:string}[]=Array.isArray(pd.footerLinks)?pd.footerLinks:[{label:"Confidentialité",href:"/privacy"},{label:"Conditions générales",href:"/terms"}];
  const name=pd.footerSiteName??"Edit Market Pro";
  const copyright=pd.footerCopyright??"© Edit Market Pro. Tous droits réservés.";
  const change=(i:number,patch:Record<string,string>)=>set({footerLinks:links.map((l,j)=>j===i?{...l,...patch}:l)});
