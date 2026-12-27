@@ -1,7 +1,7 @@
 import { db } from "@/lib/server";
 import { DEFAULT_CATEGORIES, type Category } from "@/lib/categories";
 
-export type CategorySubcategory = { id: string; name: string; thumbUrl: string | null };
+export type CategorySubcategory = { id: string; name: string; thumbUrl: string | null; mediaUrl: string | null };
 export type CategoryProduct = {
   id: string;
   name: string;
@@ -16,6 +16,8 @@ export type CategoryProduct = {
   freeSize: number;
   duration: string;
   thumbUrl: string | null;
+  videoUrl: string | null;
+  description: string;
   href: string;
 };
 export type CategoryData = {
@@ -28,6 +30,7 @@ export type CategoryData = {
   types: string[];
   texts: Record<string, string>;
   logoUrl: string | null;
+  categoryLogoUrl: string | null;
 };
 
 function plain(value: unknown): string {
@@ -81,9 +84,10 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
 
   const subcategories = Array.isArray(category.subcategories) ? category.subcategories : [];
   const subImages = Array.isArray(category.subcategory_image_urls) ? category.subcategory_image_urls : [];
+  const subMedia: string[] = Array.isArray(category.subcategory_media_urls) ? category.subcategory_media_urls : [];
   const subs = subcategories.map((value: any, index) => {
     const name = plain(typeof value === "string" ? value : (value?.name || value?.title || ""));
-    return { id: name, name, thumbUrl: subImages[index] || null };
+    return { id: name, name, thumbUrl: subImages[index] || null, mediaUrl: subMedia[index] || null };
   }).filter((item) => Boolean(item.name));
 
   const products = (rows || [])
@@ -108,6 +112,8 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
         freeSize:Number(p.free_label_font_size)||13,
         duration: formatDuration(p.duration_seconds ?? p.duration),
         thumbUrl: p.preview_image_url || p.image_url || null,
+        videoUrl: p.preview_url || null,
+        description: plain(p.description).slice(0, 220),
         href: "/product/" + encodeURIComponent(String(p.id)),
       };
     });
@@ -123,6 +129,7 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
     products,
     types,
     texts: category.page_texts && typeof category.page_texts === "object" ? category.page_texts : {},
+    categoryLogoUrl: category.page_texts?.ref_category_logo || category.image_url || null,
     logoUrl: typeof designAssets?.logo_url === "string" && designAssets.logo_url.trim() ? designAssets.logo_url : null,
   };
 }
