@@ -93,7 +93,7 @@ export function ProduitUne({ctx}:{ctx:Ctx}){
   </Card>
   <Card title="2. Textes">
    <div className="grid"><label className="field">Texte supérieur<input value={pd.featuredEyebrow??"PRODUIT À LA UNE"} onChange={e=>set({featuredEyebrow:e.target.value})}/></label><label className="field">Titre personnalisé<input value={pd.featuredTitle||""} onChange={e=>set({featuredTitle:e.target.value})}/></label></div>
-   <label className="field">Description personnalisée<textarea value={pd.featuredDescription||""} onChange={e=>set({featuredDescription:e.target.value})}/></label>
+   <label className="field">Résumé court du produit (220 caractères maximum)<textarea maxLength={220} rows={3} placeholder="Écris une description courte et claire du produit…" value={pd.featuredDescription||""} onChange={e=>set({featuredDescription:e.target.value})}/><small className="muted">Ce résumé remplace la longue description du catalogue dans le bloc Produit à la une. Laisse vide pour utiliser un extrait automatique.</small></label>
   </Card>
   <Card title="3. Bouton">
    <div className="grid"><label className="field">Texte du bouton<input value={pd.featuredButtonLabel??"Voir le produit"} onChange={e=>set({featuredButtonLabel:e.target.value})}/></label><label className="field">Lien du bouton (vide = fiche produit)<input value={pd.featuredButtonLink||""} onChange={e=>set({featuredButtonLink:e.target.value})}/></label></div>
