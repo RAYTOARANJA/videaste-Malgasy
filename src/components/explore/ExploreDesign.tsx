@@ -141,8 +141,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
           <Media url={c.featured.mediaUrl} alt={c.featured.title} className="xp-featured__asset" />
           {c.featured.price ? (
             <div className="xp-glass xp-featured__price" aria-label={c.featured.isFree ? `Accès gratuit : ${c.featured.price}` : `Prix du produit : ${c.featured.price}`}>
-              <small>{c.featured.isFree ? "ACCÈS GRATUIT" : "👑 PRODUIT PREMIUM"}</small>
-              <b style={c.featured.isFree?{color:c.featured.freeColor||"#ffdb00",fontFamily:c.featured.freeFont||"Arial, sans-serif",fontSize:c.featured.freeSize||13,textTransform:"uppercase"}:undefined}>{c.featured.price}</b>
+              {c.featured.isFree ? <><small>ACCÈS GRATUIT</small><b style={{color:c.featured.freeColor||"#ffdb00",fontFamily:c.featured.freeFont||"Arial, sans-serif",fontSize:c.featured.freeSize||13,textTransform:"uppercase"}}>{c.featured.price}</b></> : <div className="xp-featured__price-row"><span className="xp-featured__crown" role="img" aria-label="Produit premium">👑</span><b>{c.featured.price}</b></div>}
             </div>
           ) : null}
         </div>
