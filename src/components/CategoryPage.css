@@ -75,11 +75,11 @@ html body:has(#emc) { background: #0d0d0d !important; }
 /* Grand cadre : vidéo ou image, titre, logo et nom */
 #emc .emc-hero {
   position: relative;
-  width: 100%;
+  width: min(76%, 900px);
   margin: 0 auto;
-  aspect-ratio: 4 / 4.1;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: 24px;
   background: #171717;
   animation: emc-up .7s ease both;
 }
@@ -210,7 +210,6 @@ html body:has(#emc) { background: #0d0d0d !important; }
 /* Tablette et ordinateur */
 @media (min-width: 700px) {
   #emc { padding: 28px; gap: 26px; }
-  #emc .emc-hero { aspect-ratio: 16 / 8; }
   #emc .emc-identity { left: 30px; bottom: 28px; }
   #emc .emc-logo { width: 68px; height: 68px; }
   #emc h1 { font-size: 26px; }
@@ -279,6 +278,7 @@ html body:has(#emc) { background: #0d0d0d !important; }
 
 /* Mobile : deux cartes produits par ligne pour conserver des vignettes lisibles. */
 @media (max-width: 699px) {
+  #emc .emc-hero { width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; }
   #emc .emc-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 14px;
