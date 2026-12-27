@@ -243,3 +243,39 @@ html body .site-theme #emc#emc button:focus-visible { outline: 2px solid #fff !i
 @media (prefers-reduced-motion: reduce) {
   #emc *, #emc *::after { animation: none !important; transition: none !important; }
 }
+
+/* Sous-catégories — cadres plus larges et médias affichés sans recadrage.
+   Le contour arrondi et le style actuel des cartes sont conservés. */
+#emc .emc-sub {
+  width: 300px;
+  height: 190px;
+  padding: 12px;
+  background: #101012 !important;
+}
+#emc .emc-sub .emc-media {
+  inset: 0;
+  background: #101012;
+  transform: none;
+}
+#emc .emc-sub .emc-media img,
+#emc .emc-sub .emc-media video {
+  object-fit: contain;
+  object-position: center;
+}
+#emc .emc-sub:hover .emc-media {
+  transform: none;
+}
+#emc .emc-sub .emc-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, .02) 35%,
+    rgba(0, 0, 0, .28) 68%,
+    rgba(0, 0, 0, .82) 100%
+  );
+}
+@media (max-width: 1100px) {
+  #emc .emc-sub { width: 280px; height: 185px; }
+}
+@media (max-width: 640px) {
+  #emc .emc-sub { width: 230px; height: 170px; }
+}
