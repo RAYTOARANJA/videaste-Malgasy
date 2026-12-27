@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useState} from "react";
 import {usePathname} from "next/navigation";
 import "./locale-tools.css";
 type Locale="fr"|"en"|"mg"|"es"|"de"|"pt";
@@ -482,36 +482,14 @@ function LanguageFlag({code}:{code:Exclude<Locale,"mg">}){
 }
 export default function LocaleTools({initialLocale="en"}:{initialLocale?:string}){
  const pathname=usePathname();
- const [locale,setLocale]=useState<Locale>((LANGUAGE_OPTIONS.some(x=>x.code===initialLocale)?initialLocale:"en") as Locale);
- const [menuOpen,setMenuOpen]=useState(false);
- const menuRef=useRef<HTMLDivElement>(null);
- useEffect(()=>{const saved=document.cookie.split("; ").find(x=>x.startsWith("emp_locale="))?.split("=")[1];if(saved&&LANGUAGE_OPTIONS.some(x=>x.code===saved))setLocale(saved as Locale);else document.cookie="emp_locale="+locale+"; Path=/; Max-Age=31536000; SameSite=Lax";},[]);
- useEffect(()=>{if(pathname.startsWith("/admin"))return;translate(locale);const observer=new MutationObserver(()=>translate(locale));observer.observe(document.body,{childList:true,subtree:true,characterData:true});return()=>observer.disconnect();},[locale,pathname]);
+ const [locale,setLocale]=useState<Locale>((["fr","en","mg","es","de","pt"].includes(initialLocale)?initialLocale:"en") as Locale);
  useEffect(()=>{
-  if(!menuOpen)return;
-  const onPointerDown=(event:PointerEvent)=>{if(!menuRef.current?.contains(event.target as Node))setMenuOpen(false);};
-  const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape")setMenuOpen(false);};
-  document.addEventListener("pointerdown",onPointerDown);
-  document.addEventListener("keydown",onKeyDown);
-  return()=>{document.removeEventListener("pointerdown",onPointerDown);document.removeEventListener("keydown",onKeyDown);};
- },[menuOpen]);
- if(pathname.startsWith("/admin"))return null;
- const current=LANGUAGE_OPTIONS.find(item=>item.code===locale)||LANGUAGE_OPTIONS[0];
- function selectLanguage(code:Exclude<Locale,"mg">){
-  setLocale(code);
-  document.cookie="emp_locale="+code+"; Path=/; Max-Age=31536000; SameSite=Lax";
-  setMenuOpen(false);
-  window.location.reload();
- }
- return <div className="emp-locale-tools" data-no-translate ref={menuRef}>
-  <button type="button" className="emp-locale-current emp-locale-glass" aria-expanded={menuOpen} aria-controls="emp-locale-menu" aria-label="Choisir une langue" onClick={()=>{const next=!menuOpen;setMenuOpen(next);if(next)window.dispatchEvent(new CustomEvent("emp:language-open"));}}>
-   <span className="emp-locale-flag"><LanguageFlag code={current.code}/></span>
-   <span className="emp-locale-label">{current.label}</span><span aria-hidden="true">▾</span>
-  </button>
-  <div id="emp-locale-menu" className={"emp-locale-menu emp-locale-glass"+(menuOpen?" open":"")} aria-hidden={!menuOpen}>
-   {LANGUAGE_OPTIONS.map(item=><button type="button" key={item.code} data-code={item.code} aria-pressed={locale===item.code} tabIndex={menuOpen?0:-1} onClick={()=>selectLanguage(item.code)}>
-    <span className="emp-locale-flag"><LanguageFlag code={item.code}/></span><span>{item.label}</span>
-   </button>)}
-  </div>
- </div>;
+  document.cookie="emp_locale="+locale+"; Path=/; Max-Age=31536000; SameSite=Lax";
+  if(pathname.startsWith("/admin"))return;
+  translate(locale);
+  const observer=new MutationObserver(()=>translate(locale));
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  return()=>observer.disconnect();
+ },[locale,pathname]);
+ return null;
 }
