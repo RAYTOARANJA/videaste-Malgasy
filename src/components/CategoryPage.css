@@ -4,7 +4,7 @@
 html body:has(#emc) { background: #0d0d0d !important; }
 
 #emc {
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 14px;
   display: flex;
@@ -167,7 +167,7 @@ html body:has(#emc) { background: #0d0d0d !important; }
 #emc .emc-chips { display: flex; gap: 8px; max-width: 100%; overflow-x: auto; padding: 2px; scrollbar-width: none; }
 
 /* Produits : 3 par ligne, partout */
-#emc .emc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#emc .emc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 24px; }
 #emc .emc-card {
   position: relative;
   display: block;
@@ -181,7 +181,7 @@ html body:has(#emc) { background: #0d0d0d !important; }
   transition: transform .25s, border-color .25s;
 }
 #emc .emc-card:hover { transform: translateY(-4px); border-color: #888; }
-#emc .emc-thumb { position: relative; display: block; aspect-ratio: 4 / 5; background: #171717; }
+#emc .emc-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #171717; }
 #emc .emc-badge {
   position: absolute;
   top: 6px; right: 6px;
@@ -215,8 +215,8 @@ html body:has(#emc) { background: #0d0d0d !important; }
   #emc .emc-logo { width: 68px; height: 68px; }
   #emc h1 { font-size: 26px; }
   #emc#emc .emc-sub { width: 240px !important; min-width: 240px !important; }
-  #emc .emc-grid { gap: 18px; }
-  #emc .emc-thumb { aspect-ratio: 16 / 10; }
+  #emc .emc-grid { column-gap: 22px; row-gap: 26px; }
+  #emc .emc-thumb { aspect-ratio: 16 / 9; }
   #emc .emc-badge { top: 12px; right: 12px; font-size: var(--free-size, 11px); }
   #emc .emc-card-body { padding: 12px 14px 14px; }
   #emc .emc-card-body > b { font-size: 17px; }
@@ -281,8 +281,8 @@ html body:has(#emc) { background: #0d0d0d !important; }
 @media (max-width: 699px) {
   #emc .emc-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-    row-gap: 16px;
+    column-gap: 14px;
+    row-gap: 20px;
     align-items: start;
   }
   #emc .emc-card {
@@ -290,7 +290,7 @@ html body:has(#emc) { background: #0d0d0d !important; }
     border-radius: 14px;
   }
   #emc .emc-thumb {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 9;
   }
   #emc .emc-card-body {
     padding: 9px 10px 11px;
@@ -310,10 +310,13 @@ html body:has(#emc) { background: #0d0d0d !important; }
     font-size: 12px;
   }
 }
+@media (min-width: 700px) and (max-width: 999px) {
+  #emc .emc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 24px; }
+}
 @media (max-width: 360px) {
   #emc .emc-grid {
-    column-gap: 9px;
-    row-gap: 13px;
+    column-gap: 10px;
+    row-gap: 16px;
   }
   #emc .emc-card-body { padding: 8px; }
 }
