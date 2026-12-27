@@ -210,11 +210,14 @@ export default function HeroCarousel({ brand, hero }: Props) {
         <span className="xp-hero__since">{hero.since}</span>
       </div>
 
-      {/* Barre de recherche Explorer — restauration du design d'origine */}
-      <form className="xp-search" action={hero.search.action} method="get" role="search">
-        <SearchIcon />
+      {/* Nouvelle barre de recherche Explorer — verre sombre */}
+      <form className="xp-searchbar" action={hero.search.action} method="get" role="search">
+        <span className="xp-searchbar__icon" aria-hidden="true"><SearchIcon /></span>
         <input type="search" name={hero.search.param} placeholder={hero.search.placeholder} aria-label={hero.search.placeholder} autoComplete="off" />
-        <button type="submit" aria-label={hero.search.buttonLabel}><SearchIcon /></button>
+        <button type="submit" aria-label={hero.search.buttonLabel || "Rechercher"}>
+          <span>Rechercher</span>
+          <SearchIcon />
+        </button>
       </form>
 
       {/* CADRES EN VERRE */}
