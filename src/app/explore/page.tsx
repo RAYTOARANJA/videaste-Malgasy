@@ -86,7 +86,12 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   const category=categories.find((c:any)=>c.slug===slide.category_slug);
   return {id:String(slide.id||slide.category_slug),title:slide.title||category?.title||category?.name||"Catégorie",subtitle:slide.subtitle||category?.description||"Ressources créatives",cardMediaUrl:slide.card_image_url||"",backgroundMediaUrl:slide.background_image_url||"",href:category?"/category/"+category.slug:"/explore"};
  }).filter((item:any)=>!selectedCategory||item.href==="/category/"+selectedCategory.slug);
- const selected=allProducts.find((p:any)=>p.id===(design.featuredProductId||saved.hero_product_id||saved.bottom_product_id))||allProducts[0];
+ const featuredProductId=design.featuredProductId||saved.hero_product_id||saved.bottom_product_id;
+ const selectedFromRows=(rows||[]).find((p:any)=>p.id===featuredProductId);
+ const {data:configuredFeatured}=featuredProductId&&!selectedFromRows
+  ?await client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,is_free,free_label,free_label_color,free_label_font_family,free_label_font_size,category_slug,subcategory,created_at").eq("id",featuredProductId).maybeSingle()
+  :{data:null};
+ const selected=configuredFeatured||selectedFromRows||allProducts[0];
  const media=(p:any)=>p?.preview_url||p?.preview_image_url||p?.image_url||"";
  const gallerySource=query?products:(products.length?products:allProducts);
  const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
@@ -123,7 +128,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    title:design.productTitle||"Des ressources créatives. Des possibilités infinies.",
    text:design.productDescription||"Edit Market Pro est une marketplace de ressources numériques pour les créateurs, vidéastes et monteurs.",
    features:features.map((f:any)=>({icon:f.icon||"star",title:f.title||"",text:f.text||""})),
-   button:{label:design.productButton||"Découvrir la marketplace",href:design.productButtonLink||"/explore"},
+   button:{label:design.productButton||"More About Us",href:selected?"/product/"+selected.id:(design.productButtonLink||"/explore")},
    imageUrl:design.productVideo||media(selected)||design.heroFallback||"",
    badgeLabel:design.productBadgeLabel||"RESSOURCES NUMÉRIQUES",badgeValue:design.productPrice||"Edit Market Pro",
    badgeText:design.productGlass||"Des outils pour accélérer votre créativité."
