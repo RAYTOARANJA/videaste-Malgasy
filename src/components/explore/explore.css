@@ -483,3 +483,11 @@
   opacity: 1;
   translate: 0 0;
 }
+
+
+/* Lien discret de retour à l'accueil, en haut à droite d'Explorer. */
+.xp-home-return{display:flex;justify-content:flex-end;align-items:center;padding:10px 0 14px}
+.xp-home-return a{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(12,12,12,.72);color:#fff;text-decoration:none;font-size:13px;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.xp-home-return a span{font-size:17px;line-height:1}
+.xp-home-return a:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-1px)}
+@media(max-width:640px){.xp-home-return{padding:8px 0 12px}.xp-home-return a{padding:9px 13px;font-size:12px}}
