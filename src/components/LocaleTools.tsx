@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect} from "react";
 import {usePathname} from "next/navigation";
 import "./locale-tools.css";
 type Locale="fr"|"en"|"mg"|"es"|"de"|"pt";
@@ -470,19 +470,9 @@ function translate(locale:Locale){
  document.querySelectorAll<HTMLElement>("input,textarea,button,a,[title],[aria-label]").forEach(el=>["placeholder","title","aria-label"].forEach(attr=>{const value=el.getAttribute(attr);if(value){const translated=dictionary[value]||translateDynamicText(value,locale);if(translated!==value)el.setAttribute(attr,translated);}}));
  document.documentElement.lang=locale;
 }
-const LANGUAGE_OPTIONS:{code:Exclude<Locale,"mg">;label:string}[]=[
- {code:"fr",label:"Français"},{code:"en",label:"English"},{code:"es",label:"Español"},{code:"de",label:"Deutsch"},{code:"pt",label:"Português"}
-];
-function LanguageFlag({code}:{code:Exclude<Locale,"mg">}){
- if(code==="en")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#012169" d="M0 0h60v60H0z"/><path stroke="#fff" strokeWidth={12} d="M0 0l60 60M60 0L0 60"/><path stroke="#C8102E" strokeWidth={4} d="M0 0l60 60M60 0L0 60"/><path stroke="#fff" strokeWidth={18} d="M30 0v60M0 30h60"/><path stroke="#C8102E" strokeWidth={10} d="M30 0v60M0 30h60"/></svg>;
- if(code==="es")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#AA151B" d="M0 0h60v60H0z"/><path fill="#F1BF00" d="M0 15h60v30H0z"/></svg>;
- if(code==="de")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#000" d="M0 0h60v20H0z"/><path fill="#D00" d="M0 20h60v20H0z"/><path fill="#FFCE00" d="M0 40h60v20H0z"/></svg>;
- if(code==="pt")return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#006600" d="M0 0h24v60H0z"/><path fill="#FF0000" d="M24 0h36v60H24z"/><circle cx="24" cy="30" r="10" fill="#FFCC00"/><circle cx="24" cy="30" r="7" fill="#fff"/></svg>;
- return <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><path fill="#0055A4" d="M0 0h20v60H0z"/><path fill="#fff" d="M20 0h20v60H20z"/><path fill="#EF4135" d="M40 0h20v60H40z"/></svg>;
-}
 export default function LocaleTools({initialLocale="en"}:{initialLocale?:string}){
  const pathname=usePathname();
- const [locale,setLocale]=useState<Locale>((["fr","en","mg","es","de","pt"].includes(initialLocale)?initialLocale:"en") as Locale);
+ const locale=(["fr","en","mg","es","de","pt"].includes(initialLocale)?initialLocale:"en") as Locale;
  useEffect(()=>{
   document.cookie="emp_locale="+locale+"; Path=/; Max-Age=31536000; SameSite=Lax";
   if(pathname.startsWith("/admin"))return;
