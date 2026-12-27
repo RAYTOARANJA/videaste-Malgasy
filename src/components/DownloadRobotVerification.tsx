@@ -1,7 +1,10 @@
 "use client";
 
 import {useEffect, useRef, useState} from "react";
+import {Unbounded} from "next/font/google";
 import "./DownloadRobotVerification.css";
+
+const unbounded = Unbounded({subsets: ["latin"], weight: ["800"], display: "swap"});
 
 declare global {
   interface Window {
@@ -18,6 +21,8 @@ type Props = {token: string; linkId: string; preview?: boolean; free?: boolean};
 export default function DownloadRobotVerification({token, linkId, preview = false, free = false}: Props) {
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
+  const [ok, setOk] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("Confirmez que vous êtes humain pour accéder à votre téléchargement.");
   const widgetId = useRef<string | null>(null);
   const completedRef = useRef(false);
@@ -31,6 +36,8 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
     const begin = () => {
       completedRef.current = false;
       setError("");
+      setOk(false);
+      setBusy(false);
       setStatus("Confirmez que vous êtes humain pour accéder à votre téléchargement.");
       setVisible(true);
     };
@@ -41,6 +48,7 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
 
   async function consume(proof: string) {
     setError("");
+    setBusy(true);
     setStatus("Vérification en cours…");
 
     try {
@@ -62,9 +70,11 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
       }
 
       setStatus("Vérification confirmée. Ouverture du téléchargement…");
-      window.location.assign(destination.href);
+      setOk(true);
+      window.setTimeout(() => window.location.assign(destination.href), 1100);
     } catch (cause) {
       completedRef.current = false;
+      setBusy(false);
       setStatus("La vérification n'a pas abouti. Veuillez réessayer.");
       setError(cause instanceof Error ? cause.message : "Une erreur est survenue. Réessayez.");
       if (widgetId.current && window.turnstile) {
@@ -93,7 +103,8 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
       widgetId.current = window.turnstile.render(target, {
         sitekey: siteKey,
         action: "download",
-        theme: "auto",
+        theme: "dark",
+        size: "flexible",
         callback: (proof: string) => {
           if (completedRef.current) return;
           completedRef.current = true;
@@ -134,20 +145,32 @@ export default function DownloadRobotVerification({token, linkId, preview = fals
 
   if (!visible) return null;
 
+  const state = ok ? "is-ok" : busy ? "is-busy" : error ? "is-error" : "";
+
   return (
-    <div className="dl-robot-overlay" role="dialog" aria-modal="true" aria-labelledby="dl-robot-title">
-      <section className="dl-robot-card">
-        <h1 id="dl-robot-title">Vérification de sécurité</h1>
-        <p className="dl-robot-description">{preview
-          ? "La vérification Cloudflare standard apparaîtra ici."
-          : status}</p>
-        {preview ? (
-          <div className="dl-robot-preview">Vérification anti-robot Cloudflare</div>
-        ) : (
-          <div id="dl-robot-turnstile" className="dl-robot-turnstile" />
-        )}
-        {error && <p className="dl-robot-error" role="alert">{error}</p>}
-        <p className="dl-robot-footnote">Votre téléchargement reste protégé.</p>
+    <div className={"dl-robot-overlay " + state} role="dialog" aria-modal="true" aria-labelledby="dl-robot-title">
+      <section className="dlr-stage">
+        <div className="dlr-emblem" aria-hidden="true">
+          <span className="dlr-ring" />
+          <span className="dlr-ring" />
+          <span className="dlr-tile">
+            <svg viewBox="0 0 64 64">
+              {ok
+                ? <path key="ok" d="M16 33l11 11 21-23" />
+                : <path key="shield" d="M32 10l18 7v14c0 11-8 18-18 23-10-5-18-12-18-23V17zM24 32l6 6 11-12" />}
+            </svg>
+          </span>
+        </div>
+        <h1 id="dl-robot-title" className={unbounded.className}>{ok ? "Accès autorisé" : "Vérification"}</h1>
+        <p className="dlr-status" aria-live="polite">{preview ? "La vérification Cloudflare apparaîtra ici." : status}</p>
+        <div className="dlr-slot">
+          {preview
+            ? <div className="dlr-preview">Vérification anti-robot Cloudflare</div>
+            : <div id="dl-robot-turnstile" className="dlr-turnstile" />}
+        </div>
+        <div className="dlr-bar" aria-hidden="true"><span /></div>
+        {error && <p className="dlr-error" role="alert">{error}</p>}
+        <p className="dlr-foot">Téléchargement sécurisé</p>
       </section>
     </div>
   );
