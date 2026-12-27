@@ -32,6 +32,7 @@
   width:fit-content!important;
   min-width:0!important;
   max-width:max-content!important;
-  padding:0 18px!important;
+  padding:0 12px!important;
+  flex:0 0 auto!important;
   justify-self:center!important;
 }
