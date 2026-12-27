@@ -562,3 +562,28 @@
 @media (max-width: 380px) {
   .xp-search { left: 10px; right: 10px; bottom: 9px; padding-left: 14px; gap: 9px; }
 }
+
+/* Statistiques du Hero : cartes un peu plus larges et plus aérées pour éviter
+   que les chiffres ou leurs libellés soient coupés. */
+.xp-hero .xp-stats {
+  width: 218px;
+  gap: 12px;
+}
+.xp-hero .xp-stats > .xp-glass {
+  box-sizing: border-box;
+  min-height: 76px;
+  padding: 16px 18px;
+  overflow: visible;
+}
+.xp-hero .xp-stats .xp-glass b {
+  font-size: 30px;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.xp-hero .xp-stats .xp-glass span {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .xp-hero .xp-stats { width: 198px; }
+}
