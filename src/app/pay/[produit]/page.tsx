@@ -207,11 +207,14 @@ export default async function Pay({params}:{params:Promise<{produit:string}>}){
  const operatorLogos=(design?.settings as {payment?:{logos?:Record<string,string>}}|null)?.payment?.logos||{};
  const operatorLogo=(key:string)=>typeof operatorLogos[key]==="string"&&operatorLogos[key].trim()?operatorLogos[key].trim():DEFAULT_OPERATOR_LOGOS[key];
  const t=await getTexts();
+ const requestHeaders=await headers();
+ const country=(requestHeaders.get("x-vercel-ip-country")||requestHeaders.get("cf-ipcountry")||"").toUpperCase();
+ const siteBrand=country==="MG"?"Vidéaste Malgache":"Edit Market Pro";
  const stripePrice=(p.price_eur_cents/100).toFixed(2)+" €";
  const papiPrice=new Intl.NumberFormat("fr-FR").format(p.price_ariary)+" Ar";
 
  return <main className="wrap emp-pay" data-no-translate><style>{pageStyles}</style>
-  <header className="top"><span>EDIT MARKET PRO <b style={{color:"#ffdb00"}}>MALGASY</b></span></header>
+  <header className="top"><span>{siteBrand}</span></header>
 
   <section className="emp-product">
    {p.image_url?<img src={p.image_url} alt={"Miniature — "+p.name}/>:null}
