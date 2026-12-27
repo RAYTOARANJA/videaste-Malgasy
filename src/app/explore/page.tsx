@@ -8,6 +8,11 @@ import GlassFeatureCard from "@/components/GlassFeatureCard";
 
 export const dynamic="force-dynamic";
 
+function shortProductSummary(value:any,max=180){
+ const summary=String(value||"").replace(/\s+/g," ").trim();
+ return summary.length>max?summary.slice(0,max-1).trimEnd()+"…":summary;
+}
+
 function productPrice(p:any,isMadagascar:boolean){
  if(p?.is_free===true)return String(p.free_label||"GRATUIT");
  if(isMadagascar){
@@ -141,7 +146,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   subcategories:{title:design.subcategoriesTitle||"Parcourez les sous-catégories",text:design.subcategoriesText||"Sélectionnez un cadre pour ouvrir sa collection.",exploreAll:{label:"Tout explorer",href:"/explore"},speedSeconds:Math.max(10,Math.min(120,Number(design.subcategoriesSpeed)||45)),direction:(design.subcategoriesDirection==="left"?"left":"right") as "left" | "right",items:subItems},
   featured:{
    eyebrow:design.featuredEyebrow||"PRODUIT À LA UNE",title:design.featuredTitle||selected?.name||"Découvrez nos ressources créatives",
-   description:design.featuredDescription||selected?.description||"Une sélection de ressources numériques pour enrichir vos projets.",
+   description:design.featuredDescription||shortProductSummary(selected?.description)||"Une sélection de ressources numériques pour enrichir vos projets.",
    details:selected?[selected.category_slug||"Ressource numérique","Disponible sur Edit Market Pro"]:["Ressources numériques","Paiement sécurisé","Accès depuis la fiche produit"],
    price:selected?productPrice(selected,country==="MG"):"",
    isFree:selected?.is_free===true,
