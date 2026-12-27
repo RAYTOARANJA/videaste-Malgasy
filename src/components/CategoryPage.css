@@ -228,37 +228,53 @@ html body:has(#emc) { background: #0d0d0d !important; }
   #emc * { animation: none !important; transition: none !important; }
 }
 
-/* Conservation de la correction précédente : cadres arrondis élargis et médias non recadrés. */
-#emc .emc-sub {
-  width: 300px;
-  height: 190px;
-  padding: 12px;
-  background: #101012 !important;
+/* Sous-catégories : cadres au même ratio que les visuels 1200 × 675 (16:9).
+   L'image remplit toute la surface : aucun letterboxing ni bande noire. */
+#emc#emc .emc-sub {
+  width: 240px !important;
+  min-width: 240px !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  padding: 10px 12px !important;
+  background: #171717 !important;
+  border-radius: 16px !important;
 }
 #emc .emc-sub .emc-media {
+  position: absolute;
   inset: 0;
-  background: #101012;
+  background: transparent;
   transform: none;
 }
 #emc .emc-sub .emc-media img,
 #emc .emc-sub .emc-media video {
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: center;
 }
 #emc .emc-sub:hover .emc-media { transform: none; }
 #emc .emc-sub .emc-fade {
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, .02) 35%,
-    rgba(0, 0, 0, .28) 68%,
-    rgba(0, 0, 0, .82) 100%
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, .16) 76%,
+    rgba(0, 0, 0, .42) 100%
   );
 }
-@media (max-width: 1100px) {
-  #emc .emc-sub { width: 280px; height: 185px; }
+#emc .emc-sub > b {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
 }
-@media (max-width: 640px) {
-  #emc .emc-sub { width: 230px; height: 170px; }
+@media (min-width: 700px) {
+  #emc#emc .emc-sub {
+    width: 260px !important;
+    min-width: 260px !important;
+  }
+}
+@media (max-width: 699px) {
+  #emc#emc .emc-sub {
+    width: 210px !important;
+    min-width: 210px !important;
+  }
 }
 
 /* Mobile : deux cartes produits par ligne pour conserver des vignettes lisibles. */
