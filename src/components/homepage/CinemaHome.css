@@ -1623,3 +1623,59 @@
 @media (max-height: 520px) {
   .emh-bg .emh-media--background > .emh-media__el { object-position: center 44% !important; }
 }
+
+/* FINAL HOMEPAGE WIDTH ALIGNMENT — shared left/right gutters for every section.
+   Let the hero, Explore action, carousel and benefits use the same wider canvas. */
+.emh-home {
+  --emh-pad: clamp(12px, 2.2vw, 30px);
+}
+.emh-header {
+  padding-left: var(--emh-pad);
+  padding-right: var(--emh-pad);
+}
+.emh-main {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-left: var(--emh-pad);
+  padding-right: var(--emh-pad);
+}
+.emh-hero {
+  width: min(100%, 860px);
+  max-width: 860px;
+}
+.emh-lower {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+.emh-popular,
+.emh-marquee,
+.emh-features {
+  min-width: 0;
+  max-width: 100%;
+}
+.emh-stats {
+  width: 100%;
+  padding-left: var(--emh-pad);
+  padding-right: var(--emh-pad);
+}
+@media (max-width: 640px) {
+  .emh-home { --emh-pad: 14px; }
+  .emh-header {
+    padding-left: var(--emh-pad);
+    padding-right: var(--emh-pad);
+  }
+  .emh-main {
+    padding-left: var(--emh-pad);
+    padding-right: var(--emh-pad);
+  }
+  .emh-hero {
+    width: 100%;
+    max-width: 100%;
+  }
+  .emh-stats {
+    padding-left: var(--emh-pad);
+    padding-right: var(--emh-pad);
+  }
+}
