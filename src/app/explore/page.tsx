@@ -169,5 +169,5 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    categories={categories.map((c:any)=>({slug:String(c.slug),title:String(c.title||c.name||c.slug)}))}
    isMadagascar={country==="MG"}
   />
- ):null}/>{categories.length>0&&<section className="emp-feature-strip" aria-label="Catégories à découvrir">{categories.slice(0,3).map((c:any)=>{const words=String(c.title||c.name||c.slug).split(/\s+/);const icons=[String(words[0]||"CR").slice(0,2).toUpperCase(),String(words[1]||"FX").slice(0,2).toUpperCase()];return <GlassFeatureCard key={c.slug} href={`/category/${c.slug}`} icons={icons}>{String(c.title||c.name||c.slug)}</GlassFeatureCard>})}</section>}<LegalLinks/></>;
+ ):null}/>{categories.length>0&&<section className="emp-feature-strip" aria-label="Catégories à découvrir">{categories.slice(0,3).map((c:any)=>{const words=String(c.title||c.name||c.slug).split(/\s+/);const icons=[String(words[0]||"CR").slice(0,2).toUpperCase(),String(words[1]||"FX").slice(0,2).toUpperCase()];return <GlassFeatureCard key={c.slug} href={`/category/${c.slug}`} icons={icons} logoUrl={String(c.page_texts?.ref_category_logo||c.image_url||"")}>{String(c.title||c.name||c.slug)}</GlassFeatureCard>})}</section>}<LegalLinks/></>;
 }
