@@ -2,50 +2,76 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { CategoryData } from "@/lib/category-data";
-import { mediaFromUrl } from "@/lib/media";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import CategoryMedia from "@/components/CategoryMedia";
+import type { CategoryData, CategoryProduct } from "@/lib/category-data";
 import "./CategoryPage.css";
-import SearchBar from "@/components/SearchBar";
 
 const PAGE_SIZE = 6;
 
-// Dégradés de secours quand aucune image n'a été uploadée
-const GRADS = [
-  "linear-gradient(145deg,#303030 0%,#111111 58%,#050505 100%)",
-  "linear-gradient(135deg,#262626 0%,#151515 52%,#080808 100%)",
-  "linear-gradient(135deg,#383838 0%,#191919 48%,#090909 100%)",
-  "linear-gradient(145deg,#202020 0%,#0b0b0b 62%,#303030 100%)",
-  "linear-gradient(135deg,#292929 0%,#101010 58%,#050505 100%)",
-  "linear-gradient(135deg,#343434 0%,#171717 55%,#080808 100%)",
-];
-const SUB_GRADS = [
-  "linear-gradient(135deg,#252525 0%,#111111 62%,#050505 100%)",
-  "linear-gradient(135deg,#303030 0%,#151515 55%,#080808 100%)",
-  "linear-gradient(135deg,#202020 0%,#090909 62%,#292929 100%)",
-  "linear-gradient(135deg,#383838 0%,#171717 55%,#080808 100%)",
-  "linear-gradient(135deg,#292929 0%,#101010 60%,#050505 100%)",
-  "linear-gradient(135deg,#343434 0%,#141414 58%,#070707 100%)",
-];
-const cssUrl = (u: string) => `url("${u.replace(/"/g, "%22")}")`;
+type Tx = (key: string, fallback: string) => string;
 
-const NAV: { key: string; label: string; href: string; icon: string; on?: boolean }[] = [
-  { key: "ref_nav_home", label: "Accueil", href: "/", icon: "M3 11l9-8 9 8v10H3z" },
-  { key: "ref_nav_explorer", label: "Explorer", href: "/explore", icon: "M5 21V10M12 21V4M19 21v-8" },
-];
+const clamp = (value: string, min: number, max: number, fallback: number) =>
+  Math.min(max, Math.max(min, Number(value) || fallback));
 
+/** Les anciennes couleurs jaunes enregistrées dans l'admin sont remplacées par du blanc. */
+const neutralColor = (value: string) =>
+  /yellow|gold|#ffdb00|#ffd[0-9a-f]{3}|#ff[ef][0-9a-f]{2}/i.test(value) ? "#ffffff" : value;
+
+function ProductCard({ product, index, tx }: { product: CategoryProduct; index: number; tx: Tx }) {
+  const [active, setActive] = useState(false);
+  return (
+    <Link
+      href={product.href}
+      className="emc-card emc-shine"
+      style={{ animationDelay: `${index * 80}ms` }}
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
+    >
+      <CategoryMedia url={product.videoUrl} poster={product.thumbUrl} title={product.name} active={active} />
+      <span className="emc-fade" />
+      <span
+        className="emc-badge emc-glass"
+        style={product.isFree ? { color: neutralColor(product.freeColor), fontFamily: product.freeFont, fontSize: product.freeSize } : undefined}
+      >
+        {product.isFree ? product.freeLabel : "PREMIUM"}
+      </span>
+      <span className="emc-card-body">
+        <b>{product.name}</b>
+        <span className="emc-card-meta">
+          {product.author} · {tx("ref_duration_label", "Durée")} {product.duration}
+        </span>
+        {product.description ? <span className="emc-card-desc">{product.description}</span> : null}
+        <span className="emc-card-foot">
+          <span>
+            <small>{tx("ref_price_label", "Prix")}</small> {product.price}
+          </span>
+          <span className="emc-pill emc-glass">{tx("ref_product_button", "Voir le produit")}</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 export default function CategoryPage({ data, initialSubcategory, initialSearch }: { data: CategoryData; initialSubcategory?: string; initialSearch?: string }) {
   const [sub, setSub] = useState<string | null>(initialSubcategory ?? null);
   const [type, setType] = useState("Tous");
   const [page, setPage] = useState(0);
   const [term, setTerm] = useState(initialSearch ?? "");
-  const [fading, setFading] = useState(false);
-  const [railOpen, setRailOpen] = useState(false);
-  const subsRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const [subTerm, setSubTerm] = useState("");
+  const rail = useRef<HTMLDivElement>(null);
+  const halted = useRef(false);
+  const drag = useRef<{ x: number; left: number } | null>(null);
+  const moved = useRef(false);
 
-  // Produits filtrés : sous-catégorie (si choisie) + type + recherche
+  const tx: Tx = (key, fallback) => {
+    const value = data.texts?.[key];
+    if (typeof value !== "string" || !value.trim()) return fallback;
+    return value.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+  };
+
   const filtered = useMemo(
     () =>
       data.products.filter(
@@ -58,189 +84,191 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   );
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages - 1);
-  const visible = filtered.slice(current * PAGE_SIZE, current * PAGE_SIZE + PAGE_SIZE);
+  const visible = filtered.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
   const activeSub = data.subs.find((s) => s.id === sub) ?? null;
+  const shownSubs = data.subs.filter((s) => s.name.toLowerCase().includes(subTerm.toLowerCase()));
+  const initials = data.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
-  // Fondu doux quand le contenu de la grille change
-  const swap = useCallback((fn: () => void) => {
-    setFading(true);
-    window.setTimeout(() => {
-      fn();
-      setFading(false);
-    }, 280);
-  }, []);
-
-  // Animation de scroll des sous-catégories : la carte au centre grossit
-  const fx = useCallback(() => {
-    const box = subsRef.current;
-    if (!box) return;
-    const r = box.getBoundingClientRect();
-    const c = r.top + r.height / 2;
-    box.querySelectorAll<HTMLElement>(".sub").forEach((el) => {
-      const b = el.getBoundingClientRect();
-      const d = Math.min(1, Math.abs(b.top + b.height / 2 - c) / (r.height / 1.6));
-      el.style.transform = `scale(${1 - d * 0.14})`;
-      el.style.opacity = String(1 - d * 0.5);
-    });
-  }, []);
+  // Conserve la recherche (q) et la sous-catégorie dans l'URL
   useEffect(() => {
-    fx();
-    window.addEventListener("resize", fx);
-    return () => window.removeEventListener("resize", fx);
-  }, [fx, data.subs, sub]);
+    const url = new URL(window.location.href);
+    if (term) url.searchParams.set("q", term);
+    else url.searchParams.delete("q");
+    if (sub) url.searchParams.set("subcategory", sub);
+    else url.searchParams.delete("subcategory");
+    window.history.replaceState(window.history.state, "", url);
+  }, [term, sub]);
 
-  const media = mediaFromUrl(data.heroUrl);
-  const handle = "@" + data.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
-  const tx = (key: string, fallback: string) => {
-    const value = data.texts?.[key];
-    if (typeof value !== "string" || !value.trim()) return fallback;
-    return value.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+  // Défilement automatique doux, arrêté dès que le client touche au carrousel
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let direction = 1;
+    const timer = window.setInterval(() => {
+      const el = rail.current;
+      if (!el || halted.current || el.scrollWidth <= el.clientWidth) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) direction = -1;
+      if (el.scrollLeft <= 0) direction = 1;
+      el.scrollLeft += direction;
+    }, 30);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const halt = () => {
+    halted.current = true;
   };
-  const packMedia = mediaFromUrl(tx("ref_pack_media", ""));
-  const safeFreeColor = (value: string) => {
-    const color = value.trim().toLowerCase();
-    if (/yellow|gold|#ffdb00|#ffd[0-9a-f]{3}|#ff[ef][0-9a-f]{2}/i.test(color)) {
-      return "rgba(255,255,255,.16)";
-    }
-    return value;
+  const scrollRail = (direction: number) => {
+    halt();
+    rail.current?.scrollBy({ left: direction * 320, behavior: "smooth" });
+  };
+  // Glisser à la souris (au doigt, le défilement natif du téléphone s'applique)
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    halt();
+    moved.current = false;
+    if (e.pointerType === "mouse" && e.button === 0) drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    const dx = e.clientX - drag.current.x;
+    if (Math.abs(dx) > 5) moved.current = true;
+    e.currentTarget.scrollLeft = drag.current.left - dx;
+  };
+  const onUp = () => {
+    drag.current = null;
+  };
+
+  const chooseSub = (id: string | null) => {
+    halt();
+    setSub(id);
+    setType("Tous");
+    setPage(0);
+  };
+  const reset = () => {
+    chooseSub(null);
+    setTerm("");
+    setSubTerm("");
   };
 
   return (
-    <div className="cat-page">
-      <div className="shell">
-        <aside className={`side${railOpen ? " open" : ""}`}>
-          <button
-            className="rail-toggle"
-            type="button"
-            aria-label={railOpen ? "Réduire le menu" : "Développer le menu"}
-            aria-expanded={railOpen}
-            onClick={() => setRailOpen((open) => !open)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>
-          </button>
-          <div className="logo" style={{ fontSize: `${Math.min(40, Math.max(8, Number(tx("ref_logo_font_size", "15")) || 15))}px`, letterSpacing: `${Math.min(12, Math.max(-2, Number(tx("ref_logo_letter_spacing", "0")) || 0))}px`, maxWidth: "100%" }}>{data.logoUrl ? <img src={data.logoUrl} alt={tx("ref_logo_name", "Edit Market")} className="logo-image" /> : <i />}<span>{tx("ref_logo_name", `${tx("ref_logo_top", "Edit")} ${tx("ref_logo_bottom", "Market")}`)}</span></div>
-          {NAV.map((n) => (
-            <Link key={n.label} href={n.href} className={`nav${n.on ? " on" : ""}`}>
-              <svg viewBox="0 0 24 24"><path d={n.icon} /></svg>
-              <span>{tx(n.key, n.label)}</span>
-            </Link>
-          ))}
-        </aside>
+    <div id="emc">
+      <header className="emc-top">
+        <Link
+          href="/"
+          className="emc-brand"
+          style={{
+            fontSize: clamp(tx("ref_logo_font_size", ""), 8, 40, 18),
+            letterSpacing: clamp(tx("ref_logo_letter_spacing", ""), -2, 12, 0),
+          }}
+        >
+          {data.logoUrl ? <img src={data.logoUrl} alt="" /> : null}
+          <span>{tx("ref_logo_name", `${tx("ref_logo_top", "Edit")} ${tx("ref_logo_bottom", "Market")}`)}</span>
+        </Link>
+        <nav>
+          <Link href="/" className="emc-pill emc-glass">{tx("ref_nav_home", "Accueil")}</Link>
+          <Link href="/explore" className="emc-pill emc-glass emc-on">{tx("ref_nav_explorer", "Explorer")}</Link>
+        </nav>
+      </header>
 
-        <section className="main">
-          <div className="hero">
-            <div className="stars" />
-            {media.type === "image" && <img className="bg" src={media.src} alt="" />}
-            {media.type === "video" && <video className="bg" src={media.src} autoPlay muted loop playsInline />}
-            {media.type === "embed" && <iframe className="bg" src={media.src} allow="autoplay" title={data.name} />}
-            <div className="hero-copy">
-              <h1>{data.name}</h1>
-              {data.description ? <p>{data.description}</p> : null}
+      <section className="emc-hero">
+        <div className="emc-identity">
+          <div className="emc-emblem">
+            <i />
+            <span>{data.categoryLogoUrl ? <img src={data.categoryLogoUrl} alt={data.name} /> : initials}</span>
+          </div>
+          <div>
+            <div className="emc-crumb">
+              <Link href="/explore">{tx("ref_nav_explorer", "Explorer")}</Link> / {data.name}
             </div>
+            <h1>{data.name}</h1>
+            {data.description ? <p>{data.description}</p> : null}
           </div>
+        </div>
+        <div className="emc-screen">
+          <CategoryMedia url={data.heroUrl} title={data.name} always />
+        </div>
+      </section>
 
-          <SearchBar
-            placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
-            submitLabel={tx("ref_search_submit", "Rechercher")}
-            value={term}
-            onQueryChange={(value) => { setTerm(value); setPage(0); }}
-          />
-
-          <h2 className="t">
-            {activeSub ? activeSub.name : tx("ref_recent_title", "Produits récents")}
-            {activeSub && (
-              <button className="rs" onClick={() => swap(() => { setSub(null); setPage(0); })}>
-                {tx("ref_show_all", "Tout afficher")}
-              </button>
-            )}
-          </h2>
-
-          <div className="chips">
-            {["Tous", ...data.types].map((t) => (
-              <button key={t} className={`chip${t === type ? " on" : ""}`} onClick={() => swap(() => { setType(t); setPage(0); })}>
-                {t === "Tous" ? tx("ref_all_filter", "Tous") : t}
+      {data.subs.length > 0 && (
+        <section>
+          <div className="emc-head">
+            <h2>{tx("ref_subcategories_title", "Sous-catégories")}</h2>
+            <input
+              type="search"
+              value={subTerm}
+              onChange={(e) => { halt(); setSubTerm(e.target.value); }}
+              placeholder={tx("ref_sub_search", "Chercher…")}
+              aria-label="Chercher une sous-catégorie"
+            />
+            <button type="button" className="emc-arrow" onClick={() => scrollRail(-1)} aria-label="Défiler à gauche">‹</button>
+            <button type="button" className="emc-arrow" onClick={() => scrollRail(1)} aria-label="Défiler à droite">›</button>
+          </div>
+          <div
+            className="emc-rail"
+            ref={rail}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerLeave={onUp}
+            onWheel={halt}
+            onTouchStart={halt}
+            onFocus={halt}
+          >
+            {shownSubs.map((s, i) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`emc-sub emc-shine${s.id === sub ? " emc-on" : ""}`}
+                style={{ animationDelay: `${i * 80}ms` }}
+                aria-pressed={s.id === sub}
+                onClick={() => { if (!moved.current) chooseSub(s.id === sub ? null : s.id); }}
+              >
+                <CategoryMedia url={s.mediaUrl} poster={s.thumbUrl} title={s.name} />
+                <span className="emc-fade" />
+                <b>{s.name}</b>
+                <span className="emc-tag emc-glass">{s.id === sub ? "✓" : tx("ref_view_button", "Voir")}</span>
               </button>
             ))}
-            <button className="chip f" type="button" onClick={() => swap(() => { setSub(null); setType("Tous"); setTerm(""); setPage(0); })}>
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="#111"><path d="M3 4h18l-7 9v7l-4-2v-5z" /></svg>
-              {tx("ref_filter_button", "Filtre")}
-            </button>
-          </div>
-
-          <div ref={gridRef} key={`${sub}-${type}-${current}`} className={`grid${fading ? " out" : ""}`}>
-            {visible.length === 0 && (
-              <p style={{ gridColumn: "1/-1", fontSize: 11, padding: "20px 0" }}>
-                {tx("ref_empty_products", "Aucun produit ici pour le moment. Essaie un autre filtre.")}
-              </p>
-            )}
-            {visible.map((p, i) => (
-              <Link key={p.id} href={p.href} className="card" style={{ animationDelay: `${i * 70}ms`, display: "block", color: "inherit", textDecoration: "none" }}>
-                <div className="th" style={{position:"relative"}}>
-                  <b style={{ background: p.thumbUrl ? `${cssUrl(p.thumbUrl)} center/cover` : GRADS[(i + current) % GRADS.length] }} />
-                  <span style={{position:"absolute",top:9,right:9,zIndex:3,padding:"5px 9px",borderRadius:6,background:p.isFree?"rgba(8,8,8,.88)":"rgba(255,255,255,.14)",color:p.isFree?safeFreeColor(p.freeColor):"#fff",fontFamily:p.isFree?p.freeFont:"Arial, sans-serif",fontSize:p.isFree?p.freeSize:11,fontWeight:900,letterSpacing:".07em",textTransform:"uppercase",boxShadow:"0 3px 14px rgba(0,0,0,.35)"}}>{p.isFree?p.freeLabel:"👑 PREMIUM"}</span>
-                </div>
-                <div className="cb">
-                  
-                  <div className="au">{p.author}</div>
-                  <h3>{p.name}</h3>
-                  <div className="meta">
-                    <span>{tx("ref_price_label", "Prix")}<strong>{p.price}</strong></span>
-                    <span>{tx("ref_duration_label", "Durée")}<strong>{p.duration}</strong></span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="pager">
-            <button disabled={current === 0} onClick={() => swap(() => setPage(current - 1))}>{tx("ref_previous", "Précédent")}</button>
-            <span>{current + 1} / {pages}</span>
-            <button disabled={current >= pages - 1} onClick={() => swap(() => setPage(current + 1))}>{tx("ref_next", "Suivant")}</button>
+            {shownSubs.length === 0 && <p>Aucune sous-catégorie trouvée.</p>}
           </div>
         </section>
+      )}
 
-        <aside className="panel" id="subcategories">
-          <div className="who">
-            <div className="pic" />
-            <h4>{data.name}</h4>
-            <p>{handle}</p>
-            <div className="ic">
-              <i title={tx("ref_icon_favorites", "Favoris")}><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 10c0 6-8 11-8 11z" /></svg></i>
-              <i title={tx("ref_icon_share", "Partager")}><svg viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5" /></svg></i>
-              <i title={tx("ref_icon_alerts", "Alertes")}><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" /></svg></i>
-            </div>
-          </div>
-          <div className="feat">
-            {packMedia.type === "image" && <img className="feat-media" src={packMedia.src} alt="" />}
-            {packMedia.type === "video" && <video className="feat-media" src={packMedia.src} autoPlay muted loop playsInline />}
-            {packMedia.type === "embed" && <iframe className="feat-media" src={packMedia.src} allow="autoplay; fullscreen" title={tx("ref_pack_title", "Nouveautés de la semaine")} />}
-            <div className="feat-overlay" />
-            <small style={{ fontSize: `${Math.min(24, Math.max(6, Number(tx("ref_pack_label_size", "7")) || 7))}px` }}>{tx("ref_pack_label", "Pack du moment")}</small>
-            <b style={{ fontSize: `${Math.min(28, Math.max(6, Number(tx("ref_pack_title_size", "7")) || 7))}px` }}>{tx("ref_pack_title", "Nouveautés de la semaine")}</b>
-          </div>
-          <h5>{tx("ref_subcategories_title", "Sous-catégories")}</h5>
-          <div className="subs" ref={subsRef} onScroll={() => requestAnimationFrame(fx)}>
-            {data.subs.map((s, i) => {
-              const fallback = SUB_GRADS[i % SUB_GRADS.length];
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`sub${s.id === sub ? " on" : ""}`}
-                  style={{ border: 0, textAlign: "left", font: "inherit" }}
-                  onClick={() => swap(() => { setSub(s.id === sub ? null : s.id); setType("Tous"); setPage(0); })}
-                >
-                  <div className="im" style={{ background: fallback }}>
-                    {s.thumbUrl ? <img src={s.thumbUrl} alt={s.name} loading="lazy" decoding="async" /> : null}
-                  </div>
-                  
-                  <span>{s.name}</span>
-                  <em className="go">{tx("ref_view_button", "Voir")}</em>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
+      <div className="emc-tools">
+        <div className="emc-chips">
+          {["Tous", ...data.types].map((t) => (
+            <button key={t} type="button" className={`emc-pill${t === type ? " emc-on" : ""}`} aria-pressed={t === type} onClick={() => { setType(t); setPage(0); }}>
+              {t === "Tous" ? tx("ref_all_filter", "Tous") : t}
+            </button>
+          ))}
+          <button type="button" className="emc-pill" onClick={reset}>{tx("ref_filter_button", "Réinitialiser")}</button>
+        </div>
+        <input
+          type="search"
+          value={term}
+          onChange={(e) => { setTerm(e.target.value); setPage(0); }}
+          placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
+          aria-label={tx("ref_search_placeholder", "Rechercher une vidéo")}
+        />
+      </div>
+
+      <section>
+        <div className="emc-head">
+          <h2>{activeSub ? activeSub.name : tx("ref_recent_title", "Produits récents")}</h2>
+          {activeSub && (
+            <button type="button" className="emc-pill" onClick={() => chooseSub(null)}>{tx("ref_show_all", "Tout afficher")}</button>
+          )}
+        </div>
+        <div className="emc-grid" key={`${sub}-${type}-${current}`}>
+          {visible.map((p, i) => (
+            <ProductCard key={p.id} product={p} index={i} tx={tx} />
+          ))}
+        </div>
+        {visible.length === 0 && <p>{tx("ref_empty_products", "Aucun produit ici pour le moment. Essaie un autre filtre.")}</p>}
+      </section>
+
+      <div className="emc-pager">
+        <button type="button" className="emc-pill" disabled={current === 0} onClick={() => setPage(current - 1)}>{tx("ref_previous", "Précédent")}</button>
+        <span>{current + 1} / {pages}</span>
+        <button type="button" className="emc-pill" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>{tx("ref_next", "Suivant")}</button>
       </div>
     </div>
   );
