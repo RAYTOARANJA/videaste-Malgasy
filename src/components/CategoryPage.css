@@ -320,3 +320,51 @@ html body:has(#emc) { background: #0d0d0d !important; }
   }
   #emc .emc-card-body { padding: 8px; }
 }
+
+/* Cadre catégorie compact : logo rond et nom centrés, avec le flou inférieur conservé. */
+#emc .emc-hero {
+  width: min(55%, 520px) !important;
+  min-width: 240px;
+  height: 125px !important;
+  aspect-ratio: auto !important;
+  border-radius: 18px;
+}
+#emc .emc-identity {
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 9px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+}
+#emc .emc-logo {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 12px;
+}
+#emc .emc-logo img { padding: 4px; }
+#emc .emc-who { width: 100%; }
+#emc h1 {
+  font-size: 14px !important;
+  line-height: 1.15;
+  text-align: center;
+}
+#emc .emc-who p {
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+}
+@media (max-width: 699px) {
+  #emc .emc-hero {
+    width: min(78%, 360px) !important;
+    min-width: 220px;
+    height: 125px !important;
+    aspect-ratio: auto !important;
+    border-radius: 18px;
+  }
+}
+
