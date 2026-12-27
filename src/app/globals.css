@@ -2207,3 +2207,21 @@ main.wrap:not(.emp-pay) button:hover,main.wrap:not(.emp-pay) a.btn:hover,.emp-ad
 .product-buy:active,.checkout-submit:active,.checkout-back-link:active,.status-actions a.btn:not([href^="mailto:"]):active,
 main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-admin .login-submit:active,
 .emp-admin .login-password-toggle[style*="position:static"]:active,.adm-go:active,.adm-chip:active{transform:scale(.97)!important}
+
+
+/* Bouton de contact : même jaune que l'action Explorer, avec une largeur compacte. */
+.public-theme .ax-contact .ax-contact-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:180px!important;
+  max-width:220px!important;
+  height:42px!important;
+  padding:0 26px!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  font-weight:600!important;
+  text-decoration:none!important;
+}
+.public-theme .ax-contact .ax-contact-button:hover{filter:brightness(1.07)!important}
