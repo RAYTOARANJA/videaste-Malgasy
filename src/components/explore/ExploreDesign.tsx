@@ -114,7 +114,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
           </div>
 
         </div>
-        <Marquee direction={c.subcategories.direction || "right"} seconds={c.subcategories.speedSeconds} label={c.subcategories.title}>
+        <Marquee direction={c.subcategories.direction || "right"} seconds={(c.subcategories.speedSeconds || 40) * 1.7} label={c.subcategories.title}>
           {c.subcategories.items.map((s) => (
             <Link href={s.href || "#"} className="xp-frame xp-frame--link" key={s.id}>
               <Media url={s.mediaUrl} alt={s.title} />
