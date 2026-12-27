@@ -133,7 +133,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
    title:design.productTitle||"Des ressources créatives. Des possibilités infinies.",
    text:design.productDescription||"Edit Market Pro est une marketplace de ressources numériques pour les créateurs, vidéastes et monteurs.",
    features:features.map((f:any)=>({icon:f.icon||"star",title:f.title||"",text:f.text||""})),
-   button:{label:design.productButton||"More About Us",href:selected?"/product/"+selected.id:(design.productButtonLink||"/explore")},
+   button:{label:(!design.productButton||design.productButton==="More About Us")?(country==="MG"?"À propos du produit":"About the product"):design.productButton,href:selected?"/product/"+selected.id:(design.productButtonLink||"/explore")},
    imageUrl:design.productVideo||media(selected)||design.heroFallback||"",
    badgeLabel:design.productBadgeLabel||"RESSOURCES NUMÉRIQUES",badgeValue:design.productPrice||"Edit Market Pro",
    badgeText:design.productGlass||"Des outils pour accélérer votre créativité."
