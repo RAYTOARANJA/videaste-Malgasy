@@ -32,7 +32,7 @@ export default async function Home() {
   const features: Obj[] = Array.isArray(legacy.trust_items) ? legacy.trust_items : [];
   const stats: Obj[] = Array.isArray(legacy.stats) ? legacy.stats : [];
   const home: Obj = {
-    home_brand_name: legacy.brand_name || defaultBrand,
+    home_brand_name: defaultBrand,
     home_logo_url: legacy.logo_url || "",
     home_bg_url: legacy.background_url || legacy.hero_background_video_url || root.hero_background_video_url || "",
     home_language_label: legacy.language_label || initialLocale.toUpperCase(),
