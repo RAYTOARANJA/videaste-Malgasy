@@ -26,3 +26,12 @@
 .ax-track .ax-service-card p{font-size:7px;line-height:1.45;color:#aaa;margin:6px 0}
 .ax-track .ax-service-card small{font-size:6px;color:#ddd;margin-top:auto;text-shadow:0 1px 4px #000}
 .ax-track .ax-service-card>i{font-style:normal;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#ffffff18;margin-top:5px;font-size:9px}
+
+/* Explorer — réduire uniquement le bouton Nous contacter en bas de page. */
+.ax-contact .ax-contact-button{
+  width:fit-content!important;
+  min-width:0!important;
+  max-width:max-content!important;
+  padding:0 18px!important;
+  justify-self:center!important;
+}
