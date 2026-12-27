@@ -2,12 +2,13 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import CategoryMedia from "@/components/CategoryMedia";
 import type { CategoryData, CategoryProduct } from "@/lib/category-data";
+import "./SearchBar.css";
 import "./CategoryPage.css";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 9;
 
 type Tx = (key: string, fallback: string) => string;
 
@@ -23,18 +24,19 @@ function ProductCard({ product, index, tx }: { product: CategoryProduct; index: 
   return (
     <Link
       href={product.href}
-      className="emc-card emc-shine"
+      className="emc-card"
       style={{ animationDelay: `${index * 80}ms` }}
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
     >
-      <CategoryMedia url={product.videoUrl} poster={product.thumbUrl} title={product.name} active={active} />
-      <span className="emc-fade" />
+      <span className="emc-thumb">
+        <CategoryMedia url={product.videoUrl} poster={product.thumbUrl} title={product.name} active={active} />
+      </span>
       <span
-        className="emc-badge emc-glass"
-        style={product.isFree ? { color: neutralColor(product.freeColor), fontFamily: product.freeFont, fontSize: product.freeSize } : undefined}
+        className="emc-badge"
+        style={product.isFree ? ({ color: neutralColor(product.freeColor), fontFamily: product.freeFont, "--free-size": `${product.freeSize}px` } as CSSProperties) : undefined}
       >
         {product.isFree ? product.freeLabel : "PREMIUM"}
       </span>
@@ -43,13 +45,7 @@ function ProductCard({ product, index, tx }: { product: CategoryProduct; index: 
         <span className="emc-card-meta">
           {product.author} · {tx("ref_duration_label", "Durée")} {product.duration}
         </span>
-        {product.description ? <span className="emc-card-desc">{product.description}</span> : null}
-        <span className="emc-card-foot">
-          <span>
-            <small>{tx("ref_price_label", "Prix")}</small> {product.price}
-          </span>
-          <span className="emc-pill emc-glass">{tx("ref_product_button", "Voir le produit")}</span>
-        </span>
+        <span className="emc-price">{product.price}</span>
       </span>
     </Link>
   );
@@ -60,7 +56,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   const [type, setType] = useState("Tous");
   const [page, setPage] = useState(0);
   const [term, setTerm] = useState(initialSearch ?? "");
-  const [subTerm, setSubTerm] = useState("");
   const rail = useRef<HTMLDivElement>(null);
   const halted = useRef(false);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -86,7 +81,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   const current = Math.min(page, pages - 1);
   const visible = filtered.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
   const activeSub = data.subs.find((s) => s.id === sub) ?? null;
-  const shownSubs = data.subs.filter((s) => s.name.toLowerCase().includes(subTerm.toLowerCase()));
   const initials = data.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
   // Conserve la recherche (q) et la sous-catégorie dans l'URL
@@ -145,7 +139,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
   const reset = () => {
     chooseSub(null);
     setTerm("");
-    setSubTerm("");
   };
 
   return (
@@ -169,21 +162,19 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
       </header>
 
       <section className="emc-hero">
+        <CategoryMedia url={data.heroUrl} title={data.name} always />
+        <div className="emc-blur" />
         <div className="emc-identity">
-          <div className="emc-emblem">
-            <i />
-            <span>{data.categoryLogoUrl ? <img src={data.categoryLogoUrl} alt={data.name} /> : initials}</span>
+          <div className="emc-logo">
+            {data.categoryLogoUrl ? <img src={data.categoryLogoUrl} alt="" /> : initials}
           </div>
-          <div>
-            <div className="emc-crumb">
-              <Link href="/explore">{tx("ref_nav_explorer", "Explorer")}</Link> / {data.name}
-            </div>
+          <div className="emc-who">
             <h1>{data.name}</h1>
-            {data.description ? <p>{data.description}</p> : null}
+            <p>
+              <Link href="/explore">{tx("ref_nav_explorer", "Explorer")}</Link>
+              {data.description ? ` · ${data.description.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ")}` : ""}
+            </p>
           </div>
-        </div>
-        <div className="emc-screen">
-          <CategoryMedia url={data.heroUrl} title={data.name} always />
         </div>
       </section>
 
@@ -191,13 +182,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
         <section>
           <div className="emc-head">
             <h2>{tx("ref_subcategories_title", "Sous-catégories")}</h2>
-            <input
-              type="search"
-              value={subTerm}
-              onChange={(e) => { halt(); setSubTerm(e.target.value); }}
-              placeholder={tx("ref_sub_search", "Chercher…")}
-              aria-label="Chercher une sous-catégorie"
-            />
             <button type="button" className="emc-arrow" onClick={() => scrollRail(-1)} aria-label="Défiler à gauche">‹</button>
             <button type="button" className="emc-arrow" onClick={() => scrollRail(1)} aria-label="Défiler à droite">›</button>
           </div>
@@ -212,11 +196,11 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
             onTouchStart={halt}
             onFocus={halt}
           >
-            {shownSubs.map((s, i) => (
+            {data.subs.map((s, i) => (
               <button
                 key={s.id}
                 type="button"
-                className={`emc-sub emc-shine${s.id === sub ? " emc-on" : ""}`}
+                className={`emc-sub${s.id === sub ? " emc-on" : ""}`}
                 style={{ animationDelay: `${i * 80}ms` }}
                 aria-pressed={s.id === sub}
                 onClick={() => { if (!moved.current) chooseSub(s.id === sub ? null : s.id); }}
@@ -227,12 +211,27 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
                 <span className="emc-tag emc-glass">{s.id === sub ? "✓" : tx("ref_view_button", "Voir")}</span>
               </button>
             ))}
-            {shownSubs.length === 0 && <p>Aucune sous-catégorie trouvée.</p>}
           </div>
         </section>
       )}
 
       <div className="emc-tools">
+        <form className="emh-search" role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }}>
+          <input
+            className="emh-search__input"
+            type="search"
+            value={term}
+            onChange={(e) => { setTerm(e.target.value); setPage(0); }}
+            placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
+            aria-label={tx("ref_search_placeholder", "Rechercher une vidéo")}
+          />
+          <button type="submit" className="emh-search__submit" aria-label="Rechercher">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" />
+            </svg>
+          </button>
+        </form>
         <div className="emc-chips">
           {["Tous", ...data.types].map((t) => (
             <button key={t} type="button" className={`emc-pill${t === type ? " emc-on" : ""}`} aria-pressed={t === type} onClick={() => { setType(t); setPage(0); }}>
@@ -241,13 +240,6 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
           ))}
           <button type="button" className="emc-pill" onClick={reset}>{tx("ref_filter_button", "Réinitialiser")}</button>
         </div>
-        <input
-          type="search"
-          value={term}
-          onChange={(e) => { setTerm(e.target.value); setPage(0); }}
-          placeholder={tx("ref_search_placeholder", "Rechercher une vidéo")}
-          aria-label={tx("ref_search_placeholder", "Rechercher une vidéo")}
-        />
       </div>
 
       <section>
