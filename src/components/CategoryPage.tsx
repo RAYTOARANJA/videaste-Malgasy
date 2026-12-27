@@ -153,7 +153,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
           }}
         >
           {data.logoUrl ? <img src={data.logoUrl} alt="" /> : null}
-          <span>{tx("ref_logo_name", `${tx("ref_logo_top", "Edit")} ${tx("ref_logo_bottom", "Market")}`)}</span>
+          <span>{data.brandName}</span>
         </Link>
         <nav>
           <Link href="/" className="emc-pill emc-glass">{tx("ref_nav_home", "Accueil")}</Link>
