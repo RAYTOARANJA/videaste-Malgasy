@@ -1,5 +1,5 @@
 import { db } from "@/lib/server";
-import { headers, cookies } from "next/headers";
+import { headers } from "next/headers";
 import CinemaHome from "@/components/homepage/CinemaHome";
 import LegalLinks from "@/components/LegalLinks";
 import HomepageProductMedia from "@/components/homepage/HomepageProductMedia";
@@ -11,10 +11,8 @@ type Obj = Record<string, any>;
 export default async function Home() {
   const h = await headers();
   const country = (h.get("x-vercel-ip-country") || h.get("cf-ipcountry") || "").toUpperCase();
-  const cookieStore = await cookies();
-  const savedLocale = cookieStore.get("emp_locale")?.value;
-  const countryLocales: Record<string,string> = { MG:"mg", FR:"fr", BE:"fr", CH:"fr", CA:"fr", ES:"es", MX:"es", AR:"es", DE:"de", AT:"de", PT:"pt", BR:"pt", AO:"pt", MZ:"pt", GB:"en", US:"en", AU:"en", NZ:"en", PH:"en", IN:"en", SG:"en", ZA:"en" };
-  const initialLocale = ["fr","en","mg","es","de","pt"].includes(savedLocale || "") ? savedLocale! : (countryLocales[country] || "en");
+  const countryLocales: Record<string,string> = { MG:"fr", FR:"fr", BE:"fr", CH:"fr", CA:"fr", ES:"es", MX:"es", AR:"es", DE:"de", AT:"de", PT:"pt", BR:"pt", AO:"pt", MZ:"pt", GB:"en", US:"en", AU:"en", NZ:"en", PH:"en", IN:"en", SG:"en", ZA:"en" };
+  const initialLocale = countryLocales[country] || "en";
   const defaultBrand = country === "MG" ? "Vidéaste Malgache" : "Edit Market Pro";
   const client = db();
   const [{ data: row }, { data: products }] = await Promise.all([
