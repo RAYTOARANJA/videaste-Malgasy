@@ -2,8 +2,8 @@
 
 import {useState} from "react";
 import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
-type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string};
-export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl}:Props){
+type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string;brandName:string};
+export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl,brandName}:Props){
  const orange=provider==="ORANGE_MONEY",brand=orange?"Orange Money":"Airtel Money";
  const [fullName,setFullName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState(""),[code,setCode]=useState("");
  const [sending,setSending]=useState(false);
@@ -13,14 +13,14 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
  const nameValid=fullName.trim().length>=2&&fullName.trim().length<=160;
  const valid=nameValid&&emailValid&&phoneValid&&codeValid;
  return <main className={"checkout-page mobile-checkout "+(orange?"orange-checkout":"airtel-checkout")}>
-  <header className="checkout-header"><a className="checkout-brand" href="/"><span className="checkout-brand-symbol">E</span><span>Edit Market <b>Pro</b></span></a><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
+  <header className="checkout-header"><a className="checkout-brand" href="/"><span className="checkout-brand-symbol">{brandName==="Vidéaste Malgache"?"V":"E"}</span><span>{brandName}</span></a><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
     {videoUrl&&<CheckoutPaymentVideo videoUrl={videoUrl}/>}
    </section>
    <section className="checkout-form-column">
-    <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> MADAGASCAR</span><h1>Pay with <em>{orange?"Orange Money":"Airtel Money"}.</em></h1><p>Complete your details to initiate your secure Mobile Money payment.</p></div>
+    <div className="checkout-form-heading"><span className="checkout-eyebrow">{brandName.toUpperCase()} <i/> MADAGASCAR</span><h1>Pay with <em>{orange?"Orange Money":"Airtel Money"}.</em></h1><p>Complete your details to initiate your secure Mobile Money payment.</p></div>
     <div className="mobile-provider-card"><span className="checkout-eyebrow">PAYMENT METHOD</span><div className="mobile-provider-brand"><span className="mobile-provider-symbol">{orange?"O":"A"}</span><div><strong>{brand}</strong><small>via PAPI.MG</small></div><span className="mobile-provider-check">✓</span></div><div className="mobile-provider-price"><span>Total to pay</span><strong>{price}</strong></div><div className="mobile-provider-steps"><div><i>1</i><span>Enter your payment details</span></div><div><i>2</i><span>Confirm the payment on your phone</span></div><div><i>3</i><span>We verify your payment securely</span></div></div></div>
     <div className="checkout-order-card"><div><span className="checkout-eyebrow">ORDER SUMMARY</span><strong>{productName}</strong><small>Digital product · Access after payment confirmation</small></div><div className="checkout-price">{price}</div></div>
     <form action="/api/payments/papi" method="post" className="checkout-form" onSubmit={()=>setSending(true)}>
@@ -36,6 +36,6 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
     <a className="checkout-back-link" href={"/pay/"+productId+"/papi"}>Change Mobile Money provider</a>
    </section>
   </div>
-  <footer className="checkout-footer"><span>© {new Date().getFullYear()} Edit Market Pro</span><span>Mobile Money powered by PAPI.MG</span><a href="mailto:editmarketpronew@gmail.com">Need help?</a></footer>
+  <footer className="checkout-footer"><span>© {new Date().getFullYear()} {brandName}</span><span>Mobile Money powered by PAPI.MG</span><a href="mailto:editmarketpronew@gmail.com">Need help?</a></footer>
  </main>;
 }
