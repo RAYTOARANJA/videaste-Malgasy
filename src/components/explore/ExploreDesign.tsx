@@ -46,7 +46,6 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
   return (
     <main className="xp-root">
       <ScrollReveal />
-      <div className="xp-home-return"><Link href="/"><span aria-hidden="true">←</span> Retour à l’accueil</Link></div>
       <HeroCarousel brand={c.brand} hero={c.hero} />
       {results}
 
