@@ -1,18 +1,18 @@
 "use client";
 import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 
-type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string};
+type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string;brandName:string};
 
-export default function MvolaCheckoutPanel({productId,productName,imageUrl,price,videoUrl}:Props){
+export default function MvolaCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName}:Props){
  return <main className="checkout-page mobile-checkout mvola-checkout">
-  <header className="checkout-header"><a className="checkout-brand" href="/"><span className="checkout-brand-symbol">E</span><span>Edit Market <b>Pro</b></span></a><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
+  <header className="checkout-header"><a className="checkout-brand" href="/"><span className="checkout-brand-symbol">{brandName==="Vidéaste Malgache"?"V":"E"}</span><span>{brandName}</span></a><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
     {videoUrl&&<CheckoutPaymentVideo videoUrl={videoUrl}/>}
    </section>
    <section className="checkout-form-column">
-    <div className="checkout-form-heading"><span className="checkout-eyebrow">EDIT MARKET PRO <i/> MADAGASCAR</span><h1>Pay with <em>MVola.</em></h1><p>Clients de Madagascar · Paiement 100 % sécurisé</p></div>
+    <div className="checkout-form-heading"><span className="checkout-eyebrow">{brandName.toUpperCase()} <i/> MADAGASCAR</span><h1>Pay with <em>MVola.</em></h1><p>Clients de Madagascar · Paiement 100 % sécurisé</p></div>
     <div className="checkout-order-card"><div><span className="checkout-eyebrow">ORDER SUMMARY</span><strong>{productName}</strong><small>Digital product · Access after payment confirmation</small></div><div className="checkout-price">{price}</div></div>
     <form action="/api/payments/papi" method="post" className="checkout-form">
      <input type="hidden" name="productId" value={productId}/><input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px",width:1,height:1}}/><input type="hidden" name="provider" value="MVOLA"/>
@@ -25,6 +25,6 @@ export default function MvolaCheckoutPanel({productId,productName,imageUrl,price
     <a className="checkout-back-link" href={"/pay/"+productId+"/papi"}>Changer de moyen de paiement</a>
    </section>
   </div>
-  <footer className="checkout-footer"><span>© {new Date().getFullYear()} Edit Market Pro</span><span>Mobile Money powered by PAPI.MG</span><a href="mailto:editmarketpronew@gmail.com">Need help?</a></footer>
+  <footer className="checkout-footer"><span>© {new Date().getFullYear()} {brandName}</span><span>Mobile Money powered by PAPI.MG</span><a href="mailto:editmarketpronew@gmail.com">Need help?</a></footer>
  </main>;
 }
