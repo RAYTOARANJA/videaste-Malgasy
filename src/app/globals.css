@@ -2169,3 +2169,92 @@ body::before,body::after{display:none!important;content:none!important}
 ):not(.dl-hit):not(#__emp_yellow_button_border_specificity__) {
   border: 1px solid #FFDA2A !important;
 }
+
+
+/* EMP — bouton jaune bombé appliqué uniquement aux actions demandées */
+.emp-bouton,
+.emh-btn--primary,
+.emh-product-card__link,
+.xp-pill,
+.ex-hero-cta,
+.ex-hero-controls button,
+.ex-gallery-controls button,
+.ex-product-meta a,
+.xsr-btn,
+.xsr-link,
+.emh-search__submit,
+#emc button,
+.product-buy,
+.checkout-submit,
+.checkout-back-link,
+.status-actions a.btn:not([href^="mailto:"]),
+main.wrap:not(.emp-pay) button,
+main.wrap:not(.emp-pay) a.btn,
+.emp-admin .login-submit,
+.emp-admin .login-password-toggle,
+.adm-go,
+.adm-chip{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:36.5px!important;padding:0!important;border:0!important;border-radius:999px!important;cursor:pointer!important;
+  font:500 14px/20px "Figtree",system-ui,sans-serif!important;color:#100e05!important;text-decoration:none!important;
+  background:
+    radial-gradient(27.1% 64.9% at 98.2% 63.6%,rgba(106,129,66,0.129) 7.7%,rgba(106,129,66,0.000) 100%),
+    radial-gradient(28.7% 94.0% at -2.1% 64.1%,rgba(135,135,49,0.194) 12.6%,rgba(135,135,49,0.000) 100%),
+    radial-gradient(59.5% 134.0% at 49.9% 113.9%,rgba(255,221,43,0.558) 79.2%,rgba(255,221,43,0.000) 100%),
+    radial-gradient(45.6% 51.6% at 49.3% 63.4%,rgba(255,229,50,0.675) 20.5%,rgba(255,229,50,0.000) 100%),
+    radial-gradient(45.5% 139.9% at 106.3% 9.6%,rgba(72,67,27,0.698) 12.2%,rgba(72,67,27,0.000) 100%),
+    radial-gradient(51.6% 122.6% at -12.1% 19.2%,rgba(71,65,28,0.658) 28.8%,rgba(71,65,28,0.000) 100%),
+    linear-gradient(180deg,rgb(146,132,66) 0%,rgb(165,135,28) 25%,rgb(197,150,14) 50%,rgb(246,190,31) 75%,rgb(253,229,56) 100%)!important;
+  box-shadow:
+    inset -2.28px 1.04px 2.73px -1.69px rgba(118,75,21,0.338),
+    inset 2.52px -0.38px 2.58px -1.72px rgba(122,99,19,0.312),
+    inset -3.45px -1.69px 0.80px -2.19px rgba(232,226,123,0.786),
+    inset -0.32px -0.19px 0.31px 0.45px rgba(69,64,34,0.997),
+    inset -1.94px -2.18px 3.24px -1.15px rgba(248,254,228,0.785),
+    inset 3.60px 4.47px 2.90px -2.99px rgba(255,248,215,0.999)!important;
+  transition:filter .2s,transform .2s!important;
+}
+.emp-bouton:hover,
+.emh-btn--primary:hover,
+.emh-product-card__link:hover,
+.xp-pill:hover,
+.ex-hero-cta:hover,
+.ex-hero-controls button:hover,
+.ex-gallery-controls button:hover,
+.ex-product-meta a:hover,
+.xsr-btn:hover,
+.xsr-link:hover,
+.emh-search__submit:hover,
+#emc button:hover,
+.product-buy:hover,
+.checkout-submit:hover,
+.checkout-back-link:hover,
+.status-actions a.btn:not([href^="mailto:"]):hover,
+main.wrap:not(.emp-pay) button:hover,
+main.wrap:not(.emp-pay) a.btn:hover,
+.emp-admin .login-submit:hover,
+.emp-admin .login-password-toggle:hover,
+.adm-go:hover,
+.adm-chip:hover{filter:brightness(1.07)!important}
+.emp-bouton:active,
+.emh-btn--primary:active,
+.emh-product-card__link:active,
+.xp-pill:active,
+.ex-hero-cta:active,
+.ex-hero-controls button:active,
+.ex-gallery-controls button:active,
+.ex-product-meta a:active,
+.xsr-btn:active,
+.xsr-link:active,
+.emh-search__submit:active,
+#emc button:active,
+.product-buy:active,
+.checkout-submit:active,
+.checkout-back-link:active,
+.status-actions a.btn:not([href^="mailto:"]):active,
+main.wrap:not(.emp-pay) button:active,
+main.wrap:not(.emp-pay) a.btn:active,
+.emp-admin .login-submit:active,
+.emp-admin .login-password-toggle:active,
+.adm-go:active,
+.adm-chip:active{transform:scale(.97)!important}
