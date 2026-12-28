@@ -131,7 +131,7 @@ export async function getCategoryData(slug: string, isMadagascar: boolean): Prom
     products,
     types,
     texts: category.page_texts && typeof category.page_texts === "object" ? category.page_texts : {},
-    categoryLogoUrl: category.page_texts?.ref_category_logo || category.image_url || null,
+    categoryLogoUrl: category.logo_url || category.page_texts?.ref_category_logo || category.image_url || null,
     logoUrl: typeof designAssets?.logo_url === "string" && designAssets.logo_url.trim() ? designAssets.logo_url : null,
   };
 }
