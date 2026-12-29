@@ -1,0 +1,22 @@
+/* Uniquement le défilement « Parcourez les sous-catégories ». */
+.xp-root .emp-subs__track { display: flex; width: max-content; will-change: transform; }
+
+/* La hauteur reste fixe, la largeur suit le vrai format de la miniature. */
+.xp-root .emp-subs .xp-frame--link {
+  width: auto;
+  height: clamp(220px, 19vw, 290px);
+  min-width: 0;
+}
+.xp-root .emp-subs .xp-frame--link .xp-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .xp-root .emp-subs .xp-frame--link { height: 174px; }
+}
+@media (max-width: 600px) {
+  .xp-root .emp-subs .xp-frame--link { height: 148px; }
+}

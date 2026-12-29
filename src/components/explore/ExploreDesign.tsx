@@ -3,9 +3,9 @@ import React from "react";
 import Link from "next/link";
 import "./explore.css";
 import HeroCarousel from "./HeroCarousel";
-import Marquee from "./Marquee";
 import Media from "./Media";
 import ScrollReveal from "./ScrollReveal";
+import SubcategoryRail from "./SubcategoryRail";
 import GalleryRing from "./GalleryRing";
 import ServicesShowcase from "./ServicesShowcase";
 import { Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
@@ -100,14 +100,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
           </div>
 
         </div>
-        <Marquee direction={c.subcategories.direction || "right"} seconds={(c.subcategories.speedSeconds || 40) * 1.7} label={c.subcategories.title}>
-          {c.subcategories.items.map((s) => (
-            <Link href={s.href || "#"} className="xp-frame xp-frame--link" key={s.id}>
-              <Media url={s.mediaUrl} alt={s.title} />
-              <span className="xp-frame__title">{s.title}</span>
-            </Link>
-          ))}
-        </Marquee>
+        <SubcategoryRail items={c.subcategories.items} direction={c.subcategories.direction || "right"} label={c.subcategories.title} />
       </section>
 
       {/* PRODUIT EN VEDETTE */}

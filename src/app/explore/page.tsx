@@ -102,7 +102,8 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const galleryItems=gallerySource.filter((p:any)=>p.preview_image_url||p.image_url).slice(0,16).map((p:any)=>({id:p.id,imageUrl:p.preview_image_url||p.image_url,alt:p.name}));
  const legacySubItems=categories.flatMap((c:any)=>Array.isArray(c.subcategories)?c.subcategories.map((sub:any,i:number)=>{
   const subName=String(typeof sub==="string"?sub:(sub?.name||sub?.title||"")).replace(/<[^>]*>/g,"").trim();
-  return {id:String(c.id||c.slug)+"-"+i,title:subName,mediaUrl:c.subcategory_media_urls?.[i]||c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||"",href:"/category/"+c.slug+"?subcategory="+encodeURIComponent(subName)};
+  const subMedia=typeof sub==="object"&&sub?(sub.mediaUrl||sub.media_url||sub.imageUrl||sub.image_url||sub.thumbnailUrl||sub.thumbnail_url||""):"";
+  return {id:String(c.id||c.slug)+"-"+i,title:subName,mediaUrl:String(subMedia||c.subcategory_media_urls?.[i]||c.subcategory_image_urls?.[i]||c.tile_image_url||c.image_url||""),href:"/category/"+c.slug+"?subcategory="+encodeURIComponent(subName)};
  }):[]);
  const configuredSubcategoryFrames=Array.isArray(saved.subcategory_frames)?saved.subcategory_frames.filter((frame:any)=>frame&&frame.visible!==false):[];
  // Si le mode de cadres personnalisés est activé mais qu’aucun cadre n’est enregistré,
