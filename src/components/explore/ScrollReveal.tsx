@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const TARGETS = [
   ".xp-about__text", ".xp-about__media", ".xp-services__title", ".xp-service",
-  ".xp-gallery", ".xp-subs", ".xp-featured__text", ".xp-featured__media",
+  ".xp-gallery", ".xp-subs", ".f3d__info", ".f3d__stage",
   ".xp-quote", ".xp-contact", ".xp-footer",
 ].join(",");
 

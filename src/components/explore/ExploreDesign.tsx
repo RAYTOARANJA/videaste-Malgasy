@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./explore.css";
 import HeroCarousel from "./HeroCarousel";
 import Media from "./Media";
+import FeaturedProduct3D from "./FeaturedProduct3D";
 import ScrollReveal from "./ScrollReveal";
 import SubcategoryRail from "./SubcategoryRail";
 import GalleryRing from "./GalleryRing";
@@ -104,27 +105,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
       </section>
 
       {/* PRODUIT EN VEDETTE */}
-      <section className="xp-panel xp-featured" data-section="featured">
-        <div className="xp-featured__text">
-          {c.featured.eyebrow && <span className="xp-eyebrow">{c.featured.eyebrow}</span>}
-          <h2 className="xp-h2">{c.featured.title}</h2>
-          <p className="xp-muted">{c.featured.description}</p>
-          <ul className="xp-details">
-            {c.featured.details.map((d, i) => (
-              <li key={i}><PinIcon /> {d}</li>
-            ))}
-          </ul>
-          <Pill href={c.featured.href} label={c.featured.buttonLabel} />
-        </div>
-        <div className="xp-featured__media">
-          <Media url={c.featured.mediaUrl} alt={c.featured.title} className="xp-featured__asset" />
-          {c.featured.price ? (
-            <div className="xp-glass xp-featured__price" aria-label={c.featured.isFree ? `Accès gratuit : ${c.featured.price}` : `Prix du produit : ${c.featured.price}`}>
-              {c.featured.isFree ? <><small>ACCÈS GRATUIT</small><b style={{color:c.featured.freeColor||"#ffdb00",fontFamily:c.featured.freeFont||"Arial, sans-serif",fontSize:c.featured.freeSize||13,textTransform:"uppercase"}}>{c.featured.price}</b></> : <div className="xp-featured__price-row"><span className="xp-featured__crown" role="img" aria-label="Produit premium">👑</span><b>{c.featured.price}</b></div>}
-            </div>
-          ) : null}
-        </div>
-      </section>
+      <FeaturedProduct3D product={c.featured} />
 
       {/* TÉMOIGNAGE */}
       <section className="xp-panel xp-quote" data-section="quote">
