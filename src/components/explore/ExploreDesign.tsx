@@ -87,7 +87,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
         </div>
       </section>
 
-      {/* GALERIES — images seules, défilement horizontal configurable */}
+      {/* GALERIES — images, vidéos directes et playlists HLS, défilement horizontal configurable */}
       {(c.gallery.sections?.length ? c.gallery.sections : [{ id: "gallery-default", eyebrow: undefined, title: c.gallery.title, description: undefined, caption: undefined, imageUrls: c.gallery.items.map((item) => item.imageUrl), speedSeconds: c.gallery.speedSeconds, direction: "left" as const }]).map((gallery) => (
         <section className="xp-panel xp-gallery" data-section="gallery" key={gallery.id}>
           {gallery.eyebrow ? <span className="xp-eyebrow">{gallery.eyebrow}</span> : null}
@@ -96,7 +96,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
           <Marquee direction={gallery.direction || "left"} seconds={gallery.speedSeconds || c.gallery.speedSeconds} label={gallery.title}>
             {(gallery.imageUrls || []).map((url, index) => (
               <figure className="xp-frame" key={gallery.id + "-" + index}>
-                <img src={url} alt={gallery.caption || ""} loading="lazy" draggable={false} />
+                <Media url={url} alt={gallery.caption || ""} />
               </figure>
             ))}
           </Marquee>
