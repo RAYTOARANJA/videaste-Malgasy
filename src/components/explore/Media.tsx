@@ -1,8 +1,9 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef, useState } from "react";
+import Hls from "hls.js";
 
-export type MediaKind = "image" | "video" | "youtube" | "vimeo" | "none";
+export type MediaKind = "image" | "video" | "hls" | "youtube" | "vimeo" | "none";
 
 export function detectMedia(url?: string): { kind: MediaKind; src: string } {
   if (!url) return { kind: "none", src: "" };
@@ -11,7 +12,8 @@ export function detectMedia(url?: string): { kind: MediaKind; src: string } {
   if (yt) return { kind: "youtube", src: yt[1] };
   const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
   if (vm) return { kind: "vimeo", src: vm[1] };
-  if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { kind: "video", src: u };
+  if (/\.m3u8(?:[?#]|$)/i.test(u)) return { kind: "hls", src: u };
+  if (/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(u)) return { kind: "video", src: u };
   return { kind: "image", src: u };
 }
 
@@ -22,7 +24,7 @@ type Props = {
   autoplay?: boolean;
 };
 
-/** Les médias animés ne sont activés qu'à proximité de la zone visible. */
+/** Les médias animés sont chargés à proximité de la zone visible. HLS prend en charge les aperçus Motion Array (.m3u8). */
 export default function Media({ url, alt = "", className = "", autoplay = true }: Props) {
   const { kind, src } = detectMedia(url);
   const mediaRef = useRef<HTMLElement | null>(null);
@@ -56,27 +58,66 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
     return () => observer.disconnect();
   }, [kind, src]);
 
+  // Les navigateurs Safari lisent HLS nativement ; les autres utilisent hls.js.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (kind !== "hls" || !loaded || !video) return;
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = src;
+      video.load();
+      return () => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      };
+    }
+
+    if (!Hls.isSupported()) return;
+    const hls = new Hls({
+      enableWorker: true,
+      lowLatencyMode: false,
+      backBufferLength: 30,
+    });
+    hls.loadSource(src);
+    hls.attachMedia(video);
+    return () => {
+      hls.destroy();
+      video.pause();
+      video.removeAttribute("src");
+    };
+  }, [kind, src, loaded]);
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !loaded) return;
-    if (autoplay && near && motionAllowed) {
-      void video.play().catch(() => undefined);
+
+    const shouldPlay = autoplay && near && motionAllowed;
+    const play = () => {
+      if (shouldPlay) void video.play().catch(() => undefined);
+    };
+    const pause = () => video.pause();
+
+    if (shouldPlay) {
+      play();
+      video.addEventListener("canplay", play);
     } else {
-      video.pause();
+      pause();
     }
-  }, [autoplay, near, loaded, motionAllowed]);
+    return () => video.removeEventListener("canplay", play);
+  }, [autoplay, near, loaded, motionAllowed, kind, src]);
 
   if (kind === "none") return <div className={`xp-media xp-media--empty ${className}`} />;
 
   if (kind === "image")
     return <img className={`xp-media ${className}`} src={src} alt={alt} loading={className.includes("xp-hero__bgmedia") ? "eager" : "lazy"} fetchPriority={className.includes("xp-hero__bgmedia") ? "high" : "auto"} decoding="async" draggable={false} />;
 
-  if (kind === "video")
+  if (kind === "video" || kind === "hls")
     return (
       <video
         ref={(node) => { mediaRef.current = node; videoRef.current = node; }}
         className={`xp-media ${className}`}
-        src={loaded ? src : undefined}
+        src={kind === "video" && loaded ? src : undefined}
         muted
         loop
         playsInline
