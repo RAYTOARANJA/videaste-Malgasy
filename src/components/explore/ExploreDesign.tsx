@@ -6,6 +6,7 @@ import HeroCarousel from "./HeroCarousel";
 import Marquee from "./Marquee";
 import Media from "./Media";
 import ScrollReveal from "./ScrollReveal";
+import GalleryRing from "./GalleryRing";
 import ServicesShowcase from "./ServicesShowcase";
 import { Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 import { defaultExploreContent } from "./defaults";
@@ -85,13 +86,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
           {gallery.eyebrow ? <span className="xp-eyebrow">{gallery.eyebrow}</span> : null}
           <h2 className="xp-h2 xp-gallery__title">{gallery.title}</h2>
           {gallery.description ? <p className="xp-muted">{gallery.description}</p> : null}
-          <Marquee direction={gallery.direction || "left"} seconds={gallery.speedSeconds || c.gallery.speedSeconds} label={gallery.title}>
-            {(gallery.imageUrls || []).map((url, index) => (
-              <figure className="xp-frame" key={gallery.id + "-" + index}>
-                <Media url={url} alt={gallery.caption || ""} />
-              </figure>
-            ))}
-          </Marquee>
+          <GalleryRing urls={gallery.imageUrls || []} alt={gallery.caption || ""} label={gallery.title} direction={gallery.direction || "left"} />
           {gallery.caption ? <p className="xp-muted">{gallery.caption}</p> : null}
         </section>
       ))}
