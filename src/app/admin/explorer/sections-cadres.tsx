@@ -1,6 +1,7 @@
 "use client";
 
-import {useState, type ReactNode} from "react";
+import {useEffect, useRef, useState, type ReactNode} from "react";
+import Hls from "hls.js";
 import type {Ctx} from "./page";
 import RichTextEditor from "@/components/RichTextEditor";
 
@@ -13,15 +14,29 @@ function mediaEmbed(value:string){
  }catch{}
  return "";
 }
-function videoUrl(value:string){return /\.(mp4|webm)(\?|#|$)/i.test(value)}
+function videoUrl(value:string){return /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(value)}
+function hlsUrl(value:string){return /\.m3u8(\?|#|$)/i.test(value)}
 export function Head({title,text,action}:{title:string;text?:string;action?:ReactNode}){
  return <div className="ea-head"><div><h2>{title}</h2>{text&&<p>{text}</p>}</div>{action}</div>;
+}
+function HlsPreview({src,label}:{src:string;label:string}){
+ const ref=useRef<HTMLVideoElement|null>(null);
+ useEffect(()=>{
+  const video=ref.current;
+  if(!video)return;
+  if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=src;return;}
+  if(!Hls.isSupported())return;
+  const hls=new Hls({enableWorker:true,lowLatencyMode:false});
+  hls.loadSource(src);hls.attachMedia(video);
+  return()=>hls.destroy();
+ },[src]);
+ return <video ref={ref} controls muted playsInline preload="metadata" aria-label={label}/>;
 }
 export function Media({url,label="Aperçu du média"}:{url?:string;label?:string}){
  const value=String(url||"").trim();
  if(!value)return <figure className="ea-media"><span>Aucun média sélectionné</span><figcaption>{label}</figcaption></figure>;
  const embed=mediaEmbed(value);
- return <figure className="ea-media">{videoUrl(value)?<video src={value} controls preload="metadata"/>:embed?<iframe src={embed} title={label} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{width:"100%",height:150,border:0,borderRadius:12,background:"#000"}}/>:<img src={value} alt={label} loading="lazy"/>}<figcaption>{label}</figcaption></figure>;
+ return <figure className="ea-media">{hlsUrl(value)?<HlsPreview src={value} label={label}/>:videoUrl(value)?<video src={value} controls muted playsInline preload="metadata"/>:embed?<iframe src={embed} title={label} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{width:"100%",height:150,border:0,borderRadius:12,background:"#000"}}/>:<img src={value} alt={label} loading="lazy"/>}<figcaption>{label}</figcaption></figure>;
 }
 export function Item({title,kicker,thumb,badge,actions,open=false,children}:{title:string;kicker?:string;thumb?:string;badge?:string;actions?:ReactNode;open?:boolean;children:ReactNode}){
  const [expanded,setExpanded]=useState(open);
