@@ -6,6 +6,7 @@ import HeroCarousel from "./HeroCarousel";
 import Marquee from "./Marquee";
 import Media from "./Media";
 import ScrollReveal from "./ScrollReveal";
+import ServicesShowcase from "./ServicesShowcase";
 import { Icon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 import { defaultExploreContent } from "./defaults";
 import type { ExploreContent } from "./types";
@@ -76,16 +77,7 @@ export default function ExploreDesign({ content, results }: ExploreDesignProps) 
       </section>
 
       {/* SERVICES */}
-      <section className="xp-panel xp-services" data-section="services">
-        <h2 className="xp-h2 xp-services__title">{c.services.title}</h2>
-        <div className="xp-services__grid">
-          {c.services.items.map((s, i) => (
-            <div className="xp-service" key={s.id || i}>
-              <Media url={s.videoUrl || s.imageUrl} alt="" className="xp-service__media" />
-            </div>
-          ))}
-        </div>
-      </section>
+      <ServicesShowcase title={c.services.title} items={c.services.items} />
 
       {/* GALERIES — images, vidéos directes et playlists HLS, défilement horizontal configurable */}
       {(c.gallery.sections?.length ? c.gallery.sections : [{ id: "gallery-default", eyebrow: undefined, title: c.gallery.title, description: undefined, caption: undefined, imageUrls: c.gallery.items.map((item) => item.imageUrl), speedSeconds: c.gallery.speedSeconds, direction: "left" as const }]).map((gallery) => (

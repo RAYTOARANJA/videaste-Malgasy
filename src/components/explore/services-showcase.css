@@ -1,0 +1,17 @@
+/* Animation « vers le centre » : uniquement le cadre « Explorez les catégories ». */
+.xp-root .xp-services { position: relative; }
+
+.xp-root .xp-services .xp-service {
+  transition: transform .8s cubic-bezier(.65, 0, .25, 1), filter .6s, border-color .6s, box-shadow .6s;
+}
+.xp-root .xp-services .xp-service__media {
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+.xp-root .xp-services.is-showcasing .xp-service { filter: brightness(.35); }
+.xp-root .xp-services.is-showcasing .xp-service.is-active {
+  z-index: 5;
+  filter: none;
+  border-color: rgba(255, 255, 255, .75) !important;
+  box-shadow: 0 0 28px rgba(255, 255, 255, .28);
+}
+.xp-root .xp-services .xp-service.is-active .xp-service__media { transform: scale(1.05); }
