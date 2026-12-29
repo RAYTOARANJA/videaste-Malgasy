@@ -1,17 +1,56 @@
-/* Animation « vers le centre » : uniquement le cadre « Explorez les catégories ». */
-.xp-root .xp-services { position: relative; }
+/* « Explorez les catégories » : animation continue, sans survol ni défilement.
+   1) vague qui soulève les cartes  2) reflet (inspiré Glare Card, Aceternity UI)
+   3) faisceau autour du cadre (inspiré Border Beam, Magic UI) */
+@property --xp-beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 .xp-root .xp-services .xp-service {
-  transition: transform .8s cubic-bezier(.65, 0, .25, 1), filter .6s, border-color .6s, box-shadow .6s;
+  isolation: isolate;
+  animation: xp-wave 4.8s cubic-bezier(.45, 0, .25, 1) infinite;
+  animation-delay: calc(var(--i, 0) * .22s);
 }
-.xp-root .xp-services .xp-service__media {
-  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+.xp-root .xp-services .xp-service::before,
+.xp-root .xp-services .xp-service::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
 }
-.xp-root .xp-services.is-showcasing .xp-service { filter: brightness(.35); }
-.xp-root .xp-services.is-showcasing .xp-service.is-active {
-  z-index: 5;
-  filter: none;
-  border-color: rgba(255, 255, 255, .75) !important;
-  box-shadow: 0 0 28px rgba(255, 255, 255, .28);
+/* reflet */
+.xp-root .xp-services .xp-service::before {
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .28) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: xp-glare 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * .22s);
 }
-.xp-root .xp-services .xp-service.is-active .xp-service__media { transform: scale(1.05); }
+/* faisceau */
+.xp-root .xp-services .xp-service::after {
+  padding: 2px;
+  background: conic-gradient(from var(--xp-beam), transparent 0 68%, #7c5cff 78%, #4fc3ff 88%, #fff 93%, transparent 97%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: xp-beam 4s linear infinite;
+  animation-delay: calc(var(--i, 0) * -.66s);
+}
+.xp-root .xp-services .xp-service:hover { animation-play-state: paused; }
+
+@keyframes xp-wave {
+  0%, 36%, 100% { transform: translateY(0) scale(1); box-shadow: 0 12px 30px rgba(0, 0, 0, .22); }
+  18%           { transform: translateY(-12px) scale(1.04); box-shadow: 0 24px 38px rgba(0, 0, 0, .5), 0 0 26px rgba(110, 140, 255, .35); }
+}
+@keyframes xp-glare {
+  0%       { transform: translateX(-110%); }
+  36%, 100% { transform: translateX(110%); }
+}
+@keyframes xp-beam { to { --xp-beam: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-root .xp-services .xp-service,
+  .xp-root .xp-services .xp-service::before,
+  .xp-root .xp-services .xp-service::after { animation: none; }
+  .xp-root .xp-services .xp-service::before,
+  .xp-root .xp-services .xp-service::after { display: none; }
+}
