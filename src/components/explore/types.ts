@@ -1,7 +1,7 @@
 /**
  * TYPES — tous les paramètres modifiables de la page /explore.
  * ChatGPT : branchez le panneau /admin sur ces champs, sans changer le design.
- * `mediaUrl` accepte : image (jpg/png/webp/avif/gif), vidéo mp4/webm, YouTube, Vimeo.
+ * Les champs média acceptent : images, MP4/WebM/MOV/M4V, HLS (.m3u8), YouTube et Vimeo.
  */
 
 export type LinkTarget = { label: string; href: string };
@@ -26,7 +26,7 @@ export type ExploreService = {
   videoUrl: string;
 };
 
-/** Cadre image simple (galerie) — images uniquement, illimité */
+/** Élément de galerie — image ou URL vidéo (MP4/WebM/MOV/M4V/HLS .m3u8/YouTube/Vimeo), illimité */
 export type ExploreGalleryItem = { id: string; imageUrl: string; alt?: string };
 
 /** Cadre cliquable lié à une sous-catégorie — image ou vidéo, illimité */
@@ -97,7 +97,8 @@ export type ExploreContent = {
     items: ExploreGalleryItem[]; // défilement infini vers la gauche
     speedSeconds: number;
     direction?: "left" | "right";
-    sections?: { id: string; eyebrow?: string; title: string; description?: string; caption?: string; imageUrls: string[]; speedSeconds?: number; direction?: "left" | "right" }[];
+    sections?: { id: string; eyebrow?: string; title: string; description?: string; caption?: string; imageUrls: string[]; // URLs d'images ou de vidéos prises en charge par Media
+    speedSeconds?: number; direction?: "left" | "right" }[];
   };
   subcategories: {
     title: string;
