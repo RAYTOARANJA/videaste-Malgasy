@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import Media from "./Media";
 import "./subcategory-rail.css";
 
@@ -30,18 +29,19 @@ function Frame({ item, hidden }: { item: Item; hidden?: boolean }) {
   }, [item.mediaUrl]);
 
   return (
-    <Link
+    <a
       ref={ref}
-      href={item.href || "#"}
+      href={item.href && item.href.startsWith("/") ? item.href : "/explore"}
       className="xp-frame xp-frame--link"
       style={{ aspectRatio: String(ratio) }}
       tabIndex={hidden ? -1 : undefined}
+      aria-label={`Ouvrir la sous-catégorie ${item.title}`}
       onLoadCapture={(e) => adapt(e.target)}
       onLoadedMetadataCapture={(e) => adapt(e.target)}
     >
       <Media url={item.mediaUrl} alt={item.title} />
       <span className="xp-frame__title">{item.title}</span>
-    </Link>
+    </a>
   );
 }
 
