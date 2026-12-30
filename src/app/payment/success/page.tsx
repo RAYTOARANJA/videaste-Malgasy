@@ -1,5 +1,7 @@
 import {redirect} from "next/navigation";
 import {headers} from "next/headers";
+import SiteBrand from "@/components/SiteBrand";
+import {headers} from "next/headers";
 import {db,paid,receiptOnce,stripe} from "@/lib/server";
 export const dynamic="force-dynamic";
 export const revalidate=0;
@@ -24,4 +26,4 @@ export default async function Success({searchParams}:{searchParams:Promise<{sess
  if(manualOrderId)redirect("/payment/manual-confirmation?order="+encodeURIComponent(manualOrderId));if(downloadPath)redirect(downloadPath);
  return <Pending/>;
 }
-function Pending(){return <main className="wrap"><header className="top"><b>EDIT MARKET PRO</b><span className="muted">Paiement sécurisé</span></header><section className="hero"><div className="panel status-card"><div className="status-mark">✓</div><p className="muted">PAIEMENT REÇU · VALIDATION SERVEUR</p><h1>Confirmation en cours</h1><p>Nous vérifions la confirmation officielle de Stripe. Cette page s'actualisera automatiquement. Votre espace de téléchargement sera ouvert uniquement après validation du paiement.</p><meta httpEquiv="refresh" content="5"/></div></section></main>}
+async function Pending(){const h=await headers();const country=(h.get("x-vercel-ip-country")||h.get("cf-ipcountry")||"").toUpperCase();const brand=country==="MG"?"Vidéaste Malgache":"Edit Market Pro";const {data:assets}=await db().from("emp_design_assets").select("logo_url").eq("id",1).maybeSingle();const logoUrl=typeof assets?.logo_url==="string"?assets.logo_url:"";return <main className="wrap"><header className="top"><SiteBrand brandName={brand} logoUrl={logoUrl} size={38}/><span className="muted">Paiement sécurisé</span></header><section className="hero"><div className="panel status-card"><div className="status-mark">✓</div><p className="muted">PAIEMENT REÇU · VALIDATION SERVEUR</p><h1>Confirmation en cours</h1><p>Nous vérifions la confirmation officielle de Stripe. Cette page s'actualisera automatiquement. Votre espace de téléchargement sera ouvert uniquement après validation du paiement.</p><meta httpEquiv="refresh" content="5"/></div></section></main>}
