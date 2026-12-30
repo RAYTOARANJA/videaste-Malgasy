@@ -2,6 +2,7 @@ import {notFound,redirect} from "next/navigation";
 import {cookies,headers} from "next/headers";
 import {db} from "@/lib/server";
 import HlsVideo from "@/components/HlsVideo";
+import SiteBrand from "@/components/SiteBrand";
 import type React from "react";
 
 export const dynamic="force-dynamic";
@@ -210,11 +211,13 @@ export default async function Pay({params}:{params:Promise<{produit:string}>}){
  const requestHeaders=await headers();
  const country=(requestHeaders.get("x-vercel-ip-country")||requestHeaders.get("cf-ipcountry")||"").toUpperCase();
  const siteBrand=country==="MG"?"Vidéaste Malgache":"Edit Market Pro";
+ const {data:brandAssets}=await database.from("emp_design_assets").select("logo_url").eq("id",1).maybeSingle();
+ const logoUrl=typeof brandAssets?.logo_url==="string"?brandAssets.logo_url:"";
  const stripePrice=(p.price_eur_cents/100).toFixed(2)+" €";
  const papiPrice=new Intl.NumberFormat("fr-FR").format(p.price_ariary)+" Ar";
 
  return <main className="wrap emp-pay" data-no-translate><style>{pageStyles}</style>
-  <header className="top"><span>{siteBrand}</span></header>
+  <header className="top"><SiteBrand brandName={siteBrand} logoUrl={logoUrl} size={38}/></header>
 
   <section className="emp-product">
    {p.image_url?<img src={p.image_url} alt={"Miniature — "+p.name}/>:null}
