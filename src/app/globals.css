@@ -2231,7 +2231,6 @@ main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-
 
 
 /* Typographie globale des titres de catégories — police sélectionnée dans Supabase. */
-:root[style], :root { --emp-category-title-font: var(--emp-category-title-font, inherit); }
 #emc .emc-who h1,
 .category-hero h1,
 .explore-category-meta > b,
