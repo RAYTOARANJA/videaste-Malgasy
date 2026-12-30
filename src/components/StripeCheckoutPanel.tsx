@@ -4,9 +4,9 @@ import {useState} from "react";
 import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 import SiteBrand from "@/components/SiteBrand";
 
-type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string;brandName:string;logoUrl?:string};
+type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string;brandName:string;logoUrl?:string;trustLogoUrl?:string};
 
-export default function StripeCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName,logoUrl}:Props){
+export default function StripeCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName,logoUrl,trustLogoUrl}:Props){
  const [fullName,setFullName]=useState("");
  const [email,setEmail]=useState("");
  const [focused,setFocused]=useState(false);
@@ -15,7 +15,7 @@ export default function StripeCheckoutPanel({productId,productName,imageUrl,pric
  const valid=nameValid&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
  const status=redirecting?"Preparing your secure checkout":valid?"Your email is ready":"Secure checkout is ready";
  return <main className="checkout-page stripe-checkout">
-  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>SECURE CHECKOUT</span></div></header>
+  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure checkout-header-logo">{trustLogoUrl?<img src={trustLogoUrl} alt="Stripe" />:<span>SECURE CHECKOUT</span>}</div></header>
   <div className="checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card">
