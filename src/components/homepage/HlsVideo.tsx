@@ -84,7 +84,7 @@ export default function HlsVideo({
         }
       } catch {
         if (!disposed && video.canPlayType("application/vnd.apple.mpegurl")) {
-          video.src = src;
+          video.src = playbackSrc;
           setReady(true);
         }
       }
