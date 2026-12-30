@@ -1,4 +1,5 @@
 import {redirect} from "next/navigation";
+import {headers} from "next/headers";
 import {db,paid,receiptOnce,stripe} from "@/lib/server";
 export const dynamic="force-dynamic";
 export const revalidate=0;
