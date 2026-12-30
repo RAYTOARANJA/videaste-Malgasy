@@ -6,7 +6,7 @@ import SiteBrand from "@/components/SiteBrand";
 
 type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string;brandName:string;logoUrl?:string};
 
-export default function StripeCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName}:Props){
+export default function StripeCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName,logoUrl}:Props){
  const [fullName,setFullName]=useState("");
  const [email,setEmail]=useState("");
  const [focused,setFocused]=useState(false);
