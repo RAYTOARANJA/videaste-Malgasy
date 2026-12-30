@@ -6,7 +6,7 @@ type Props={productId:string;productName:string;imageUrl:string;price:string;vid
 
 export default function MvolaCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName,logoUrl,trustLogoUrl}:Props){
  return <main className="checkout-page mobile-checkout mvola-checkout">
-  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure checkout-header-logo">{trustLogoUrl?<img src={trustLogoUrl} alt="PAPI.MG" />:<span>PAPI.MG · MOBILE MONEY</span>}</div></header>
+  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure checkout-header-logo">{trustLogoUrl?<img src={trustLogoUrl} alt="PAPI.MG" style={{display:"block",width:"112px",maxWidth:"34vw",maxHeight:"38px",objectFit:"contain"}} />:<span>PAPI.MG · MOBILE MONEY</span>}</div></header>
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
