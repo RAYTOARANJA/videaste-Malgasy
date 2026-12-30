@@ -2,24 +2,12 @@
 
 import {useState} from "react";
 import HlsVideo from "./HlsVideo";
+import { videoEmbedUrl } from "@/lib/media";
 
 type Props={name:string;imageUrl:string;videoUrl:string};
 
 function getEmbedUrl(raw:string){
-  try{
-    const url=new URL(raw);
-    const host=url.hostname.toLowerCase();
-    if(["youtube.com","www.youtube.com","m.youtube.com"].includes(host)){
-      const id=url.searchParams.get("v")||url.pathname.split("/").filter(Boolean).pop();
-      return id?"https://www.youtube-nocookie.com/embed/"+id:null;
-    }
-    if(host==="youtu.be")return "https://www.youtube-nocookie.com/embed/"+url.pathname.slice(1);
-    if(["vimeo.com","www.vimeo.com"].includes(host)){
-      const id=url.pathname.split("/").filter(Boolean).pop();
-      return id?"https://player.vimeo.com/video/"+id:null;
-    }
-    return null;
-  }catch{return null}
+  return videoEmbedUrl(raw, { autoplay: true, muted: false, loop: false, background: false, controls: true });
 }
 
 export default function HomepageProductMedia({name,imageUrl,videoUrl}:Props){
