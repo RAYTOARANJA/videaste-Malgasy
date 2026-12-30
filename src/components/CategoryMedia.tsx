@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
-import HlsVideo from "@/components/HlsVideo";
+import HlsVideo from "@/components/homepage/HlsVideo";
 import { mediaFromUrl } from "@/lib/media";
 
 type Props = {
