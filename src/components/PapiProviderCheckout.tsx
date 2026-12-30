@@ -4,7 +4,7 @@ import {useState} from "react";
 import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 import SiteBrand from "@/components/SiteBrand";
 type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string;brandName:string;logoUrl?:string};
-export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl,brandName}:Props){
+export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl,brandName,logoUrl}:Props){
  const orange=provider==="ORANGE_MONEY",brand=orange?"Orange Money":"Airtel Money";
  const [fullName,setFullName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState(""),[code,setCode]=useState("");
  const [sending,setSending]=useState(false);
