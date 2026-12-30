@@ -108,6 +108,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
  const operatorLogos=paymentDesign.logos||{};
  const operatorLogo=(key:string)=>typeof operatorLogos[key]==="string"&&operatorLogos[key].trim()?operatorLogos[key].trim():defaultOperatorLogos[key];
  const paymentVideos=designRow?.settings?.paymentVideos||{};
+ const trustLogoUrl=typeof designRow?.settings?.cardSettings?.papi?.logoUrl==="string"?designRow.settings.cardSettings.papi.logoUrl:"";
  if(!provider)return <main className="wrap papi-selection" style={{backgroundColor:"#0d0d0d",color:"#fff"}}>
   <style>{pageStyles}</style>
   <header className="top"><SiteBrand brandName={siteBrand} logoUrl={logoUrl} size={38}/><span>· Paiement sécurisé par PAPI.MG</span></header>
@@ -128,7 +129,7 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
  if(provider==="AIRTEL_MONEY"||provider==="ORANGE_MONEY"){
   const videoKey=provider==="ORANGE_MONEY"?"orange":"airtel";
   const videoUrl=typeof paymentVideos[videoKey]==="string"?paymentVideos[videoKey]:"";
-  return <PapiProviderCheckout productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} provider={provider} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl}/>;
+  return <PapiProviderCheckout productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} provider={provider} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl} trustLogoUrl={trustLogoUrl}/>;
  }
  const videoUrl=typeof paymentVideos.mvola==="string"?paymentVideos.mvola:"";
  return <MvolaCheckoutPanel productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl}/>;
