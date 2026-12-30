@@ -3,8 +3,8 @@
 import {useState} from "react";
 import CheckoutPaymentVideo from "@/components/CheckoutPaymentVideo";
 import SiteBrand from "@/components/SiteBrand";
-type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string;brandName:string;logoUrl?:string};
-export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl,brandName,logoUrl}:Props){
+type Props={productId:string;productName:string;imageUrl:string;price:string;provider:"AIRTEL_MONEY"|"ORANGE_MONEY";videoUrl?:string;brandName:string;logoUrl?:string;trustLogoUrl?:string};
+export default function PapiProviderCheckout({productId,productName,imageUrl,price,provider,videoUrl,brandName,logoUrl,trustLogoUrl}:Props){
  const orange=provider==="ORANGE_MONEY",brand=orange?"Orange Money":"Airtel Money";
  const [fullName,setFullName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState(""),[code,setCode]=useState("");
  const [sending,setSending]=useState(false);
@@ -14,7 +14,7 @@ export default function PapiProviderCheckout({productId,productName,imageUrl,pri
  const nameValid=fullName.trim().length>=2&&fullName.trim().length<=160;
  const valid=nameValid&&emailValid&&phoneValid&&codeValid;
  return <main className={"checkout-page mobile-checkout "+(orange?"orange-checkout":"airtel-checkout")}>
-  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
+  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure checkout-header-logo">{trustLogoUrl?<img src={trustLogoUrl} alt="PAPI.MG" />:<span>PAPI.MG · MOBILE MONEY</span>}</div></header>
   <div className="checkout-content mobile-checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card"><div className="checkout-product-image">{imageUrl?<img src={imageUrl} alt={productName+" product thumbnail"}/>:<div className="checkout-image-empty"><span>EMP</span><small>Digital product</small></div>}<span className="checkout-image-glow"/></div><div className="checkout-product-caption"><span>YOUR SELECTED PRODUCT</span><strong>{productName}</strong></div></div>
