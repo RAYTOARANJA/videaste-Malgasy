@@ -206,7 +206,7 @@
 
 /* Shared site identity: all public page headers read the same admin-controlled values. */
 .public-theme :is(.emh-brand,.xp-brand,.emc-brand,.product-top .brand,.top .logo,.top>b,.top b){color:var(--emp-brand-color,#fff)!important;text-align:var(--emp-brand-align,left)}
-.public-theme :is(.emh-brand,.xp-brand,.emc-brand){justify-content:var(--emp-brand-align,left)}
+.public-theme :is(.emh-brand,.xp-brand,.emc-brand){justify-content:var(--emp-brand-justify,flex-start)}
 .public-theme .emc-brand img{width:var(--emp-brand-logo-size,30px);height:var(--emp-brand-logo-size,30px);object-fit:contain}
 .public-theme .emh-brand .emh-media{width:var(--emp-brand-logo-size,30px);height:var(--emp-brand-logo-size,30px);object-fit:contain}
 .public-theme .xp-brand__logo{width:var(--emp-brand-logo-size,30px);height:var(--emp-brand-logo-size,30px);object-fit:contain}
