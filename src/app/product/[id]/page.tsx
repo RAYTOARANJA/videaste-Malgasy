@@ -3,7 +3,7 @@ import {headers} from "next/headers";
 import {db} from "@/lib/server";
 import type {Metadata} from "next";
 import ProductImageGallery from "@/components/ProductImageGallery";
-import HlsVideo from "@/components/HlsVideo";
+import HlsVideo from "@/components/homepage/HlsVideo";
 import { videoEmbedUrl } from "@/lib/media";
 import FreeDownloadButton from "@/components/FreeDownloadButton";
 import RichText,{plainRichText} from "@/components/RichText";
