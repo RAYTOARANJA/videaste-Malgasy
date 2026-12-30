@@ -16,7 +16,12 @@ type Props = {
   title?: string;
 };
 
-const isHlsSource = (src: string) => /\.m3u8(?:$|[?#])/i.test(src);
+const isHlsSource = (src: string) => /\\.m3u8(?:$|[?#])/i.test(src);
+const isMotionArray = (src: string) => {
+  try { return new URL(src, window.location.origin).hostname.toLowerCase() === "cms-public-artifacts.motionarray.com"; }
+  catch { return false; }
+};
+const proxyUrl = (src: string) => "/api/video-proxy?url=" + encodeURIComponent(src);
 
 export default function HlsVideo({
   src,
@@ -32,28 +37,38 @@ export default function HlsVideo({
   title,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const hlsRef = useRef<{ startLoad: () => void; stopLoad: () => void; destroy: () => void } | null>(null);
+  const hlsRef = useRef<any>(null);
+  const directFailedRef = useRef(false);
   const [ready, setReady] = useState(false);
   const hlsSource = isHlsSource(src);
+  const motionArray = isMotionArray(src);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !src) return;
     let disposed = false;
-    let playbackSrc = src;
-    try {
-      const sourceUrl = new URL(src, window.location.origin);
-      if (sourceUrl.hostname.toLowerCase() === "cms-public-artifacts.motionarray.com") {
-        playbackSrc = "/api/video-proxy?url=" + encodeURIComponent(src);
-      }
-    } catch { /* keep the original URL; the player will report a media error */ }
-    let hls: { destroy: () => void } | null = null;
+    let usingProxy = false;
+    let hls: any = null;
+    directFailedRef.current = false;
     setReady(false);
+
+    const attachNative = (url: string) => {
+      video.onerror = () => {
+        if (!disposed && motionArray && !usingProxy) {
+          usingProxy = true;
+          directFailedRef.current = true;
+          video.onerror = null;
+          video.src = proxyUrl(src);
+          video.load();
+        }
+      };
+      video.src = url;
+      setReady(true);
+    };
 
     const start = async () => {
       if (!hlsSource) {
-        video.src = playbackSrc;
-        setReady(true);
+        attachNative(src);
         return;
       }
       try {
@@ -61,7 +76,18 @@ export default function HlsVideo({
         const Hls = module.default;
         if (disposed) return;
         if (Hls.isSupported()) {
-          const instance = new Hls({ enableWorker: true, lowLatencyMode: false, autoStartLoad: false, capLevelToPlayerSize: true, maxBufferLength: 15, maxMaxBufferLength: 30, backBufferLength: 20, manifestLoadingMaxRetry: 3, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 4 });
+          const instance = new Hls({
+            enableWorker: true,
+            lowLatencyMode: false,
+            autoStartLoad: false,
+            capLevelToPlayerSize: true,
+            maxBufferLength: 15,
+            maxMaxBufferLength: 30,
+            backBufferLength: 20,
+            manifestLoadingMaxRetry: 2,
+            levelLoadingMaxRetry: 2,
+            fragLoadingMaxRetry: 3,
+          });
           hls = instance;
           hlsRef.current = instance;
           instance.on(Hls.Events.MANIFEST_PARSED, () => {
@@ -70,23 +96,52 @@ export default function HlsVideo({
               if (active) instance.startLoad();
             }
           });
-          instance.on(Hls.Events.ERROR, (_event, data) => {
-            if (!data.fatal) return;
+          instance.on(Hls.Events.ERROR, (_event: unknown, data: any) => {
+            if (!data.fatal || disposed) return;
+            // Try Motion Array CDN directly first. Only route through Vercel
+            // after a real fatal direct-playback failure (typically CORS).
+            if (motionArray && !usingProxy) {
+              usingProxy = true;
+              directFailedRef.current = true;
+              instance.destroy();
+              hlsRef.current = null;
+              const fallback = new Hls({
+                enableWorker: true,
+                lowLatencyMode: false,
+                autoStartLoad: false,
+                capLevelToPlayerSize: true,
+                maxBufferLength: 15,
+                maxMaxBufferLength: 30,
+                backBufferLength: 20,
+              });
+              hls = fallback;
+              hlsRef.current = fallback;
+              fallback.on(Hls.Events.MANIFEST_PARSED, () => {
+                if (!disposed) {
+                  setReady(true);
+                  if (active) fallback.startLoad();
+                }
+              });
+              fallback.on(Hls.Events.ERROR, (_e: unknown, d: any) => {
+                if (d.fatal && !disposed) fallback.destroy();
+              });
+              fallback.loadSource(proxyUrl(src));
+              fallback.attachMedia(video);
+              return;
+            }
             if (data.type === Hls.ErrorTypes.NETWORK_ERROR) instance.startLoad();
             else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) instance.recoverMediaError();
             else instance.destroy();
           });
-          instance.loadSource(playbackSrc);
+          // Direct CDN first: video segments are delivered by Motion Array,
+          // not by our Vercel bandwidth, whenever their CORS policy permits it.
+          instance.loadSource(src);
           instance.attachMedia(video);
         } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-          video.src = playbackSrc;
-          setReady(true);
+          attachNative(src);
         }
       } catch {
-        if (!disposed && video.canPlayType("application/vnd.apple.mpegurl")) {
-          video.src = playbackSrc;
-          setReady(true);
-        }
+        if (!disposed && video.canPlayType("application/vnd.apple.mpegurl")) attachNative(src);
       }
     };
 
@@ -95,21 +150,22 @@ export default function HlsVideo({
       disposed = true;
       hls?.destroy();
       hlsRef.current = null;
+      video.onerror = null;
       video.pause();
       video.removeAttribute("src");
       video.load();
     };
-  }, [src, hlsSource]);
+  }, [src, hlsSource, motionArray]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !ready) return;
     if (!active) {
-      hlsRef.current?.stopLoad();
+      hlsRef.current?.stopLoad?.();
       video.pause();
       return;
     }
-    hlsRef.current?.startLoad();
+    hlsRef.current?.startLoad?.();
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (autoPlay && !saveData && (!reducedMotion || controls)) {
