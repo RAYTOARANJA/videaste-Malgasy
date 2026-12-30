@@ -2228,3 +2228,63 @@ main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-
   justify-self:start!important;
 }
 .public-theme .ax-contact .ax-contact-button:hover{filter:brightness(1.07)!important}
+
+
+/* Typographie globale des titres de catégories — police sélectionnée dans Supabase. */
+#emc .emc-who h1,
+.category-hero h1,
+.explore-category-meta > b,
+.emp-feature__text {
+  font-family: var(--emp-category-title-font, inherit) !important;
+}
+
+
+/* Typographie SOUS CATEGOREI — titres de sous-catégories sur toutes les pages publiques. */
+#emc .emc-sub > b,
+#emc .emc-subcategory-active-title,
+.xp-root .emp-subs .xp-frame__title,
+.subcategory-title,
+.subcategory-name,
+.sub-category-title {
+  font-family: var(--emp-subcategory-title-font, inherit) !important;
+}
+
+
+/* DESCRIPTION PRODUCT — uniquement les textes descriptifs des produits, jamais leurs titres. */
+.product-description,
+.xsr-body > p,
+.ex-product-feature-copy > p,
+.ex-curated-card > p {
+  font-family: var(--emp-product-description-font, inherit) !important;
+}
+
+/* NAME PRODUCT — typographie des noms de produits sur toutes les pages publiques. */
+.product-title,
+#emc .emc-card-body > b,
+.xsr-body > h3,
+.emh-product-card__name,
+.ex-product-feature-copy > h2,
+.ex-curated-card > h3 {
+  font-family: var(--emp-product-name-font, inherit) !important;
+}
+
+/* TITRE DU SITE — police dédiée aux noms de marque et wordmarks des en-têtes. */
+html body :is(
+  .emh-brand__name,
+  .xp-brand__text strong,
+  .emc-brand > span,
+  .emp-menu__logo,
+  .emp-menu__who > b,
+  .adm-brand > span > b,
+  .brand,
+  .top b,
+  .product-top .brand,
+  .site-brand,
+  .site-brand-name,
+  .site-logo-text,
+  .header-brand,
+  .navbar-brand,
+  .brand-name
+) {
+  font-family: var(--emp-site-title-font, inherit) !important;
+}

@@ -244,7 +244,7 @@ export default function CategoryPage({ data, initialSubcategory, initialSearch }
 
       <section>
         <div className="emc-head">
-          <h2>{activeSub ? activeSub.name : tx("ref_recent_title", "Produits récents")}</h2>
+          <h2 className={activeSub ? "emc-subcategory-active-title" : undefined}>{activeSub ? activeSub.name : tx("ref_recent_title", "Produits récents")}</h2>
           {activeSub && (
             <button type="button" className="emc-pill" onClick={() => chooseSub(null)}>{tx("ref_show_all", "Tout afficher")}</button>
           )}
