@@ -2,21 +2,24 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
+import { mediaFromUrl, videoEmbedUrl } from "@/lib/media";
 
 export type MediaKind = "image" | "video" | "hls" | "youtube" | "vimeo" | "none";
 
 export function detectMedia(url?: string): { kind: MediaKind; src: string } {
   if (!url) return { kind: "none", src: "" };
-  const u = url.trim();
-  const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/i);
-  if (yt) return { kind: "youtube", src: yt[1] };
-  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
-  if (vm) return { kind: "vimeo", src: vm[1] };
-  if (/\.m3u8(?:[?#]|$)/i.test(u)) return { kind: "hls", src: u };
-  if (/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(u)) return { kind: "video", src: u };
-  return { kind: "image", src: u };
+  const value = url.trim();
+  const media = mediaFromUrl(value);
+  if (media.type === "none") return { kind: "none", src: "" };
+  if (media.type === "embed") {
+    const host = new URL(value).hostname.toLowerCase();
+    return { kind: host.includes("vimeo.com") ? "vimeo" : "youtube", src: value };
+  }
+  if (media.type === "video") {
+    return { kind: /\\.m3u8(?:[?#]|$)/i.test(value) ? "hls" : "video", src: value };
+  }
+  return { kind: "image", src: media.src };
 }
-
 type Props = {
   url?: string;
   alt?: string;
@@ -63,6 +66,28 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
     const video = videoRef.current;
     if (kind !== "hls" || !loaded || !video) return;
 
+    if (Hls.isSupported()) {
+      const hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        capLevelToPlayerSize: true,
+        maxBufferLength: 15,
+        maxMaxBufferLength: 30,
+        backBufferLength: 20,
+        manifestLoadingMaxRetry: 3,
+        levelLoadingMaxRetry: 3,
+        fragLoadingMaxRetry: 4,
+      });
+      hls.loadSource(src);
+      hls.attachMedia(video);
+      return () => {
+        hls.destroy();
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      };
+    }
+
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = src;
       video.load();
@@ -72,20 +97,6 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
         video.load();
       };
     }
-
-    if (!Hls.isSupported()) return;
-    const hls = new Hls({
-      enableWorker: true,
-      lowLatencyMode: false,
-      backBufferLength: 30,
-    });
-    hls.loadSource(src);
-    hls.attachMedia(video);
-    return () => {
-      hls.destroy();
-      video.pause();
-      video.removeAttribute("src");
-    };
   }, [kind, src, loaded]);
 
   useEffect(() => {
@@ -127,11 +138,13 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
       />
     );
 
-  const params = autoplay && motionAllowed ? "autoplay=1&mute=1&loop=1&controls=0&playsinline=1" : "controls=1";
-  const embed =
-    kind === "youtube"
-      ? `https://www.youtube-nocookie.com/embed/${src}?${params}&playlist=${src}&modestbranding=1&rel=0`
-      : `https://player.vimeo.com/video/${src}?${autoplay && motionAllowed ? "autoplay=1&muted=1&loop=1&background=1" : ""}`;
+  const embed = videoEmbedUrl(src, {
+    autoplay: autoplay && motionAllowed,
+    muted: true,
+    loop: true,
+    background: autoplay && motionAllowed,
+    controls: !autoplay || !motionAllowed,
+  }) || src;
 
   return (
     <iframe
