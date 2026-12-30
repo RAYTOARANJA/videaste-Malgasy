@@ -2257,3 +2257,13 @@ main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-
 .ex-curated-card > p {
   font-family: var(--emp-product-description-font, inherit) !important;
 }
+
+/* NAME PRODUCT — typographie des noms de produits sur toutes les pages publiques. */
+.product-title,
+#emc .emc-card-body > b,
+.xsr-body > h3,
+.emh-product-card__name,
+.ex-product-feature-copy > h2,
+.ex-curated-card > h3 {
+  font-family: var(--emp-product-name-font, inherit) !important;
+}
