@@ -17,10 +17,11 @@ export default async function Home() {
   const initialLocale = countryLocales[country] || "en";
   const defaultBrand = country === "MG" ? "Vidéaste Malgache" : "Edit Market Pro";
   const client = db();
-  const [{ data: row }, { data: products }, { data: explorerRow }] = await Promise.all([
+  const [{ data: row }, { data: products }, { data: explorerRow }, { data: designAssets }] = await Promise.all([
     client.from("emp_homepage_settings").select("settings").eq("id", 1).maybeSingle(),
     client.from("emp_products").select("id,name,image_url,preview_image_url,preview_url,description,category_slug").eq("published", true).order("created_at", { ascending: false }).limit(24),
     client.from("emp_explorer_settings").select("settings").eq("id", 1).maybeSingle(),
+    client.from("emp_design_assets").select("logo_url").eq("id", 1).maybeSingle(),
   ]);
 
   const root: Obj = row?.settings || {};
@@ -33,7 +34,7 @@ export default async function Home() {
   const stats: Obj[] = Array.isArray(legacy.stats) ? legacy.stats : [];
   const home: Obj = {
     home_brand_name: defaultBrand,
-    home_logo_url: legacy.logo_url || "",
+    home_logo_url: String(designAssets?.logo_url || legacy.logo_url || "").trim(),
     home_bg_url: legacy.background_url || legacy.hero_background_video_url || root.hero_background_video_url || "",
     home_language_label: legacy.language_label || initialLocale.toUpperCase(),
     home_locale: initialLocale,
