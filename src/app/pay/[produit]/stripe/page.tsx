@@ -16,7 +16,8 @@ export default async function StripePay({params}:{params:Promise<{produit:string
  const imageUrl=typeof p.image_url==="string"&&p.image_url.trim()?p.image_url:typeof p.preview_image_url==="string"?p.preview_image_url:"";
  const price=(p.price_eur_cents/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
  const videoUrl=typeof design?.settings?.paymentVideos?.stripe==="string"?design.settings.paymentVideos.stripe:"";
+ const trustLogoUrl=typeof design?.settings?.cardSettings?.stripe?.logoUrl==="string"?design.settings.cardSettings.stripe.logoUrl:"";
  const h=await headers();const country=(h.get("x-vercel-ip-country")||h.get("cf-ipcountry")||"").toUpperCase();
  const siteBrand=country==="MG"?"Vidéaste Malgache":"Edit Market Pro";
- return <StripeCheckoutPanel productId={p.id} productName={p.name} imageUrl={imageUrl} price={price} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl}/>;
+ return <StripeCheckoutPanel productId={p.id} productName={p.name} imageUrl={imageUrl} price={price} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl} trustLogoUrl={trustLogoUrl}/>;
 }
