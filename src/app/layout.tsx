@@ -37,7 +37,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}){
  const brand=country==="MG"?"Vidéaste Malgache":"Edit Market Pro";
  const analyticsDomain=process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
  return <html lang={initialLocale}><body><LocaleTools initialLocale={initialLocale}/>
-  {fonts.length>0&&<style>{fonts.map(font=>{const family=String(font.family||font.name||"").replace(/["\\]/g,"");const format=font.format==="woff2"?"woff2":font.format==="woff"?"woff":font.format==="otf"?"opentype":"truetype";return '@font-face{font-family:"'+family+'";src:url("'+String(font.url)+'") format("'+format+'");font-display:swap}'}).join(" ")}</style>}
+  {fonts.length>0&&<style>{fonts.map(font=>{const family=String(font.family||font.name||"").replace(/["\\]/g,"");const format=font.format==="woff2"?"woff2":font.format==="woff"?"woff":font.format==="otf"?"opentype":"truetype";return '@font-face{font-family:"'+family+'";src:url("'+String(font.url)+'") format("'+format+'");font-display:swap}'}).join(" ")}{(()=>{const categoryFont=fonts.find(font=>String(font.family||font.name||"").trim().toLowerCase()==="categorei titre");return categoryFont?' :root{--emp-category-title-font:"'+String(categoryFont.family||categoryFont.name).replace(/["\\]/g,"")+'",sans-serif}':""})()}</style>}
   <PublicTheme brand={brand} categories={menuCategories}>{children}</PublicTheme>
   {analyticsDomain&&<Script defer data-domain={analyticsDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive"/>}
  </body></html>;
