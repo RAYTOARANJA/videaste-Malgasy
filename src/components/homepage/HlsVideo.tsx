@@ -40,12 +40,19 @@ export default function HlsVideo({
     const video = videoRef.current;
     if (!video || !src) return;
     let disposed = false;
+    let playbackSrc = src;
+    try {
+      const sourceUrl = new URL(src, window.location.origin);
+      if (sourceUrl.hostname.toLowerCase() === "cms-public-artifacts.motionarray.com") {
+        playbackSrc = "/api/video-proxy?url=" + encodeURIComponent(src);
+      }
+    } catch { /* keep the original URL; the player will report a media error */ }
     let hls: { destroy: () => void } | null = null;
     setReady(false);
 
     const start = async () => {
       if (!hlsSource) {
-        video.src = src;
+        video.src = playbackSrc;
         setReady(true);
         return;
       }
@@ -69,10 +76,10 @@ export default function HlsVideo({
             else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) instance.recoverMediaError();
             else instance.destroy();
           });
-          instance.loadSource(src);
+          instance.loadSource(playbackSrc);
           instance.attachMedia(video);
         } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-          video.src = src;
+          video.src = playbackSrc;
           setReady(true);
         }
       } catch {
