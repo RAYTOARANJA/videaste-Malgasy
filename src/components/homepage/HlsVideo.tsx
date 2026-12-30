@@ -85,7 +85,7 @@ export default function HlsVideo({
     let usingProxy = false;
     let hls: any = null;
     let mediaRecoveryAttempts = 0;
-    let proxyNetworkRecoveryAttempts = 0;
+    let networkRecoveryAttempts = 0;
 
     setReady(false);
 
@@ -151,10 +151,10 @@ export default function HlsVideo({
             return;
           }
 
-          // Give the proxied stream one additional network restart, then stop
-          // instead of creating an endless retry/fallback loop.
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && isProxy && proxyNetworkRecoveryAttempts < 1) {
-            proxyNetworkRecoveryAttempts += 1;
+          // Allow one extra network restart after HLS.js retries, without
+          // creating an endless retry/fallback loop for either source.
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRecoveryAttempts < 1) {
+            networkRecoveryAttempts += 1;
             instance.startLoad();
             return;
           }
