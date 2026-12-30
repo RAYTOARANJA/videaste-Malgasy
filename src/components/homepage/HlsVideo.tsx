@@ -16,12 +16,47 @@ type Props = {
   title?: string;
 };
 
-const isHlsSource = (src: string) => /\\.m3u8(?:$|[?#])/i.test(src);
-const isMotionArray = (src: string) => {
-  try { return new URL(src, window.location.origin).hostname.toLowerCase() === "cms-public-artifacts.motionarray.com"; }
-  catch { return false; }
+const isHlsSource = (src: string) => {
+  try {
+    return new URL(src, "https://hls.invalid").pathname.toLowerCase().endsWith(".m3u8");
+  } catch {
+    return /\.m3u8(?:$|[?#])/i.test(src);
+  }
 };
+
+const isMotionArray = (src: string) => {
+  try {
+    return new URL(src, "https://hls.invalid").hostname.toLowerCase() === "cms-public-artifacts.motionarray.com";
+  } catch {
+    return false;
+  }
+};
+
 const proxyUrl = (src: string) => "/api/video-proxy?url=" + encodeURIComponent(src);
+
+const hlsConfig = {
+  enableWorker: true,
+  lowLatencyMode: false,
+  autoStartLoad: false,
+  capLevelToPlayerSize: true,
+  startLevel: -1,
+  maxBufferLength: 20,
+  maxMaxBufferLength: 40,
+  maxBufferSize: 40 * 1000 * 1000,
+  backBufferLength: 30,
+  abrEwmaDefaultEstimate: 500_000,
+  abrBandWidthFactor: 0.8,
+  abrBandWidthUpFactor: 0.7,
+  manifestLoadingMaxRetry: 3,
+  manifestLoadingRetryDelay: 500,
+  manifestLoadingMaxRetryTimeout: 8_000,
+  levelLoadingMaxRetry: 3,
+  levelLoadingRetryDelay: 500,
+  levelLoadingMaxRetryTimeout: 8_000,
+  fragLoadingMaxRetry: 4,
+  fragLoadingRetryDelay: 500,
+  fragLoadingMaxRetryTimeout: 10_000,
+};
 
 export default function HlsVideo({
   src,
@@ -38,7 +73,6 @@ export default function HlsVideo({
 }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<any>(null);
-  const directFailedRef = useRef(false);
   const [ready, setReady] = useState(false);
   const hlsSource = isHlsSource(src);
   const motionArray = isMotionArray(src);
@@ -46,106 +80,108 @@ export default function HlsVideo({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !src) return;
+
     let disposed = false;
     let usingProxy = false;
     let hls: any = null;
-    directFailedRef.current = false;
+    let mediaRecoveryAttempts = 0;
+    let proxyNetworkRecoveryAttempts = 0;
+
     setReady(false);
 
     const attachNative = (url: string) => {
       video.onerror = () => {
-        if (!disposed && motionArray && !usingProxy) {
-          usingProxy = true;
-          directFailedRef.current = true;
-          video.onerror = null;
-          video.src = proxyUrl(src);
-          video.load();
-        }
+        if (disposed || !motionArray || usingProxy) return;
+        // Native HLS (for example Safari) gets the same direct-first policy.
+        usingProxy = true;
+        video.onerror = null;
+        video.src = proxyUrl(src);
+        video.load();
       };
       video.src = url;
+      video.load();
       setReady(true);
     };
 
-    const start = async () => {
-      if (!hlsSource) {
-        attachNative(src);
-        return;
-      }
-      try {
-        const module = await import("hls.js");
-        const Hls = module.default;
-        if (disposed) return;
-        if (Hls.isSupported()) {
-          const instance = new Hls({
-            enableWorker: true,
-            lowLatencyMode: false,
-            autoStartLoad: false,
-            capLevelToPlayerSize: true,
-            maxBufferLength: 15,
-            maxMaxBufferLength: 30,
-            backBufferLength: 20,
-            manifestLoadingMaxRetry: 2,
-            levelLoadingMaxRetry: 2,
-            fragLoadingMaxRetry: 3,
-          });
-          hls = instance;
-          hlsRef.current = instance;
-          instance.on(Hls.Events.MANIFEST_PARSED, () => {
-            if (!disposed) {
-              setReady(true);
-              if (active) instance.startLoad();
-            }
-          });
-          instance.on(Hls.Events.ERROR, (_event: unknown, data: any) => {
-            if (!data.fatal || disposed) return;
-            // Try Motion Array CDN directly first. Only route through Vercel
-            // after a real fatal direct-playback failure (typically CORS).
-            if (motionArray && !usingProxy) {
-              usingProxy = true;
-              directFailedRef.current = true;
-              instance.destroy();
-              hlsRef.current = null;
-              const fallback = new Hls({
-                enableWorker: true,
-                lowLatencyMode: false,
-                autoStartLoad: false,
-                capLevelToPlayerSize: true,
-                maxBufferLength: 15,
-                maxMaxBufferLength: 30,
-                backBufferLength: 20,
-              });
-              hls = fallback;
-              hlsRef.current = fallback;
-              fallback.on(Hls.Events.MANIFEST_PARSED, () => {
-                if (!disposed) {
-                  setReady(true);
-                  if (active) fallback.startLoad();
-                }
-              });
-              fallback.on(Hls.Events.ERROR, (_e: unknown, d: any) => {
-                if (d.fatal && !disposed) fallback.destroy();
-              });
-              fallback.loadSource(proxyUrl(src));
-              fallback.attachMedia(video);
-              return;
-            }
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) instance.startLoad();
-            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) instance.recoverMediaError();
-            else instance.destroy();
-          });
-          // Direct CDN first: video segments are delivered by Motion Array,
-          // not by our Vercel bandwidth, whenever their CORS policy permits it.
-          instance.loadSource(src);
-          instance.attachMedia(video);
-        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    const startHls = async () => {
+      const module = await import("hls.js");
+      const Hls = module.default;
+      if (disposed) return;
+
+      if (!Hls.isSupported()) {
+        if (video.canPlayType("application/vnd.apple.mpegurl")) {
           attachNative(src);
         }
-      } catch {
-        if (!disposed && video.canPlayType("application/vnd.apple.mpegurl")) attachNative(src);
+        return;
       }
+
+      const createPlayer = (source: string, isProxy: boolean) => {
+        if (disposed) return;
+        const instance = new Hls(hlsConfig);
+        hls = instance;
+        hlsRef.current = instance;
+
+        instance.on(Hls.Events.MANIFEST_PARSED, () => {
+          if (disposed) return;
+          setReady(true);
+          if (active) instance.startLoad();
+        });
+
+        instance.on(Hls.Events.ERROR, (_event: unknown, data: any) => {
+          if (disposed || !data.fatal) return;
+
+          // Recover decoding/buffer errors before abandoning the current stream.
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRecoveryAttempts < 2) {
+            mediaRecoveryAttempts += 1;
+            instance.recoverMediaError();
+            return;
+          }
+
+          // HLS.js has already exhausted its configured retries at this point.
+          // Only Motion Array network/CORS failures are allowed to use our proxy.
+          if (
+            data.type === Hls.ErrorTypes.NETWORK_ERROR &&
+            motionArray &&
+            !isProxy
+          ) {
+            usingProxy = true;
+            instance.destroy();
+            if (hlsRef.current === instance) hlsRef.current = null;
+            createPlayer(proxyUrl(src), true);
+            return;
+          }
+
+          // Give the proxied stream one additional network restart, then stop
+          // instead of creating an endless retry/fallback loop.
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && isProxy && proxyNetworkRecoveryAttempts < 1) {
+            proxyNetworkRecoveryAttempts += 1;
+            instance.startLoad();
+            return;
+          }
+
+          instance.destroy();
+          if (hlsRef.current === instance) hlsRef.current = null;
+        });
+
+        instance.loadSource(source);
+        instance.attachMedia(video);
+      };
+
+      // Start with Motion Array itself. Vercel only receives video traffic
+      // if the direct HLS request ultimately fails.
+      createPlayer(src, false);
     };
 
-    void start();
+    if (!hlsSource) {
+      attachNative(src);
+    } else {
+      void startHls().catch(() => {
+        if (!disposed && video.canPlayType("application/vnd.apple.mpegurl")) {
+          attachNative(src);
+        }
+      });
+    }
+
     return () => {
       disposed = true;
       hls?.destroy();
@@ -160,14 +196,17 @@ export default function HlsVideo({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !ready) return;
+
     if (!active) {
       hlsRef.current?.stopLoad?.();
       video.pause();
       return;
     }
+
     hlsRef.current?.startLoad?.();
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (autoPlay && !saveData && (!reducedMotion || controls)) {
       void video.play().catch(() => undefined);
     } else if (!autoPlay) {
@@ -186,6 +225,7 @@ export default function HlsVideo({
       playsInline={playsInline}
       poster={poster}
       preload={preload}
+      crossOrigin={hlsSource ? "anonymous" : undefined}
       aria-label={title}
     />
   );
