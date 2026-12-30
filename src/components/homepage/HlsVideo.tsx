@@ -32,6 +32,7 @@ export default function HlsVideo({
   title,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hlsRef = useRef<{ startLoad: () => void; stopLoad: () => void; destroy: () => void } | null>(null);
   const [ready, setReady] = useState(false);
   const hlsSource = isHlsSource(src);
 
@@ -53,10 +54,14 @@ export default function HlsVideo({
         const Hls = module.default;
         if (disposed) return;
         if (Hls.isSupported()) {
-          const instance = new Hls({ enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true, maxBufferLength: 15, maxMaxBufferLength: 30, backBufferLength: 20, manifestLoadingMaxRetry: 3, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 4 });
+          const instance = new Hls({ enableWorker: true, lowLatencyMode: false, autoStartLoad: false, capLevelToPlayerSize: true, maxBufferLength: 15, maxMaxBufferLength: 30, backBufferLength: 20, manifestLoadingMaxRetry: 3, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 4 });
           hls = instance;
+          hlsRef.current = instance;
           instance.on(Hls.Events.MANIFEST_PARSED, () => {
-            if (!disposed) setReady(true);
+            if (!disposed) {
+              setReady(true);
+              if (active) instance.startLoad();
+            }
           });
           instance.on(Hls.Events.ERROR, (_event, data) => {
             if (!data.fatal) return;
@@ -82,6 +87,7 @@ export default function HlsVideo({
     return () => {
       disposed = true;
       hls?.destroy();
+      hlsRef.current = null;
       video.pause();
       video.removeAttribute("src");
       video.load();
@@ -91,11 +97,17 @@ export default function HlsVideo({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !ready) return;
+    if (!active) {
+      hlsRef.current?.stopLoad();
+      video.pause();
+      return;
+    }
+    hlsRef.current?.startLoad();
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (active && autoPlay && !saveData && (!reducedMotion || controls)) {
+    if (autoPlay && !saveData && (!reducedMotion || controls)) {
       void video.play().catch(() => undefined);
-    } else {
+    } else if (!autoPlay) {
       video.pause();
     }
   }, [active, ready, controls, autoPlay]);
