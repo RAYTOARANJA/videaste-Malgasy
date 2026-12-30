@@ -7,7 +7,6 @@
 }
 .xp-root .emp-ring__card {
   position: absolute;
-  height: 190px;
   margin: 0;
   overflow: hidden;
   border-radius: 16px;
@@ -25,3 +24,5 @@
 }
 .xp-root .emp-ring__card.is-front .xp-media { animation: emp-ring-zoom 5s ease-out both; }
 @keyframes emp-ring-zoom { to { transform: scale(1.12); } }
+.xp-root .emp-ring__img { opacity: 0; transition: opacity .4s; }
+.xp-root .emp-ring__img.is-loaded { opacity: 1; }
