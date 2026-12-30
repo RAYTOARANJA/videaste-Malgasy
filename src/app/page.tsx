@@ -112,7 +112,7 @@ export default async function Home() {
           </div>
         </section>
       )}
-      {visibleCategories.length>0&&<section className="emp-feature-strip" aria-label="Catégories à découvrir">{visibleCategories.map((c:any)=>{const words=String(c.title||c.name||c.slug).split(/\s+/);const icons=[String(words[0]||"CR").slice(0,2).toUpperCase(),String(words[1]||"FX").slice(0,2).toUpperCase()];return <GlassFeatureCard key={c.slug} href={`/category/${c.slug}`} icons={icons}>{String(c.title||c.name||c.slug)}</GlassFeatureCard>})}</section>}
+      {visibleCategories.length>0&&<section className="emp-feature-strip" aria-label="Catégories à découvrir">{visibleCategories.map((c:any)=>{const words=String(c.title||c.name||c.slug).split(/\s+/);const icons=[String(words[0]||"CR").slice(0,2).toUpperCase(),String(words[1]||"FX").slice(0,2).toUpperCase()];const categoryLogos:Record<string,string>={"after-effects":"https://ik.imagekit.io/evlo5ptjdr/Categorie/Sous%20Categorie/Gemini_Generated_Image_e4b60d8453f93185.png","premiere-pro":"https://ik.imagekit.io/evlo5ptjdr/Categorie/Sous%20Categorie/Gemini_Generated_Image_7ec2b189a8bf205f.png","fcpx-apple-motion":"https://ik.imagekit.io/evlo5ptjdr/Categorie/Sous%20Categorie/Gemini_Generated_Image_b71417cebbeea869.png"};return <GlassFeatureCard key={c.slug} href={`/category/${c.slug}`} icons={icons} logoUrl={categoryLogos[c.slug]||""}>{String(c.title||c.name||c.slug)}</GlassFeatureCard>})}</section>}
       <LegalLinks />
     </>
   );
