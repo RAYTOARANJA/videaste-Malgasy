@@ -15,7 +15,7 @@ export default function StripeCheckoutPanel({productId,productName,imageUrl,pric
  const valid=nameValid&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
  const status=redirecting?"Preparing your secure checkout":valid?"Your email is ready":"Secure checkout is ready";
  return <main className="checkout-page stripe-checkout">
-  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure checkout-header-logo">{trustLogoUrl?<img src={trustLogoUrl} alt="Stripe" />:<span>SECURE CHECKOUT</span>}</div></header>
+  <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure checkout-header-logo">{trustLogoUrl?<img src={trustLogoUrl} alt="Stripe" style={{display:"block",width:"112px",maxWidth:"34vw",maxHeight:"38px",objectFit:"contain"}} />:<span>SECURE CHECKOUT</span>}</div></header>
   <div className="checkout-content">
    <section className="checkout-visual-column">
     <div className="checkout-product-card">
