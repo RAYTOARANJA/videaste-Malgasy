@@ -131,5 +131,5 @@ export default async function PapiPay({params,searchParams}:{params:Promise<{pro
   return <PapiProviderCheckout productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} provider={provider} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl}/>;
  }
  const videoUrl=typeof paymentVideos.mvola==="string"?paymentVideos.mvola:"";
- return <MvolaCheckoutPanel productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} videoUrl={videoUrl} brandName={siteBrand}/>;
+ return <MvolaCheckoutPanel productId={p.id} productName={p.name} imageUrl={imageUrl} price={price+" Ar"} videoUrl={videoUrl} brandName={siteBrand} logoUrl={logoUrl}/>;
 }
