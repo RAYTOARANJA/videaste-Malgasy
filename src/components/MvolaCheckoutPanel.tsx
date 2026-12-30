@@ -4,7 +4,7 @@ import SiteBrand from "@/components/SiteBrand";
 
 type Props={productId:string;productName:string;imageUrl:string;price:string;videoUrl?:string;brandName:string;logoUrl?:string};
 
-export default function MvolaCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName}:Props){
+export default function MvolaCheckoutPanel({productId,productName,imageUrl,price,videoUrl,brandName,logoUrl}:Props){
  return <main className="checkout-page mobile-checkout mvola-checkout">
   <header className="checkout-header"><SiteBrand brandName={brandName} logoUrl={logoUrl} size={38} className="checkout-brand"/><div className="checkout-header-secure"><span className="checkout-lock">⌑</span><span>PAPI.MG · MOBILE MONEY</span></div></header>
   <div className="checkout-content mobile-checkout-content">
