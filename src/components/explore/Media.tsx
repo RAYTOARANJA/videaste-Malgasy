@@ -16,7 +16,7 @@ export function detectMedia(url?: string): { kind: MediaKind; src: string } {
     return { kind: host.includes("vimeo.com") ? "vimeo" : "youtube", src: value };
   }
   if (media.type === "video") {
-    return { kind: /\\.m3u8(?:[?#]|$)/i.test(value) ? "hls" : "video", src: value };
+    return { kind: /\.m3u8(?:[?#]|$)/i.test(value) ? "hls" : "video", src: value };
   }
   return { kind: "image", src: media.src };
 }
