@@ -29,9 +29,10 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
  const params=searchParams?await searchParams:{};
  const query=String(params.q||"").trim().toLocaleLowerCase("fr");
  const client=db();
- const [{data:row},{data:rows}]=await Promise.all([
+ const [{data:row},{data:rows},{data:designAssets}]=await Promise.all([
   client.from("emp_explorer_settings").select("settings").eq("id",1).maybeSingle(),
-  client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,is_free,free_label,free_label_color,free_label_font_family,free_label_font_size,category_slug,subcategory,created_at").eq("published",true).order("created_at",{ascending:false}).limit(120)
+  client.from("emp_products").select("id,name,description,image_url,preview_image_url,preview_url,price_ariary,price_eur_cents,is_free,free_label,free_label_color,free_label_font_family,free_label_font_size,category_slug,subcategory,created_at").eq("published",true).order("created_at",{ascending:false}).limit(120),
+  client.from("emp_design_assets").select("logo_url").eq("id",1).maybeSingle()
  ]);
  const saved=row?.settings||{};
  const design=saved.page_design||{};
@@ -121,7 +122,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   {icon:"plan",title:"Accès simple",text:"Trouvez rapidement ce qu’il vous faut."}
  ];
  const content={
-  brand:{logoUrl:"",siteName:design.footerSiteName||"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
+  brand:{logoUrl:String(designAssets?.logo_url||"").trim(),siteName:design.footerSiteName||"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
   hero:{
    heading:saved.intro_title||saved.hero_title||design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
    text:saved.intro_description||saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
