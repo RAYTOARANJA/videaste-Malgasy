@@ -1,21 +1,10 @@
 "use client";
 
-import {useEffect, useRef, useState, type ReactNode} from "react";
-import Hls from "hls.js";
+import {useState, type ReactNode} from "react";
+import {AdminMediaPreview} from "@/components/AdminDesignPreview";
 import type {Ctx} from "./page";
 import RichTextEditor from "@/components/RichTextEditor";
 
-function mediaEmbed(value:string){
- try{
-  const url=new URL(value);
-  if(url.hostname.includes("youtu.be"))return "https://www.youtube-nocookie.com/embed/"+url.pathname.slice(1);
-  if(url.hostname.includes("youtube.com")){const id=url.searchParams.get("v")||url.pathname.split("/").filter(Boolean).pop();return id?"https://www.youtube-nocookie.com/embed/"+id:""}
-  if(url.hostname.includes("vimeo.com")){const id=url.pathname.split("/").filter(Boolean).pop();return id?"https://player.vimeo.com/video/"+id:""}
- }catch{}
- return "";
-}
-function videoUrl(value:string){return /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(value)}
-function hlsUrl(value:string){return /\.m3u8(\?|#|$)/i.test(value)}
 export function Head({title,text,action}:{title:string;text?:string;action?:ReactNode}){
  return <div className="ea-head"><div><h2>{title}</h2>{text&&<p>{text}</p>}</div>{action}</div>;
 }
@@ -35,8 +24,7 @@ function HlsPreview({src,label}:{src:string;label:string}){
 export function Media({url,label="Aperçu du média"}:{url?:string;label?:string}){
  const value=String(url||"").trim();
  if(!value)return <figure className="ea-media"><span>Aucun média sélectionné</span><figcaption>{label}</figcaption></figure>;
- const embed=mediaEmbed(value);
- return <figure className="ea-media">{hlsUrl(value)?<HlsPreview src={value} label={label}/>:videoUrl(value)?<video src={value} controls muted playsInline preload="metadata"/>:embed?<iframe src={embed} title={label} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{width:"100%",height:150,border:0,borderRadius:12,background:"#000"}}/>:<img src={value} alt={label} loading="lazy"/>}<figcaption>{label}</figcaption></figure>;
+ return <figure className="ea-media"><AdminMediaPreview url={value} title={label}/><figcaption>{label}</figcaption></figure>;
 }
 export function Item({title,kicker,thumb,badge,actions,open=false,children}:{title:string;kicker?:string;thumb?:string;badge?:string;actions?:ReactNode;open?:boolean;children:ReactNode}){
  const [expanded,setExpanded]=useState(open);
@@ -67,7 +55,7 @@ export function Carrousel({ctx}:{ctx:Ctx}){
     <label className="field">Catégorie associée<select value={slide.category_slug||""} onChange={e=>{const selected=categories.find(item=>item.slug===e.target.value);updateSlide(index,{category_slug:e.target.value,title:slide.title||selected?.title||"",subtitle:slide.subtitle||selected?.description||""})}}><option value="">Choisir une catégorie</option>{visibleCategories.map(item=><option key={item.id} value={item.slug}>{item.title}</option>)}</select></label>
     <label className="design-toggle"><input type="checkbox" checked={slide.visible!==false} onChange={e=>updateSlide(index,{visible:e.target.checked})}/>Afficher ce cadre</label>
     <label className="field">Lien de la petite carte (image / vidéo)<input type="url" placeholder="https://…" value={slide.card_image_url||""} onChange={e=>updateSlide(index,{card_image_url:e.target.value})}/></label>
-    <label className="field">Importer le média de la petite carte<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" disabled={uploading!==null} onChange={e=>{const file=e.currentTarget.files?.[0];if(file)void uploadExplorerMedia(file,url=>updateSlide(index,{card_image_url:url}),"hero-card-"+index);e.currentTarget.value=""}}/><small className="muted">Image ou vidéo MP4/WebM · 4 Mo maximum.</small></label>
+    <label className="field">Importer le média de la petite carte<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" disabled={uploading!==null} onChange={e=>{const file=e.currentTarget.files?.[0];if(file)void uploadExplorerMedia(file,url=>updateSlide(index,{card_image_url:url}),"hero-card-"+index);e.currentTarget.value=""}}/><small className="muted">Image ou vidéo MP4/WebM · 4 Mo maximum. Les liens Motion Array HLS (.m3u8), Vimeo et YouTube peuvent être collés directement.</small></label>
     <label className="field">Lien du grand cadre / arrière-plan<input type="url" placeholder="https://…" value={slide.background_image_url||""} onChange={e=>updateSlide(index,{background_image_url:e.target.value})}/></label>
     <label className="field">Importer le média du grand cadre<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" disabled={uploading!==null} onChange={e=>{const file=e.currentTarget.files?.[0];if(file)void uploadExplorerMedia(file,url=>updateSlide(index,{background_image_url:url}),"hero-background-"+index);e.currentTarget.value=""}}/><small className="muted">Image ou vidéo MP4/WebM · 4 Mo maximum.</small></label>
    </div>
