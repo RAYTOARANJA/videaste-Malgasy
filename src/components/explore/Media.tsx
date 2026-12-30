@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef, useState } from "react";
-import Hls from "hls.js";
+import HlsVideo from "@/components/homepage/HlsVideo";
 import { mediaFromUrl, videoEmbedUrl } from "@/lib/media";
 
 export type MediaKind = "image" | "video" | "hls" | "youtube" | "vimeo" | "none";
@@ -61,44 +61,6 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
     return () => observer.disconnect();
   }, [kind, src]);
 
-  // Les navigateurs Safari lisent HLS nativement ; les autres utilisent hls.js.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (kind !== "hls" || !loaded || !video) return;
-
-    if (Hls.isSupported()) {
-      const hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: false,
-        capLevelToPlayerSize: true,
-        maxBufferLength: 15,
-        maxMaxBufferLength: 30,
-        backBufferLength: 20,
-        manifestLoadingMaxRetry: 3,
-        levelLoadingMaxRetry: 3,
-        fragLoadingMaxRetry: 4,
-      });
-      hls.loadSource(src);
-      hls.attachMedia(video);
-      return () => {
-        hls.destroy();
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-      };
-    }
-
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = src;
-      video.load();
-      return () => {
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-      };
-    }
-  }, [kind, src, loaded]);
-
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !loaded) return;
@@ -123,12 +85,14 @@ export default function Media({ url, alt = "", className = "", autoplay = true }
   if (kind === "image")
     return <img className={`xp-media ${className}`} src={src} alt={alt} loading={className.includes("xp-hero__bgmedia") ? "eager" : "lazy"} fetchPriority={className.includes("xp-hero__bgmedia") ? "high" : "auto"} decoding="async" draggable={false} />;
 
-  if (kind === "video" || kind === "hls")
+  if (kind === "hls") return <HlsVideo src={loaded ? src : ""} className={`xp-media ${className}`} active={near && loaded && autoplay && motionAllowed} autoPlay={autoplay} muted loop playsInline preload={loaded ? "metadata" : "none"} title={alt}/>;
+
+  if (kind === "video")
     return (
       <video
         ref={(node) => { mediaRef.current = node; videoRef.current = node; }}
         className={`xp-media ${className}`}
-        src={kind === "video" && loaded ? src : undefined}
+        src={loaded ? src : undefined}
         muted
         loop
         playsInline
