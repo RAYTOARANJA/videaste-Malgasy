@@ -2228,3 +2228,13 @@ main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-
   justify-self:start!important;
 }
 .public-theme .ax-contact .ax-contact-button:hover{filter:brightness(1.07)!important}
+
+
+/* Typographie globale des titres de catégories — police sélectionnée dans Supabase. */
+:root[style], :root { --emp-category-title-font: var(--emp-category-title-font, inherit); }
+#emc .emc-who h1,
+.category-hero h1,
+.explore-category-meta > b,
+.emp-feature__text {
+  font-family: var(--emp-category-title-font, inherit) !important;
+}
