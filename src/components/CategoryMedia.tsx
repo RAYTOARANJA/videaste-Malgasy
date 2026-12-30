@@ -44,7 +44,7 @@ export default function CategoryMedia({ url, poster, title, always = false, acti
       {image ? <img src={image} alt="" loading="lazy" decoding="async" draggable={false} /> : null}
       {media.type === "video" && play ? (
         isStream ? (
-          <HlsVideo src={media.src} title={title} />
+          <HlsVideo src={media.src} title={title} active={play} autoPlay muted loop playsInline preload="metadata" poster={poster ?? undefined} />
         ) : (
           <video src={media.src} poster={poster ?? undefined} autoPlay muted loop playsInline aria-label={title} />
         )
