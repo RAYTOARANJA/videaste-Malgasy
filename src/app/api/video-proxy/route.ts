@@ -1,6 +1,6 @@
 import {NextRequest,NextResponse} from "next/server";
 
-export const runtime="nodejs";
+export const runtime="edge";
 export const dynamic="force-dynamic";
 
 const ALLOWED_HOSTS=new Set(["cms-public-artifacts.motionarray.com"]);
@@ -21,7 +21,9 @@ export async function GET(request:NextRequest){
   if(!ALLOWED_HOSTS.has(finalUrl.hostname.toLowerCase()))return new NextResponse("Redirection vidéo non autorisée.",{status:502});
   const isPlaylist=/\.m3u8(?:$|\?)/i.test(target.pathname);
   const responseHeaders=new Headers();
-  responseHeaders.set("Cache-Control", request.headers.has("range") ? "private, no-store" : isPlaylist ? "public, max-age=30, s-maxage=30, stale-while-revalidate=120" : "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, immutable");
+  const cachePolicy = request.headers.has("range") ? "private, no-store" : isPlaylist ? "public, max-age=30, s-maxage=30, stale-while-revalidate=120" : "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800, immutable";
+  responseHeaders.set("Cache-Control", cachePolicy);
+  responseHeaders.set("Vercel-CDN-Cache-Control", cachePolicy);
   responseHeaders.set("Access-Control-Allow-Origin","*");
   if(isPlaylist){
    let body=await upstream.text();
