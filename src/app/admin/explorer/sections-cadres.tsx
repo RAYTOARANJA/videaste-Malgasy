@@ -8,19 +8,6 @@ import RichTextEditor from "@/components/RichTextEditor";
 export function Head({title,text,action}:{title:string;text?:string;action?:ReactNode}){
  return <div className="ea-head"><div><h2>{title}</h2>{text&&<p>{text}</p>}</div>{action}</div>;
 }
-function HlsPreview({src,label}:{src:string;label:string}){
- const ref=useRef<HTMLVideoElement|null>(null);
- useEffect(()=>{
-  const video=ref.current;
-  if(!video)return;
-  if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=src;return;}
-  if(!Hls.isSupported())return;
-  const hls=new Hls({enableWorker:true,lowLatencyMode:false});
-  hls.loadSource(src);hls.attachMedia(video);
-  return()=>hls.destroy();
- },[src]);
- return <video ref={ref} controls muted playsInline preload="metadata" aria-label={label}/>;
-}
 export function Media({url,label="Aperçu du média"}:{url?:string;label?:string}){
  const value=String(url||"").trim();
  if(!value)return <figure className="ea-media"><span>Aucun média sélectionné</span><figcaption>{label}</figcaption></figure>;
