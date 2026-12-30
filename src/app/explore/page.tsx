@@ -122,7 +122,7 @@ export default async function Explore({searchParams}:{searchParams?:Promise<{q?:
   {icon:"plan",title:"Accès simple",text:"Trouvez rapidement ce qu’il vous faut."}
  ];
  const content={
-  brand:{logoUrl:String(designAssets?.logo_url||"").trim(),siteName:design.footerSiteName||"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
+  brand:{logoUrl:String(designAssets?.logo_url||"").trim(),siteName:country==="MG"?"Vidéaste Malgache":"Edit Market Pro",heroTitle:String(saved.explorer_title_text||"Edit Market Pro"),heroTitleSize:Math.min(240,Math.max(60,Number(saved.explorer_title_size)||150)),tagline:"Digital Assets & Creative Resources"},
   hero:{
    heading:saved.intro_title||saved.hero_title||design.heroHeading||"Créez sans limites. Donnez vie à vos idées.",
    text:saved.intro_description||saved.hero_description||design.heroText||"Des ressources numériques pour les créateurs, vidéastes et monteurs.",
