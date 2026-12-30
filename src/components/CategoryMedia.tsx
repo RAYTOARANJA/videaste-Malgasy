@@ -34,7 +34,7 @@ export default function CategoryMedia({ url, poster, title, always = false, acti
   }, []);
 
   const raw = (url ?? "").trim();
-  const isStream = /^https:\/\/.+\.(m3u8|mov|ogg)($|\?)/i.test(raw);
+  const isStream = /^https:\/\/.+\.(m3u8|mov|ogg)(?:$|[?#])/i.test(raw);
   const media = isStream ? ({ type: "video", src: raw } as const) : mediaFromUrl(raw);
   const play = inView && !still;
   const image = media.type === "image" ? media.src : poster;
