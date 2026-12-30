@@ -7,7 +7,7 @@ type Font={id:string;name:string;family:string;url:string;format:string};
 export default function Products(){
   const [activeStep,AStep]=useState("info");
   const [fonts,F]=useState<Font[]>([]),[nameFont,NF]=useState(""),[descriptionFont,DF]=useState("");
-  useEffect(()=>{fetch("/api/admin/design-assets",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>F(Array.isArray(d?.fonts)?d.fonts:[])).catch(()=>{});},[]);
+  useEffect(()=>{fetch("/api/admin/design-assets",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const list=Array.isArray(d?.fonts)?d.fonts:[];F(list);const descriptionFont=list.find((font:Font)=>String(font.family||font.name||"").trim().toLowerCase()==="description product");if(descriptionFont)DF(current=>current||descriptionFont.family||descriptionFont.name);}).catch(()=>{});},[]);
   const [categories,C]=useState<Category[]>([]),[categorySlug,CS]=useState(""),[subcategory,SS]=useState("");
   useEffect(()=>{fetch("/api/explorer",{cache:"no-store"}).then(r=>r.json()).then(d=>{const list=Array.isArray(d.categories)&&d.categories.length?d.categories.filter((x:Category)=>x&&x.visible!==false):DEFAULT_CATEGORIES;C(list);if(list.length)CS(old=>old||list[0].slug)}).catch(()=>{});},[]);
   const activeCategory=categories.find(c=>c.slug===categorySlug);
