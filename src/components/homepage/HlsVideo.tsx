@@ -53,7 +53,7 @@ export default function HlsVideo({
         const Hls = module.default;
         if (disposed) return;
         if (Hls.isSupported()) {
-          const instance = new Hls({ enableWorker: true, lowLatencyMode: false });
+          const instance = new Hls({ enableWorker: true, lowLatencyMode: false, capLevelToPlayerSize: true, maxBufferLength: 15, maxMaxBufferLength: 30, backBufferLength: 20, manifestLoadingMaxRetry: 3, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 4 });
           hls = instance;
           instance.on(Hls.Events.MANIFEST_PARSED, () => {
             if (!disposed) setReady(true);
