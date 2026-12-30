@@ -2237,3 +2237,14 @@ main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-
 .emp-feature__text {
   font-family: var(--emp-category-title-font, inherit) !important;
 }
+
+
+/* Typographie SOUS CATEGOREI — titres de sous-catégories sur toutes les pages publiques. */
+#emc .emc-sub > b,
+#emc .emc-subcategory-active-title,
+.xp-root .emp-subs .xp-frame__title,
+.subcategory-title,
+.subcategory-name,
+.sub-category-title {
+  font-family: var(--emp-subcategory-title-font, inherit) !important;
+}
