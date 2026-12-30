@@ -2248,3 +2248,12 @@ main.wrap:not(.emp-pay) button:active,main.wrap:not(.emp-pay) a.btn:active,.emp-
 .sub-category-title {
   font-family: var(--emp-subcategory-title-font, inherit) !important;
 }
+
+
+/* DESCRIPTION PRODUCT — uniquement les textes descriptifs des produits, jamais leurs titres. */
+.product-description,
+.xsr-body > p,
+.ex-product-feature-copy > p,
+.ex-curated-card > p {
+  font-family: var(--emp-product-description-font, inherit) !important;
+}
