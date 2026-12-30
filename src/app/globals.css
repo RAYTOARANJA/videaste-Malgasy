@@ -2288,3 +2288,14 @@ html body :is(
 ) {
   font-family: var(--emp-site-title-font, inherit) !important;
 }
+
+/* Shared responsive site identity for product and checkout journeys */
+.emp-site-brand{display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;min-width:0;max-width:100%;color:var(--emp-brand-color,#fff);font-weight:850;letter-spacing:-.035em;line-height:1.15;text-decoration:none;white-space:nowrap}
+.emp-site-brand-logo{display:block;flex:0 0 auto;width:auto;height:var(--emp-site-logo-size,38px);max-width:min(24vw,150px);object-fit:contain;object-position:left center}
+.emp-site-brand-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,2.2vw,19px)}
+.emp-site-brand-fallback{display:grid;place-items:center;flex:0 0 auto;width:var(--emp-site-logo-size,38px);height:var(--emp-site-logo-size,38px);border:1px solid rgba(255,219,0,.45);border-radius:11px;color:#ffdb00;font-size:20px;font-weight:900}
+.checkout-header .emp-site-brand{flex:0 1 auto}
+.checkout-header .emp-site-brand-name{font-size:clamp(13px,1.7vw,17px)}
+.product-top{flex-wrap:wrap}
+@media(max-width:820px){.product-top{align-items:center;flex-direction:row;gap:10px}.product-top>.muted{font-size:11px;text-align:right}.emp-site-brand{gap:8px}.emp-site-brand-logo{max-width:22vw}}
+@media(max-width:380px){.emp-site-brand-name{font-size:13px}.emp-site-brand{gap:7px}.emp-site-brand-logo{max-width:19vw}}
